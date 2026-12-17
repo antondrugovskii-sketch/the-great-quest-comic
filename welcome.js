@@ -11,47 +11,27 @@
     try { localStorage.setItem(key, value); } catch {}
   };
   let view;
-  let bubbles;
+  let greeting;
   let timer;
   let locale;
   let localVisit = false;
-  let greetingIndex = 6;
-  let nextBubble = 0;
+  let greetingIndex = 0;
   const isWelcomeRoute = () => /^#welcome(?:\/|$)/.test(location.hash);
   const library = () => '#library/' + locale;
 
   function shiftGreeting() {
-    const visible = bubbles.filter(node => node.getClientRects().length);
-    if (!visible.length || document.hidden) return;
-    const bubble = visible[nextBubble++ % visible.length];
-    let word;
-    do {
-      word = registry.welcomeOnly[greetingIndex++ % registry.welcomeOnly.length];
-    } while (visible.some(node => node.textContent === word));
-    writeGreeting(bubble, word);
-    fitGreetings([bubble]);
-    bubble.animate?.([{opacity: .28}, {opacity: 1}], {duration: 320});
-  }
-  function writeGreeting(bubble, word) {
-    const label = bubble.firstElementChild;
-    label.textContent = word;
-    label.toggleAttribute('data-italic', /^[\p{Script=Latin}\p{Script=Cyrillic}]/u.test(word));
-  }
-  function fitGreetings(items) {
-    for (const bubble of items) bubble.style.removeProperty('--greeting-scale');
-    const sizes = items.map(bubble => {
-      const width = bubble.getBoundingClientRect().width;
-      const text = bubble.firstElementChild.getBoundingClientRect().width;
-      return width && text ? Math.min(1, width / text) : 1;
-    });
-    items.forEach((bubble, index) => bubble.style.setProperty('--greeting-scale', sizes[index]));
+    if (document.hidden) return;
+    greetingIndex = (greetingIndex + 1) % registry.welcomeOnly.length;
+    greeting.textContent = registry.welcomeOnly[greetingIndex];
+    greeting.animate?.([{opacity: .35}, {opacity: 1}], {duration: 260});
   }
   function greet() {
     clearInterval(timer);
-    if (view && !view.hidden && !motion.matches) timer = setInterval(shiftGreeting, 3100);
+    if (view && !view.hidden && !motion.matches) timer = setInterval(shiftGreeting, 4400);
   }
   function stylesForTheme() {
     if (!view || view.hidden) return;
+    view.querySelector('.welcome-logo').src = window.lumenEntryAssets.logoURL(root.dataset.theme);
     for (const button of view.querySelectorAll('[data-theme-choice]')) {
       button.setAttribute('aria-pressed', String(root.dataset.theme === button.dataset.themeChoice));
     }
@@ -102,7 +82,10 @@
     skip.textContent = labels.skip;
     skip.href = library();
     view.querySelector('#welcomeOpen').href = library();
-    view.querySelector('.welcome-art img').alt = labels.logo + '. ' + labels.art;
+    view.querySelector('.welcome-logo').alt = labels.logo;
+    view.querySelector('.welcome-art img').alt = labels.art;
+    greetingIndex = locale === 'en' ? 1 : 0;
+    greeting.textContent = registry.welcomeOnly[greetingIndex];
     view.querySelector('#welcomeTheme').setAttribute('aria-label', labels.toggleTheme);
     for (const [mode, label] of [['light', t.themeLight], ['dark', t.themeDark]]) {
       const button = view.querySelector('[data-theme-choice="'+mode+'"]');
@@ -140,25 +123,16 @@
     });
     const mobile = Object.assign(document.createElement('source'), portrait, {type:'image/webp'});
     const desktop = Object.assign(document.createElement('img'), wide, {
-      decoding: 'sync', fetchPriority: 'high'
+      decoding: 'async', fetchPriority: 'high'
     });
     picture.append(modern(portrait), mobile, modern(wide), desktop);
-    desktop.src = 'welcome/poster-wide-1150.webp';
+    desktop.src = 'welcome/wide-1150.webp';
   }
   function create() {
     view = template.content.firstElementChild.cloneNode(true);
     addArt();
     document.body.prepend(view);
-    bubbles = registry.welcomeOnly.slice(0, 6).map(text => {
-      const span = document.createElement('span');
-      span.className = 'welcome-bubble';
-      span.append(document.createElement('bdi'));
-      writeGreeting(span, text);
-      return span;
-    });
-    view.querySelector('.welcome-greetings').append(...bubbles);
-    new ResizeObserver(() => fitGreetings(bubbles)).observe(view.querySelector('.welcome-cover'));
-    document.fonts.ready.then(() => fitGreetings(bubbles));
+    greeting = view.querySelector('.welcome-greeting bdi');
     view.querySelectorAll('#welcomeOpen, #welcomeSkip').forEach(anchor => anchor.addEventListener('click', go));
     view.querySelectorAll('[data-theme-choice]').forEach(button =>
       button.addEventListener('click', () => window.lumenTheme.choose(button.dataset.themeChoice)));

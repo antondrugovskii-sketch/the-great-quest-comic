@@ -23,13 +23,13 @@
     const logoURL = theme => 'brand/lumen-' + theme + '.webp';
     const frames = {
       portrait: {
-        media: '(width < 520px), (width < 620px) and (height > 500px), (max-width: 1024px) and (orientation: portrait)',
-        srcset: 'welcome/poster-mobile-420.webp 420w, welcome/poster-mobile-768.webp 768w, welcome/poster-mobile-1122.webp 1122w',
-        sizes: '(min-width: 620px) 36rem, (min-width: 455px) 27rem, calc(100vw - 24px)'
+        media: '(width < 880px) and (orientation: portrait) and (min-height: 650px)',
+        srcset: 'welcome/mobile-420.webp 420w, welcome/mobile-768.webp 768w, welcome/mobile-1122.webp 1122w',
+        sizes: 'min(calc(100vw - 36px), 45.6svh, 32rem)'
       },
       wide: {
-        srcset: 'welcome/poster-wide-760.webp 760w, welcome/poster-wide-1150.webp 1150w, welcome/poster-wide.webp 1600w',
-        sizes: 'min(96vw, 76rem, max(31rem, (100svh - 22.5rem) * 1.7778))'
+        srcset: 'welcome/wide-760.webp 760w, welcome/wide-1150.webp 1150w, welcome/wide.webp 1600w',
+        sizes: '(min-width: 880px) min(60vw, 52rem), min(calc(100vw - 36px), 44rem)'
       }
     };
     const avif = frame => frame.srcset.replaceAll('.webp', '.avif');
@@ -50,11 +50,11 @@
 </script>
 <link rel="stylesheet" href="fonts/inter.css">
 <link rel="stylesheet" href="style.css?v=20261217catalog">
-<link rel="stylesheet" href="welcome.css?v=5">
+<link rel="stylesheet" href="welcome.css?v=7">
 <title>LUMEN · Комиксы</title>
 <script defer src="theme.js?v=4"></script>
 <script defer src="locales.js?v=30"></script>
-<script defer src="welcome.js?v=5"></script>
+<script defer src="welcome.js?v=6"></script>
 <script defer src="episodes/catalog.js?v=20261217e05"></script>
 <script defer src="episodes/framing.js?v=20261217e05"></script>
 <script defer src="dialogue-layout.js?v=13"></script>
@@ -65,19 +65,24 @@
   <main class="welcome" id="welcome" aria-labelledby="welcomeTagline">
     <a class="skip" id="welcomeSkip" href="#library">Перейти к каталогу</a>
     <div class="welcome-cover">
-      <picture class="welcome-art"></picture>
-      <div class="welcome-greetings" aria-hidden="true"></div>
-      <h1 id="welcomeTagline" tabindex="-1"></h1>
-      <a class="welcome-open" id="welcomeOpen" href="#library">
-        <span></span><span aria-hidden="true">→</span>
-      </a>
-      <div class="welcome-preferences">
-        <div id="welcomeLanguage" class="welcome-choices"></div>
-        <div id="welcomeTheme" class="welcome-choices" role="group">
-          <button type="button" data-theme-choice="light"><span aria-hidden="true">☀</span></button>
-          <button type="button" data-theme-choice="dark"><span aria-hidden="true">☾</span></button>
+      <header class="welcome-header">
+        <img class="welcome-logo" alt="" width="105" height="70">
+        <div class="welcome-preferences">
+          <div id="welcomeLanguage" class="welcome-choices"></div>
+          <div id="welcomeTheme" class="welcome-choices" role="group">
+            <button type="button" data-theme-choice="light"><span aria-hidden="true">☀</span></button>
+            <button type="button" data-theme-choice="dark"><span aria-hidden="true">☾</span></button>
+          </div>
         </div>
+      </header>
+      <div class="welcome-copy">
+        <p class="welcome-greeting" aria-hidden="true"><bdi></bdi></p>
+        <h1 id="welcomeTagline" tabindex="-1"></h1>
+        <a class="welcome-open" id="welcomeOpen" href="#library">
+          <span></span><span aria-hidden="true">→</span>
+        </a>
       </div>
+      <picture class="welcome-art"></picture>
     </div>
   </main>
 </template>
