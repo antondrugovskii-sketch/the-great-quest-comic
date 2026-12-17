@@ -46,10 +46,24 @@
       ? Math.max(...balloons.map(bubble => bubble.offsetHeight))
       : group.offsetHeight;
     panel.style.setProperty('--balloons-height', (panel.hasAttribute('data-overlay') ? 0 : balloonsHeight) + 'px');
-    const {width, height, left, top} = fit();
+    if (fillWidth && matchMedia('(width < 42rem)').matches) {
+      const dock = document.querySelector('.dock');
+      const imageHeight = image.clientWidth * image.naturalHeight / image.naturalWidth;
+      const padding = parseFloat(layout.paddingTop) + parseFloat(layout.paddingBottom);
+      const gap = parseFloat(layout.rowGap);
+      const available = dock?.getBoundingClientRect().top - (outer.top + scrollY)
+        - balloonsHeight - padding - gap - 8;
+      // Fit a nearly complete scene without cropping or materially shrinking the art.
+      if (dock?.offsetHeight && available < imageHeight && available >= imageHeight * .85) {
+        panel.style.setProperty('--phone-art-height', Math.floor(available) + 'px');
+      } else {
+        panel.style.removeProperty('--phone-art-height');
+      }
+    }
     const tails = panel.querySelector('.dialogue-tails');
     tails.replaceChildren();
     if (fillWidth) return;
+    const {width, height, left, top} = fit();
     // Measure every balloon before toggling labels, which can change its height.
     const boxes = balloons.map(bubble => ({bubble, rect: bubble.getBoundingClientRect()}));
     for (const {bubble, rect} of boxes) {
@@ -105,12 +119,14 @@
     const update = () => positionTails(panel);
     const observer = new ResizeObserver(update);
     image.addEventListener('load', update);
+    window.addEventListener('resize', update);
     observer.observe(image);
     panel.querySelectorAll('.speech-balloon').forEach(bubble => observer.observe(bubble));
     update();
     return () => {
       observer.disconnect();
       image.removeEventListener('load', update);
+      window.removeEventListener('resize', update);
     };
   }
 
