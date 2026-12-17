@@ -249,3 +249,39 @@ window.questCatalog = [
   series.planned.ru[5] = "Цена любви: история одного предательства";
   series.planned.en[5] = "The Cost of Love: A Story of Betrayal";
 }
+
+{
+  const series = window.questCatalog.find(item => item.id === "discipleship");
+  series.episodes.push({
+  "id": "07",
+  "number": 7,
+  "title": {
+    "ru": "Метанойя. Искусство разворота",
+    "en": "Metanoia: Learning to Turn Around"
+  },
+  "description": {
+    "ru": "Миша сломал отцовские наушники и поставил их обратно, надеясь, что разговор как-нибудь обойдётся. Но один школьный случай заставляет его заметить, как часто он выбирает самый удобный выход. Вместе с друзьями Миша открывает Библию и пробует понять, что значит покаяться и начать поступать по-другому.",
+    "en": "Misha breaks his dad’s headphones and puts them back, hoping he can avoid the conversation. Then something at school makes him notice how often he takes the easy way out. Together with his friends, Misha opens the Bible and starts to see what it means to repent and live differently."
+  },
+  "printSize": [
+    1232,
+    1772
+  ],
+  "printRevision": 1,
+  "downloads": {
+    "ru": "The-Great-Quest-07-RU.pdf",
+    "en": "The-Great-Quest-07-EN.pdf"
+  },
+  "cover": {
+    "src": "episodes/07/art/E07-C01.webp",
+    "alt": {
+      "ru": "Миша поворачивается к друзьям у развилки.",
+      "en": "At a fork in the path, Misha turns toward his friends."
+    }
+  }
+});
+  series.planned.ru[6] = "Метанойя. Искусство разворота";
+  series.planned.en[6] = "Metanoia: Learning to Turn Around";
+  series.planned.ru[7] = "Полное погружение";
+  series.planned.en[7] = "Full Immersion";
+}

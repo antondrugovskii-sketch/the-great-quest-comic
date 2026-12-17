@@ -821,8 +821,13 @@
       case 'place':
         return el('p', 'place', text);
       case 'caption':
-      case 'takeaway':
-        return el('p', 'panel ' + block.type, text);
+        return el('p', 'panel caption', text);
+      case 'takeaway': {
+        if (!block.reference) return el('p', 'panel takeaway', text);
+        const panel = el('section', 'panel takeaway');
+        panel.append(el('p', '', text), el('cite', 'takeaway-reference', translated(block.reference)));
+        return panel;
+      }
       case 'speech': {
         const box = el('blockquote', 'speech');
         const speaker = translated(block.speakerLabel) || t[block.speaker] || translated(block.speaker);
@@ -883,7 +888,13 @@
         field.addEventListener('input', () => save(key, field.value));
         panel.append(label, field, help);
         const release = releases.get(state.id);
-        if (!adjacent(1) && release.number < release.series.count) {
+        if (!adjacent(1) && episode.completion?.destination === 'series') {
+          const followup = el('footer', 'episode-followup');
+          followup.append(action(t.seriesEpisodes, () => current({
+            id:null, seriesId:episode.completion.seriesId, mode:'flow', page:1,
+          })));
+          panel.append(followup);
+        } else if (!adjacent(1) && release.number < release.series.count) {
           const nextNumber = release.number + 1;
           const nextRelease = release.series.episodes.find(item => item.number === nextNumber);
           const title = nextRelease ? translated(nextRelease.title) : translated(release.series.planned)?.[nextNumber - 1];

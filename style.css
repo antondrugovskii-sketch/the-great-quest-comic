@@ -773,7 +773,7 @@ dialog::backdrop { background: var(--backdrop); }
   .page-blocks, .cover, .dialogue-panel { --art-fit: max(14rem, calc((100svh - 16rem) * var(--art-ratio, 1))); }
   .page-blocks > .art, .cover-art { max-inline-size: min(100%, 42rem, var(--art-fit)); }
   .page-blocks[data-art-only] > .art {
-    max-inline-size: min(100%, 50rem, max(14rem, (100svh - 14.5rem) * var(--art-ratio, 1)));
+    max-inline-size: min(100%, 50rem, max(14rem, (100svh - 15rem - var(--bottom)) * var(--art-ratio, 1)));
   }
   .cover > .cover-art { max-inline-size: min(100%, 24rem, var(--art-fit)); }
   .page-blocks[data-dialogue-copy] {
@@ -783,6 +783,15 @@ dialog::backdrop { background: var(--backdrop); }
   .page-blocks[data-dialogue-copy] > .scene-copy { align-self: center; }
   .library-grid { max-inline-size: 62rem; margin-inline: auto; }
   .library-title { max-inline-size: 62rem; margin-inline: auto; }
+}
+@media (orientation: landscape) and (max-height: 34rem) {
+  .page-blocks[data-art-only] { --single-art-space: 13rem; }
+  .page-blocks[data-art-only] > .art {
+    max-inline-size: min(100%, calc(max(7rem, 100svh - var(--single-art-space) - var(--bottom)) * var(--art-ratio, 1)));
+  }
+}
+@media (42rem <= width < 48rem) and (orientation: landscape) and (max-height: 34rem) {
+  .page-blocks[data-art-only] { --single-art-space: 15rem; }
 }
 @media (min-width: 52rem) and (min-aspect-ratio: 4/3) and (height > 34rem) {
   .page-blocks[data-split] {
@@ -868,3 +877,5 @@ dialog::backdrop { background: var(--backdrop); }
     max-block-size: clamp(20rem, 100svh - 21rem, 45rem);
   }
 }
+
+.takeaway-reference { display: block; margin-top: var(--s2); color: var(--text-secondary); font-size: .875em; font-style: normal; font-weight: 600; }

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ru">
+<head><base href="../../"><script>if(!location.hash)history.replaceState(null,"",location.href+"#welcome/en");</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FCF9F2">
+<meta name="description" content="Библиотека комиксов на русском и английском.">
+<link rel="manifest" href="manifest.webmanifest?v=4">
+<link rel="icon" href="brand/lumen-icon-192.png">
+<link rel="apple-touch-icon" href="brand/lumen-icon-192.png">
+<script>
+  (() => {
+    const root = document.documentElement;
+    let preference;
+    let visited;
+    try {
+      preference = localStorage.getItem('lumen:theme');
+      visited = localStorage.getItem('lumen:entered');
+    } catch {}
+    const theme = preference === 'dark' || preference === 'light'
+      ? preference : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    root.dataset.theme = theme;
+    const logoURL = theme => 'brand/lumen-' + theme + '.webp';
+    const frames = {
+      portrait: {
+        media: '(width < 880px) and (orientation: portrait)',
+        srcset: 'welcome/hero-mobile-420.webp 420w, welcome/hero-mobile-768.webp 768w, welcome/hero-mobile-1100.webp 1100w',
+        sizes: 'min(100vw, 54svh, 42rem)'
+      },
+      wide: {
+        srcset: 'welcome/hero-wide-760.webp 760w, welcome/hero-wide-1150.webp 1150w, welcome/hero-wide-1600.webp 1600w',
+        sizes: '100vw'
+      }
+    };
+    const avif = frame => frame.srcset.replaceAll('.webp', '.avif');
+    window.lumenEntryAssets = {logoURL, frames, avif};
+    const preload = (url, properties = {}) => {
+      const link = Object.assign(document.createElement('link'), {rel:'preload', as:'image'}, properties);
+      if (url) link.href = url;
+      document.head.append(link);
+    };
+    if (/^#welcome(?:\/|$)/.test(location.hash) || (!location.hash && !visited)) {
+      root.dataset.welcomeEntry = '';
+      if (!preference || preference === 'system') root.dataset.theme = 'dark';
+      const {portrait, wide} = frames;
+      const art = matchMedia(portrait.media).matches ? portrait : wide;
+      preload(null, {type:'image/avif', imageSrcset:avif(art), imageSizes:art.sizes, fetchPriority:'high'});
+    }
+    if (!root.hasAttribute('data-welcome-entry') && !/^#\d{2}\//.test(location.hash)) preload(logoURL(theme));
+  })();
+</script>
+<link rel="stylesheet" href="fonts/inter.css">
+<link rel="stylesheet" href="style.css?v=e07-1">
+<link rel="stylesheet" href="welcome.css?v=13">
+<title>LUMEN · Комиксы</title>
+<script defer src="theme.js?v=5"></script>
+<script defer src="locales.js?v=33"></script>
+<script defer src="welcome.js?v=8"></script>
+<script defer src="episodes/catalog.js?v=e07-1"></script>
+<script defer src="episodes/framing.js?v=e07-1"></script>
+<script defer src="dialogue-layout.js?v=13"></script>
+<script defer src="reader.js?v=55-refs-07"></script>
+<script defer src="catalog-description.js?v=1"></script>
+</head>
+<body>
+<template id="welcomeTemplate">
+  <main class="welcome" id="welcome" aria-labelledby="welcomeTagline">
+    <a class="skip" id="welcomeSkip" href="#library">Перейти к каталогу</a>
+    <div class="welcome-cover">
+      <header class="welcome-header">
+        <div class="welcome-preferences">
+          <div id="welcomeLanguage" class="welcome-choices" translate="no"></div>
+          <div id="welcomeTheme" class="welcome-choices" role="group">
+            <button type="button" data-theme-choice="light"><span aria-hidden="true">☀︎</span></button>
+            <button type="button" data-theme-choice="dark"><span aria-hidden="true">☾︎</span></button>
+          </div>
+        </div>
+      </header>
+      <img class="welcome-logo" src="welcome/hero-wordmark.webp" alt="" width="420" height="210">
+      <div class="welcome-visual">
+        <picture class="welcome-art"></picture>
+        <p class="welcome-greeting" aria-hidden="true"><bdi></bdi></p>
+      </div>
+      <div class="welcome-copy">
+        <h1 id="welcomeTagline" tabindex="-1"><span></span> <span></span></h1>
+        <p class="welcome-description"></p>
+        <a class="welcome-open" id="welcomeOpen" href="#library">
+          <span></span><span aria-hidden="true">→</span>
+        </a>
+        <button class="welcome-support" id="welcomeSupport" type="button" aria-haspopup="dialog">
+          <span class="welcome-heart" aria-hidden="true">♡</span><span></span>
+        </button>
+      </div>
+    </div>
+    <dialog class="welcome-support-dialog" aria-labelledby="welcomeSupportTitle">
+      <h2 id="welcomeSupportTitle"></h2>
+      <p></p>
+      <form method="dialog"><button autofocus></button></form>
+    </dialog>
+  </main>
+</template>
+<a class="skip" href="#page" id="skip">К чтению</a>
+<header class="masthead">
+  <div class="mast-inner">
+    <button class="wordmark" id="home">
+      <img data-lumen-logo alt="" width="84" height="56">
+    </button>
+    <button id="seriesBack" type="button" hidden></button>
+    <span id="readerTitle" hidden></span>
+    <label class="languages" for="languages">
+      <select id="languages" aria-label="Язык"></select>
+    </label>
+    <button class="theme-button" id="themeToggle" type="button" aria-label="Тёмная тема"><span aria-hidden="true">☾</span></button>
+    <button class="settings-button" id="settingsOpen" aria-haspopup="dialog" hidden>Aa</button>
+  </div>
+</header>
+<button id="showControls" class="show-controls" hidden></button>
+<main class="reader">
+  <div class="tools" id="readerTools" hidden>
+    <button id="contents" aria-haspopup="dialog">Содержание</button>
+    <div class="modes" id="modes" role="group" aria-label="Режим чтения">
+      <button id="flow">Читать</button><button id="original">Оригинал</button>
+    </div>
+  </div>
+  <article id="page" tabindex="-1" aria-busy="true"></article>
+  <noscript>Включите JavaScript, чтобы читать комикс. Enable JavaScript to read the comic.</noscript>
+  <span id="sceneStatus" class="visually-hidden" role="status"></span>
+</main>
+<nav class="dock" id="dock" hidden aria-label="Страницы">
+  <div class="dock-inner">
+    <button id="prev">← <span id="prevText">Назад</span></button>
+    <button class="position" id="position" aria-haspopup="dialog"></button>
+    <button id="next"><span id="nextText">Далее</span> →</button>
+  </div>
+</nav>
+<dialog class="release-description-dialog" id="releaseDescription" aria-labelledby="releaseDescriptionTitle">
+  <div class="dialog-head">
+    <h2 id="releaseDescriptionTitle"></h2>
+    <button type="button" id="releaseDescriptionClose" autofocus>×</button>
+  </div>
+  <div class="release-description-scroll"><p id="releaseDescriptionText"></p></div>
+</dialog>
+<dialog id="menu" aria-labelledby="menuTitle">
+  <div class="dialog-head"><h2 id="menuTitle">Содержание</h2><button id="close" autofocus>×</button></div>
+  <div id="menuItems"></div>
+</dialog>
+<dialog id="settings" aria-labelledby="settingsTitle">
+  <div class="dialog-head"><h2 id="settingsTitle"></h2><button id="settingsClose">×</button></div>
+  <fieldset><legend id="textSizeLabel"></legend><div class="size-choices" id="textSizes"></div></fieldset>
+  <div class="theme-choice"><label id="themeLabel" for="themeChoice">Тема</label><select id="themeChoice"></select></div>
+  <button id="focusToggle"></button>
+</dialog>
+<dialog class="viewer" id="viewer" aria-labelledby="viewerTitle">
+  <div class="dialog-head">
+    <h2 id="viewerTitle"></h2>
+    <div class="viewer-actions">
+      <button id="viewerZoom" type="button" aria-controls="viewerImage" aria-pressed="false">+</button>
+      <button id="viewerClose" type="button" autofocus>×</button>
+    </div>
+  </div>
+  <div class="viewer-image" id="viewerImage"></div>
+</dialog>
+</body>
+</html>
