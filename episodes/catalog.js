@@ -9,6 +9,7 @@ window.questCatalog = [
         number: 1,
         title: {ru: 'Квест: в поисках великого сокровища', en: 'Quest: In Search of the Great Treasure'},
         cover: 'art/01-1.webp',
+        printRevision: 2,
         downloads: {ru: 'The-Great-Quest-RU.pdf', en: 'The-Great-Quest-EN.pdf'}
       }
     ]

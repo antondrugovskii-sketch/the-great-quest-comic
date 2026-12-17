@@ -45,7 +45,7 @@
     if (window.questEpisodes?.[id]) return Promise.resolve(window.questEpisodes[id]);
     if (!scripts.has(id)) {
       const script = el('script');
-      script.src = 'episodes/' + id + '/episode.js?v=4';
+    script.src = 'episodes/' + id + '/episode.js?v=5';
       scripts.set(id, new Promise((resolve, reject) => {
         script.onload = () => window.questEpisodes?.[id] ? resolve(window.questEpisodes[id]) : reject();
         script.onerror = reject;
@@ -69,7 +69,8 @@
   function download(release, text, className = 'download-link') {
     const file = release?.downloads?.[state.lang];
     if (!file) return null;
-    const link = goLink(text, episodePath(release.id, file), className);
+    const src = episodePath(release.id, file);
+    const link = goLink(text, release.printRevision ? src + '?v=' + release.printRevision : src, className);
     link.download = file.split('/').pop();
     return link;
   }
@@ -86,7 +87,7 @@
       const lang = available.includes(next.lang) ? next.lang : available[0];
       Object.assign(state, next, {lang, page: episode ? Math.max(1, Math.min(episode.pages.length, Number(next.page) || 1)) : 1});
       order = state.mode === 'flow' ? episode?.readingOrder : undefined;
-      order ??= episode?.pages.map((_, index) => index + 1) ?? [];
+      order ??= episode?.pageOrder ?? episode?.pages.map((_, index) => index + 1) ?? [];
       renderShell(available);
       if (episode) render();
       else renderLibrary();
@@ -200,8 +201,9 @@
     if (state.mode === 'original') {
       const frame = el('div', 'print-scroll');
       const image = el('img', 'print-image');
-      image.alt = t.page + ' ' + state.page + ' · ' + title;
-      image.src = asset(translated(page.original));
+      image.alt = t.page + ' ' + position + ' · ' + title;
+      const printSrc = asset(translated(page.original));
+      image.src = release.printRevision ? printSrc + '?v=' + release.printRevision : printSrc;
       const tools = el('div', 'print-controls');
       const zoom = action(t.zoom, () => {
         const active = frame.classList.toggle('zoomed');
