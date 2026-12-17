@@ -114,10 +114,9 @@ body:not(.reading) #seriesBack { order: initial; color: var(--gold); }
 .chapter-head { display: flex; align-items: center; flex-wrap: wrap; column-gap: var(--s4); row-gap: var(--s1); margin-block-end: var(--s4); }
 .chapter-head h1 { flex: 0 1 auto; font-size: clamp(1.375rem, 2.4vw, 1.75rem); letter-spacing: -.03em; font-weight: 770; }
 .chapter-head--continued h1 { font-size: 1rem; font-weight: 660; letter-spacing: -.015em; }
-.screen-position, .eyebrow, .series-count, .series-coming, .block-label, .place {
+.eyebrow, .series-count, .series-coming, .block-label, .place {
   font-size: .8125rem; line-height: 1.45; font-weight: 710; color: var(--quiet);
 }
-.chapter-kicker:empty { display: none; }
 .page-blocks, .scene-copy, .scene-lead { display: grid; gap: var(--s4); min-inline-size: 0; }
 .page-blocks { gap: clamp(1rem, 2.6vw, 1.5rem); }
 .scene-copy, .scene-lead { inline-size: min(100%, var(--reading-width)); justify-self: center; }
@@ -335,6 +334,4 @@ dialog::backdrop { background: #121b2caa; }
   body:not(.reading) #seriesBack { order: 3; flex-basis: 100%; }
   .episode-entry--available .release-cover { flex-basis: 52px; }
   .chapter-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
-  .chapter-kicker { grid-column: 1; }
-  .chapter-head .art-expand { grid-area: 1 / 2 / span 2; }
 }

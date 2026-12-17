@@ -473,10 +473,8 @@
     $('next').disabled = lastScene;
     $('next').hidden = flow && lastScene && page.blocks.some(block => block.type === 'notes');
     const heading = el('header', 'chapter-head');
-    const line = el('div', 'chapter-kicker');
-    if (screenLabel) line.append(el('p', 'screen-position', screenLabel));
     if (flow && state.part > 1) heading.classList.add('chapter-head--continued');
-    heading.append(el('h1', '', title), line);
+    heading.append(el('h1', '', title));
     $('sceneStatus').textContent = [title, screenLabel, positionLabel].filter(Boolean).join(' · ');
     $('original').title = t.originalHelp;
     if (!flow) {
