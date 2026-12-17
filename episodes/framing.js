@@ -173,3 +173,34 @@ Object.assign(window.questFrames['episodes/02/art/E02-P10-01.webp'], {width: 125
 Object.assign(window.questFrames['episodes/02/art/E02-P10-02.webp'], {width: 1254, height: 1254, widths: questMobileWidths});
 Object.assign(window.questFrames['episodes/02/art/E02-P11-01.webp'], {width: 1254, height: 1254, widths: questMobileWidths});
 Object.assign(window.questFrames['episodes/02/art/E02-P12-01.webp'], {width: 1254, height: 1254, widths: questMobileWidths});
+
+// Episode 02. Coordinates mark an approach just outside the speaking face.
+// For a shared column, only the speaker nearest that edge is eligible.
+const episodeTwoSpeech = {
+  'P02-02': {dialogueMobile: [.60, .022, .37, .19, .585, .26]},
+  'P02-03': {dialogueSide: {edge: 'right', x: .60, y: .305}},
+  'P03-01': {dialogueSide: {edge: 'left', x: .22, y: .302}},
+  'P03-02': {dialogueSide: {edge: 'right', x: .903, y: .407}},
+  'P04-01': {dialogueSide: {edge: 'right', x: .808, y: .281}},
+  'P05-01': {dialogueSide: {edge: 'right', x: .729, y: .174}},
+  'P05-02': {dialogueSide: {edge: 'left', x: .168, y: .429}},
+  'P05-03': {dialogueSide: {edge: 'right', x: .947, y: .451}},
+  'P06-01': {dialogueSide: {edge: 'right', line: 1, x: .895, y: .498}},
+  'P07-01': {dialogueSide: {edge: 'left', x: .149, y: .450}},
+  'P07-02': {dialogueSide: {edge: 'right', x: .964, y: .439}},
+  'P08-01': {
+    dialogueSide: {edge: 'left', x: .144, y: .525},
+    dialogueMobile: [.055, .026, .86, .28, .219, .451]
+  },
+  'P08-02': {dialogueSide: {edge: 'left', x: .159, y: .292}},
+  'P09-01': {dialogueMobile: [.075, .024, .85, .22, .421, .283]},
+  'P09-02': {dialogueSide: {edge: 'left', x: .185, y: .325}},
+  'P10-01': {
+    dialogueSide: {edge: 'right', x: .662, y: .432},
+    dialogueMobile: [.06, .025, .86, .25, .587, .367]
+  }
+};
+for (const [frameId, speech] of Object.entries(episodeTwoSpeech)) {
+  if (speech.dialogueSide) speech.dialogueSide.safeEntry = true;
+  Object.assign(window.questFrames['episodes/02/art/E02-' + frameId + '.webp'], speech);
+}

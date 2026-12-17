@@ -538,6 +538,16 @@ dialog::backdrop { background: var(--backdrop); }
 .dialogue-panel:has(img[src^="episodes/02/"])::before {
   content: none;
 }
+.dialogue-panel[data-mobile-overlay] > .bubble-group {
+  position: absolute;
+  inset-inline-start: var(--mobile-bubble-left);
+  inset-block-start: var(--mobile-bubble-top);
+  inline-size: var(--mobile-bubble-width);
+}
+.dialogue-panel[data-mobile-overlay] .speech-balloon:only-child {
+  inline-size: 100%;
+  max-inline-size: none;
+}
 @media (min-width: 52rem) and (min-aspect-ratio: 4/3) {
   .dialogue-panel[data-side-layout]:has(img[src^="episodes/02/"]) > .bubble-group {
     inset-block-start: 0;

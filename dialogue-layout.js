@@ -1,4 +1,32 @@
 (() => {
+  function mobileTail(panel, group, bubble, art, outer, tails) {
+    // Coordinates describe clear artwork, not the surrounding stage. Fall
+    // back to the signed balloon when a translation or font size cannot fit.
+    const [slotX, slotY, slotWidth, slotHeight, tipX, tipY] =
+      panel.dataset.mobileBalloon.split(',').map(Number);
+    panel.style.setProperty('--mobile-bubble-left', art.left + art.width * slotX + 'px');
+    panel.style.setProperty('--mobile-bubble-top', art.top + art.height * slotY + 'px');
+    panel.style.setProperty('--mobile-bubble-width', art.width * slotWidth + 'px');
+    panel.dataset.mobileOverlay = '';
+    const label = bubble.querySelector('.block-label');
+    label?.classList.add('visually-hidden');
+    const box = group.getBoundingClientRect();
+    const x = art.left + art.width * tipX;
+    const y = art.top + art.height * tipY;
+    const baseY = box.bottom - outer.top - 1;
+    const baseX = Math.max(box.left - outer.left + 14, Math.min(x, box.right - outer.left - 14));
+    if (box.height > art.height * slotHeight || y - baseY < 7 ||
+        y - baseY > art.height * .27 || Math.abs(x - baseX) > art.width * .14) {
+      delete panel.dataset.mobileOverlay;
+      label?.classList.remove('visually-hidden');
+      return;
+    }
+    const tail = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    const midY = (baseY + y) / 2;
+    tail.setAttribute('d', `M ${baseX - 6} ${baseY} Q ${baseX - 6} ${midY} ${x} ${y} Q ${baseX + 6} ${midY} ${baseX + 6} ${baseY}`);
+    tails.append(tail);
+  }
+
   function positionTails(panel) {
     const image = panel.querySelector('img');
     if (!image?.naturalWidth) return;
@@ -8,6 +36,7 @@
     const layout = getComputedStyle(panel);
     const side = layout.getPropertyValue('--speech-on-side').trim() === 'yes';
     const fillWidth = layout.getPropertyValue('--speech-fill-width').trim() === 'yes';
+    if (!fillWidth) delete panel.dataset.mobileOverlay;
     // A direct tail from the first balloon could cut through the second in a stack.
     const stacked = balloons.length > 1 && getComputedStyle(group).gridTemplateColumns.split(' ').length === 1;
     const directBalloons = new Set(balloons.filter((bubble, index) =>
@@ -46,7 +75,7 @@
       ? Math.max(...balloons.map(bubble => bubble.offsetHeight))
       : group.offsetHeight;
     panel.style.setProperty('--balloons-height', (panel.hasAttribute('data-overlay') ? 0 : balloonsHeight) + 'px');
-    if (fillWidth && matchMedia('(width < 42rem)').matches) {
+    if (fillWidth && !panel.hasAttribute('data-mobile-balloon') && matchMedia('(width < 42rem)').matches) {
       const dock = document.querySelector('.dock');
       const imageHeight = image.clientWidth * image.naturalHeight / image.naturalWidth;
       const padding = parseFloat(layout.paddingTop) + parseFloat(layout.paddingBottom);
@@ -62,7 +91,12 @@
     }
     const tails = panel.querySelector('.dialogue-tails');
     tails.replaceChildren();
-    if (fillWidth) return;
+    if (fillWidth) {
+      if (panel.hasAttribute('data-mobile-balloon') && balloons.length === 1) {
+        mobileTail(panel, group, balloons[0], fit(), outer, tails);
+      }
+      return;
+    }
     const {width, height, left, top} = fit();
     // Measure every balloon before toggling labels, which can change its height.
     const boxes = balloons.map(bubble => ({bubble, rect: bubble.getBoundingClientRect()}));
@@ -88,7 +122,19 @@
         bubble.querySelector('.block-label')?.classList.toggle('visually-hidden', !obstructed && pointsOutward);
         if (obstructed || !pointsOutward) continue;
         const bendX = (x + targetX) / 2;
-        tail.setAttribute('d', `M ${x} ${y - 7} Q ${bendX} ${y - 7} ${targetX} ${targetY} Q ${bendX} ${y + 7} ${x} ${y + 7}`);
+        if (bubble.hasAttribute('data-safe-entry')) {
+          // A reviewed horizontal corridor inside the artwork. Make the
+          // vertical turn in the gap outside it, regardless of text wraps.
+          const entryX = fromLeft ? left : left + width;
+          const gapX = (x + entryX) / 2;
+          if ((fromLeft && x >= entryX) || (!fromLeft && x <= entryX)) {
+            bubble.querySelector('.block-label')?.classList.remove('visually-hidden');
+            continue;
+          }
+          tail.setAttribute('d', `M ${x} ${y - 6} Q ${gapX} ${y - 6} ${entryX} ${targetY - 3} L ${targetX} ${targetY} L ${entryX} ${targetY + 3} Q ${gapX} ${y + 6} ${x} ${y + 6}`);
+        } else {
+          tail.setAttribute('d', `M ${x} ${y - 7} Q ${bendX} ${y - 7} ${targetX} ${targetY} Q ${bendX} ${y + 7} ${x} ${y + 7}`);
+        }
         tails.append(tail);
         continue;
       }

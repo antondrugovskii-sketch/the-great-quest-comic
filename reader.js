@@ -660,6 +660,9 @@
     const framing = frames[asset(visual.src)];
     if (framing?.dialogueSpace) panel.dataset.clearTop = framing.dialogueSpace;
     if (framing?.dialogueSide) panel.dataset.sideLayout = framing.dialogueSide.edge || 'right';
+    if (lines.length === 1 && framing?.dialogueMobile) {
+      panel.dataset.mobileBalloon = framing.dialogueMobile.join(',');
+    }
     panel.style.setProperty('--scene-art', `url("${frame.querySelector('img').src}")`);
     if (lines.length === 2 && lines[0].anchor?.x > lines[1].anchor?.x) panel.dataset.sequence = 'cross';
     const group = el('div', 'bubble-group');
@@ -685,6 +688,7 @@
         if (Number.isFinite(sideAnchor.x) && Number.isFinite(sideAnchor.y)) {
           bubble.dataset.sideX = sideAnchor.x;
           bubble.dataset.sideY = sideAnchor.y;
+          if (sideAnchor.safeEntry) bubble.dataset.safeEntry = '';
         }
       }
       group.append(bubble);
