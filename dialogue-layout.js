@@ -5,13 +5,14 @@
     const group = panel.querySelector('.bubble-group');
     const outer = panel.getBoundingClientRect();
     const balloons = [...group.children];
+    const side = getComputedStyle(panel).getPropertyValue('--speech-on-side').trim() === 'yes';
     // A direct tail from the first balloon could cut through the second in a stack.
     const stacked = balloons.length > 1 && getComputedStyle(group).gridTemplateColumns.split(' ').length === 1;
     const directBalloons = new Set(balloons.filter((bubble, index) =>
       bubble.hasAttribute('data-tail-bend-x') && !(stacked && index < balloons.length - 1)
     ));
     for (const bubble of balloons) {
-      bubble.querySelector('.block-label')?.classList.toggle('visually-hidden', directBalloons.has(bubble));
+      bubble.querySelector('.block-label')?.classList.toggle('visually-hidden', side || directBalloons.has(bubble));
     }
     const fit = () => {
       const box = image.getBoundingClientRect();
@@ -35,15 +36,24 @@
       const margin = directBalloons.size ? 12 : 28;
       if (group.offsetHeight + margin > clear) delete panel.dataset.overlay;
     }
-    panel.style.setProperty('--balloons-height', (panel.hasAttribute('data-overlay') ? 0 : group.offsetHeight) + 'px');
+    panel.style.setProperty('--balloons-height', (side || panel.hasAttribute('data-overlay') ? 0 : group.offsetHeight) + 'px');
     const {width, height, left, top} = fit();
     const tails = panel.querySelector('.dialogue-tails');
     tails.replaceChildren();
     for (const bubble of balloons) {
       if (!bubble.hasAttribute('data-x')) continue;
       const rect = bubble.getBoundingClientRect();
-      const targetX = left + width * Number(bubble.dataset.x);
-      const targetY = top + height * Number(bubble.dataset.y);
+      const targetX = left + width * Number(side ? panel.dataset.sideX : bubble.dataset.x);
+      const targetY = top + height * Number(side ? panel.dataset.sideY : bubble.dataset.y);
+      const tail = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      if (side) {
+        const x = rect.left - outer.left + 1;
+        const y = Math.max(rect.top - outer.top + 18, Math.min(targetY, rect.bottom - outer.top - 18));
+        const bendX = (x + targetX) / 2;
+        tail.setAttribute('d', `M ${x} ${y - 7} Q ${bendX} ${y - 7} ${targetX} ${targetY} Q ${bendX} ${y + 7} ${x} ${y + 7}`);
+        tails.append(tail);
+        continue;
+      }
       const bendX = directBalloons.has(bubble) ? bubble.dataset.tailBendX : undefined;
       const baseX = bendX === undefined ? targetX : left + width * Number(bendX);
       const x = Math.max(rect.left - outer.left + 16, Math.min(baseX, rect.right - outer.left - 16));
@@ -55,7 +65,6 @@
       const reach = Math.min(maxReach, Math.max(7, panel.hasAttribute('data-overlay') ? targetY - y : top - y));
       const tipX = x + dx * reach / length;
       const tipY = y + dy * reach / length;
-      const tail = document.createElementNS('http://www.w3.org/2000/svg', 'path');
       if (bendX !== undefined && dy > 10) {
         const bendY = y + dy * .7;
         const approachX = targetX - Math.sign(dx) * 12;

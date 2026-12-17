@@ -241,6 +241,19 @@ body:not(.reading) #seriesBack { order: initial; color: var(--link); }
   position: absolute; inset-inline-start: var(--bubble-left); inset-block-start: var(--bubble-top);
   inline-size: var(--bubble-width);
 }
+@media (min-width: 52rem) and (min-aspect-ratio: 4/3) {
+  .dialogue-panel[data-side-x] {
+    --speech-on-side: yes;
+    grid-template-columns: minmax(0, min(63%, var(--beat-height))) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    gap: clamp(20px, 3vw, 42px);
+  }
+  .dialogue-panel[data-side-x] > .dialogue-art { grid-area: 1 / 1; }
+  .dialogue-panel[data-side-x] > .bubble-group {
+    grid-area: 1 / 2; align-self: center; position: relative; inset-block-start: min(4rem, 8vh);
+  }
+  .dialogue-panel[data-side-x] .speech-balloon { justify-self: start; }
+}
 .dialogue-tails { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; z-index: 2; pointer-events: none; }
 .dialogue-tails path { fill: var(--speech-bubble); stroke: var(--speech-border); stroke-width: 1; stroke-linejoin: round; }
 .scene-vignette {

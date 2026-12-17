@@ -648,8 +648,12 @@
     const panel = el('div', 'dialogue-panel');
     const frame = art(visual);
     frame.classList.add('dialogue-art');
-    const clearTop = frames[asset(visual.src)]?.dialogueSpace;
-    if (clearTop) panel.dataset.clearTop = clearTop;
+    const framing = frames[asset(visual.src)];
+    if (framing?.dialogueSpace) panel.dataset.clearTop = framing.dialogueSpace;
+    if (lines.length === 1 && framing?.dialogueSide) {
+      panel.dataset.sideX = framing.dialogueSide.x;
+      panel.dataset.sideY = framing.dialogueSide.y;
+    }
     panel.style.setProperty('--scene-art', `url("${frame.querySelector('img').src}")`);
     if (lines.length === 2 && lines[0].anchor?.x > lines[1].anchor?.x) panel.dataset.sequence = 'cross';
     const group = el('div', 'bubble-group');

@@ -8,7 +8,7 @@ window.questFrames = {
   'episodes/01/art/09-1.webp': {width: 1250, height: 1081, widths: questMobileWidths, layout: 'landscape', dialogueSpace: 0.3},
   'episodes/01/art/10-1.webp': {width: 1250, height: 1112, widths: questMobileWidths, layout: 'landscape', dialogueSpace: 0.22},
   'episodes/01/art/11-1.webp': {width: 1145, height: 1283, widths: questMobileWidths, layout: 'portrait', dialogueSpace: 0.28},
-  'episodes/01/art/12-1.webp': {width: 1250, height: 1214, widths: questMobileWidths, layout: 'multi-panel'},
+  'episodes/01/art/12-1.webp': {width: 1250, height: 1214, widths: questMobileWidths, layout: 'multi-panel', dialogueSide: {x: 0.85, y: 0.72}},
   'episodes/01/art/13-1.webp': {width: 1049, height: 1059, widths: questMobileWidths, layout: 'portrait', dialogueSpace: 0.3},
   'episodes/01/art/14-1.webp': {width: 1145, height: 1342, widths: questMobileWidths, layout: 'portrait', dialogueSpace: 0.31},
   'episodes/01/art/15-1.webp': {
