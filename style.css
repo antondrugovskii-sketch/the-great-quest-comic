@@ -513,6 +513,7 @@ dialog::backdrop { background: var(--backdrop); }
   min-inline-size: 0;
   padding-inline: clamp(.6rem, 2vw, 1rem);
 }
+.release-inline-actions { display: none; }
 .release-more { position: relative; flex: none; }
 .release-more-toggle {
   display: grid;
@@ -522,7 +523,7 @@ dialog::backdrop { background: var(--backdrop); }
   border-radius: var(--radius);
   color: var(--text-primary);
   line-height: 1;
-  letter-spacing: .09em;
+  font-size: 1.35rem;
   cursor: pointer;
   list-style: none;
 }
@@ -556,6 +557,20 @@ dialog::backdrop { background: var(--backdrop); }
   text-decoration: none;
 }
 .release-option:hover { background: var(--control-hover); }
+@media (width >= 42rem) {
+  .release-actions { flex-wrap: wrap; }
+  .release-more { display: none; }
+  .release-inline-actions { display: flex; flex-wrap: wrap; gap: .375rem; }
+  .release-inline-actions .release-option {
+    inline-size: auto;
+    border: 1px solid var(--control-border);
+  }
+}
+@media (width >= 42rem) and (height < 31rem) and (orientation: landscape) and (pointer: coarse) {
+  .release-actions { flex-wrap: nowrap; }
+  .release-more { display: block; }
+  .release-inline-actions { display: none; }
+}
 .release-meter { display: flex; align-items: center; gap: var(--s2); font-size: .8125rem; color: var(--text-secondary); font-weight: 700; }
 .release-progress { accent-color: var(--reading-progress); height: .5rem; width: min(7rem, 65%); }
 

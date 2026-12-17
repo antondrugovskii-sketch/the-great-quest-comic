@@ -460,14 +460,19 @@
           more.name = 'release-actions';
           const summary = el('summary', 'release-more-toggle');
           summary.setAttribute('aria-label', t.moreActions + ' · ' + (name || t.untitledEpisode(number)));
-          const icon = el('span', '', '•••');
+          const icon = el('span', '', '…');
           icon.setAttribute('aria-hidden', 'true');
           summary.append(icon);
           const choices = el('div', 'release-more-options');
-          if (last) choices.append(action(t.restart, () => enter(null), 'release-option'));
+          const inline = el('div', 'release-inline-actions');
+          if (last) {
+            choices.append(action(t.restart, () => enter(null), 'release-option'));
+            inline.append(action(t.restart, () => enter(null), 'release-option'));
+          }
           if (pdf) {
             pdf.className = 'release-option';
             choices.append(pdf);
+            inline.append(pdf.cloneNode(true));
           }
           more.append(summary, choices);
           more.addEventListener('focusout', event => {
@@ -480,7 +485,7 @@
               summary.focus();
             }
           });
-          actions.append(more);
+          actions.append(more, inline);
         }
         body.append(actions);
       } else item.append(el('span', 'series-coming', t.coming));
