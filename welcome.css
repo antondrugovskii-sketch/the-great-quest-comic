@@ -6,7 +6,6 @@ html[data-welcome-entry] body::before { display: none; }
   --entry-text: #0a192a;
   --entry-muted: #455369;
   --entry-accent: #8b5400;
-  --entry-control: #fdf6e9;
   --entry-line: #9b865e;
   --entry-gold: #ffb900;
   background: var(--entry-surface);
@@ -17,7 +16,6 @@ html[data-welcome-entry] body::before { display: none; }
   --entry-text: #f9f6ed;
   --entry-muted: #c1d0df;
   --entry-accent: #ffbd19;
-  --entry-control: #142940;
   --entry-line: #8594a7;
   --entry-shade: linear-gradient(90deg, #091a2d25, #091a2d24 32%, transparent 55%);
 }
@@ -44,18 +42,27 @@ html[data-welcome-entry] body::before { display: none; }
 .welcome-choices { display: flex; align-items: center; gap: 4px; }
 .welcome-choices + .welcome-choices { border-inline-start: 1px solid var(--entry-line); padding-inline-start: clamp(8px, 1.3vw, 20px); }
 .welcome-choices :is(button, select) {
-  min-inline-size: 44px;
+  position: relative;
+  min-inline-size: 40px;
   min-block-size: 44px;
-  padding: 0 .3rem;
-  background: var(--entry-control);
+  padding: 0 .25rem;
+  background: transparent;
   border: 0;
   border-radius: 10px;
   color: var(--entry-text);
   font: inherit;
-  font-weight: 800;
+  font-size: .8rem;
+  font-weight: 760;
 }
-.welcome-choices button[aria-pressed="true"] { box-shadow: inset 0 -3px var(--entry-gold); }
-#welcomeTheme button { font-size: 1.35rem; line-height: 1; }
+.welcome-choices button[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto calc(50% - 8px) 6px;
+  block-size: 2px;
+  border-radius: 1px;
+  background: var(--entry-accent);
+}
+#welcomeTheme button { font-size: 1.08rem; line-height: 1; }
 .welcome-visual { position: absolute; z-index: -1; inset: 0; overflow: hidden; }
 .welcome-visual::after {
   position: absolute;
@@ -147,7 +154,7 @@ html[data-welcome-entry] body::before { display: none; }
 @media (hover: hover) {
   .welcome-open:hover { background: #ffcb49; }
   .welcome-support:hover { border-color: var(--entry-accent); }
-  .welcome-choices button:hover { outline: 1px solid var(--entry-line); }
+  .welcome-choices button:hover { color: var(--entry-accent); }
 }
 
 @media (width < 880px) and (orientation: portrait) {
@@ -166,14 +173,14 @@ html[data-welcome-entry] body::before { display: none; }
   .welcome-choices { gap: 0; }
   .welcome-choices + .welcome-choices { border-inline-start: 0; padding-inline-start: 0; }
   .welcome-choices :is(button, select) {
-    min-inline-size: 38px; font-size: .8rem;
+    min-inline-size: 38px; font-size: .75rem;
     background: transparent; border-radius: 6px;
   }
   .welcome-choices button[aria-pressed="true"] {
     color: var(--entry-text); background: transparent;
     box-shadow: inset 0 -2px var(--entry-gold);
   }
-  #welcomeTheme button { font-size: 1.18rem; }
+  #welcomeTheme button { font-size: 1rem; }
   .welcome-visual {
     position: relative; grid-area: art; justify-self: center;
     inline-size: min(100%, 42rem);
