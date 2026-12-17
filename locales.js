@@ -3,7 +3,8 @@ window.questLocales = {
     label: 'Русский', short: 'RU', direction: 'ltr', language: 'Язык', mode: 'Режим чтения',
     welcome: {
       title: 'LUMEN · Студия христианских комиксов',
-      tagline: 'Истории, несущие свет.',
+      tagline: ['Истории,', 'несущие свет.'],
+      welcomeDescription: 'Комиксы о дружбе, вере и выборе.',
       openComics: 'Открыть комиксы',
       selectLanguage: 'Выбрать язык',
       toggleTheme: 'Оформление страницы',
@@ -40,7 +41,8 @@ window.questLocales = {
     label: 'English', short: 'EN', direction: 'ltr', language: 'Language', mode: 'Reading mode',
     welcome: {
       title: 'LUMEN · Christian Comics Studio',
-      tagline: 'Stories that carry light.',
+      tagline: ['Stories that', 'carry light.'],
+      welcomeDescription: 'Comics about friendship, faith, and the choices we make.',
       openComics: 'Explore comics',
       selectLanguage: 'Choose a language',
       toggleTheme: 'Page appearance',

@@ -18,14 +18,14 @@ html[data-welcome-entry] body::before {
 }
 .welcome-cover {
   display: grid;
-  grid-template: "header header" auto "copy art" 1fr / minmax(15rem, .82fr) minmax(0, 1.4fr);
+  grid-template: "header header" auto "copy art" 1fr / minmax(16rem, .92fr) minmax(0, 1.4fr);
   align-items: center;
-  gap: clamp(14px, 4vw, 66px);
+  gap: clamp(14px, 3vw, 48px);
   min-block-size: 100svh;
   max-inline-size: 83rem;
   margin-inline: auto;
   padding-block: max(12px, env(safe-area-inset-top))
-    max(clamp(24px, 5svh, 56px), env(safe-area-inset-bottom));
+    max(clamp(24px, 9svh, 76px), env(safe-area-inset-bottom));
 }
 .welcome-header {
   grid-area: header;
@@ -72,15 +72,21 @@ html[data-welcome-entry] body::before {
   content: "";
 }
 #welcomeTagline {
-  max-inline-size: 12ch;
   margin: 0;
   color: var(--text-primary);
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(2.45rem, 5.2vw, 5.7rem);
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -.046em;
-  text-wrap: balance;
+  font-size: clamp(2rem, 3.7vw, 4.15rem);
+  font-weight: 850;
+  line-height: 1.04;
+  letter-spacing: -.055em;
+}
+#welcomeTagline span { display: block; text-wrap: balance; }
+#welcomeTagline span + span { color: var(--entry-accent); }
+.welcome-description {
+  max-inline-size: 36ch;
+  margin-block: .8rem 0;
+  color: var(--text-secondary);
+  font-size: clamp(.9rem, 1.4vw, 1.06rem);
+  line-height: 1.45;
 }
 .welcome-open {
   display: inline-flex;
@@ -89,9 +95,9 @@ html[data-welcome-entry] body::before {
   gap: 1.25rem;
   min-block-size: 48px;
   max-inline-size: 100%;
-  margin-block-start: clamp(1rem, 4svh, 2.1rem);
+  margin-block-start: clamp(.9rem, 3.5svh, 1.8rem);
   padding: .55rem 1rem;
-  border-radius: 6px;
+  border-radius: 12px;
   background: var(--brand-gold);
   color: var(--brand-navy);
   font-size: clamp(.9375rem, 1.5vw, 1.0625rem);
@@ -114,6 +120,7 @@ html[data-welcome-entry] body::before {
   max-block-size: 68svh;
   block-size: auto;
   border-radius: clamp(8px, 1.5vw, 18px);
+  box-shadow: 0 0 0 1px var(--border), 0 12px 32px #07122124;
 }
 
 @media (width < 880px) and (orientation: portrait) {
@@ -125,12 +132,14 @@ html[data-welcome-entry] body::before {
   .welcome-logo { inline-size: 88px; block-size: 58px; }
   .welcome-header { padding-block-end: .125rem; }
   .welcome-copy { inline-size: min(100%, 34rem); justify-self: center; }
-  .welcome-art img { max-block-size: min(57svh, calc(100svh - 19rem), 38rem); }
-  #welcomeTagline { font-size: clamp(2.2rem, 9vw, 4rem); }
+  .welcome-art img { max-block-size: min(57svh, calc(100svh - 22rem - env(safe-area-inset-top) - env(safe-area-inset-bottom)), 38rem); }
+  #welcomeTagline { font-size: clamp(1.95rem, 8.3vw, 3.75rem); }
+  .welcome-description { margin-block-start: .525rem; }
   .welcome-open { margin-block-start: clamp(.8rem, 2svh, 1.35rem); }
 }
 @media (height < 650px) and (orientation: portrait) {
-  .welcome-art img { max-block-size: 41svh; }
+  .welcome-art img { max-block-size: min(41svh, max(8rem, calc(100svh - 18.5rem))); }
+  .welcome-cover { gap: .55rem; padding-block-end: max(.875rem, env(safe-area-inset-bottom)); }
 }
 @media (height < 520px) and (orientation: landscape) {
   .welcome-cover { gap: clamp(.5rem, 2.5vw, 1.5rem); padding-block-end: max(.75rem, env(safe-area-inset-bottom)); }

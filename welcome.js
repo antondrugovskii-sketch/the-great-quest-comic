@@ -76,7 +76,10 @@
     root.lang = locale;
     root.dir = t.direction;
     document.title = labels.title;
-    view.querySelector('#welcomeTagline').textContent = labels.tagline;
+    view.querySelectorAll('#welcomeTagline span').forEach((line, index) => {
+      line.textContent = labels.tagline[index];
+    });
+    view.querySelector('.welcome-description').textContent = labels.welcomeDescription;
     view.querySelector('#welcomeOpen span').textContent = labels.openComics;
     const skip = view.querySelector('#welcomeSkip');
     skip.textContent = labels.skip;
