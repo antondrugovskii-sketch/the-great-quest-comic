@@ -100,10 +100,11 @@
       visual.append(inset.cloneNode(true));
     }
     $('viewerTitle').textContent = image.alt || t.fullImage;
+    $('viewerZoom').setAttribute('aria-label', t.zoom);
     $('viewerImage').replaceChildren(visual);
+    setViewerZoom(false);
     handleImageError(visual, enlarged);
     viewer.showModal();
-    if (document.fullscreenEnabled) viewer.requestFullscreen?.().catch(() => {});
   }
   function artwork(src, alt, className, inset) {
     const format = frames[src] || {};
@@ -124,7 +125,7 @@
     if (format.mobile) {
       const picture = el('picture');
       const alternate = el('source');
-      alternate.media = '(max-width: 36rem)';
+      alternate.media = '(max-width: 36rem), (width < 64rem) and (orientation: portrait)';
       alternate.srcset = format.mobile.src;
       alternate.width = format.mobile.width;
       alternate.height = format.mobile.height;
@@ -174,6 +175,10 @@
   const readingStart = (data) => data.readingOrder?.[0] ?? data.firstStory ?? 1;
   const cutsFor = (page, data = episode) => data?.readingCuts?.[page] || [];
   const partCount = (page, data = episode) => cutsFor(page, data).length + 1;
+  function blocksForPart(page, part) {
+    const cuts = cutsFor(page);
+    return episode.pages[page - 1].blocks.slice(cuts[part - 2] ?? 0, cuts[part - 1]);
+  }
   const scenesIn = (pages, data = episode) => pages.reduce((total, page) => total + partCount(page, data), 0);
   function adjacent(offset) {
     const part = state.part + offset;
@@ -568,8 +573,7 @@
     const body = el('div', 'page-blocks');
     const lead = el('div', 'scene-lead');
     const firstBlock = cuts[state.part - 2] ?? 0;
-    const afterLast = cuts[state.part - 1] ?? page.blocks.length;
-    const blocks = page.blocks.slice(firstBlock, afterLast);
+    const blocks = blocksForPart(state.page, state.part);
     let content = body;
     let ownArt;
     let dialogue;
@@ -609,10 +613,20 @@
     }
     const image = body.querySelector('img');
     if (image) {
-      const expand = action('↗', () => openImage(image), 'art-expand');
+      const expand = action('', () => openImage(image), 'art-expand');
       expand.setAttribute('aria-label', t.fullImage);
+      expand.setAttribute('aria-haspopup', 'dialog');
       expand.title = t.fullImage;
+      const icon = el('span', 'zoom-icon');
+      icon.setAttribute('aria-hidden', 'true');
+      expand.append(icon);
       heading.append(expand);
+      image.classList.add('zoomable-art');
+      image.addEventListener('click', () => {
+        if (swipeTurned) return;
+        expand.focus({preventScroll: true});
+        openImage(image);
+      });
     }
     article.replaceChildren(heading, body);
     if (dialogue) {
@@ -806,7 +820,14 @@
         }, 'jump');
         const index = state.mode === 'flow' ? scenesIn(order.slice(0, i)) + part : i + 1;
         const label = el('span', 'jump-label', translated(item.title));
-        if (count > 1) label.append(el('small', '', t.readingPart(part, count)));
+        if (count > 1) {
+          const blocks = blocksForPart(page, part);
+          const titled = blocks.find(block => block.type === 'example' || block.type === 'question');
+          const place = blocks.find(block => block.type === 'place');
+          const detail = translated(titled?.heading) ||
+            (blocks.some(block => block.type === 'scripture') ? t.verse : translated(place?.text));
+          if (detail) label.append(el('small', '', detail));
+        }
         jump.append(el('span', 'jump-number', index), label);
         if (state.page === page && (state.mode === 'original' || state.part === part)) {
           jump.setAttribute('aria-current', 'location');
@@ -815,7 +836,11 @@
       }
     });
     dialog.showModal();
-    menu.querySelector('[aria-current]')?.scrollIntoView({block:'nearest'});
+    const active = menu.querySelector('[aria-current]');
+    if (active) {
+      active.focus({preventScroll: true});
+      active.scrollIntoView({block:'nearest'});
+    }
   }
   $('languages').addEventListener('change', event => current({lang:event.target.value}, {moveFocus:false}));
   $('skip').addEventListener('click', event => {
@@ -873,16 +898,29 @@
     $('showControls').focus({preventScroll: true});
   });
   $('showControls').addEventListener('click', showControls);
+  function setViewerZoom(zoomed) {
+    const zoom = $('viewerZoom');
+    const viewport = $('viewerImage');
+    viewport.classList.toggle('viewer-zoomed', zoomed);
+    viewport.tabIndex = zoomed ? 0 : -1;
+    viewport.setAttribute('aria-label', ui().fullImage);
+    zoom.setAttribute('aria-pressed', String(zoomed));
+    zoom.title = zoomed ? ui().zoomOut : ui().zoom;
+    zoom.textContent = zoomed ? '−' : '+';
+    if (!zoomed) viewport.scrollTo(0, 0);
+  }
+  $('viewerZoom').addEventListener('click', () => setViewerZoom(!$('viewerImage').classList.contains('viewer-zoomed')));
   $('viewerClose').addEventListener('click', () => viewer.close());
   viewer.addEventListener('close', () => {
-    if (document.fullscreenElement === viewer) document.exitFullscreen?.().catch(() => {});
     $('viewerImage').replaceChildren();
   });
   $('prev').addEventListener('click', () => turn(-1));
   $('next').addEventListener('click', () => turn(1));
   let swipe;
+  let swipeTurned = false;
   document.addEventListener('pointerdown', (event) => {
     swipe = null;
+    swipeTurned = false;
     if (!episode || document.querySelector('dialog[open]') || event.target.closest('.zoomed') || !event.isPrimary || event.pointerType !== 'touch' ||
         event.target.closest('.masthead, #readerTools, #dock, a, button, textarea, input, select, [contenteditable]')) return;
     swipe = {id:event.pointerId, x:event.clientX, y:event.clientY};
@@ -894,6 +932,7 @@
     const dy = event.clientY - swipe.y;
     swipe = null;
     if (!getSelection()?.toString() && Math.abs(dx) >= 55 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      swipeTurned = true;
       const forward = ui().direction === 'rtl' ? dx > 0 : dx < 0;
       turn(forward ? 1 : -1);
     }

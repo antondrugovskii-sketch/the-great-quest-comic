@@ -192,6 +192,15 @@ body:not(.reading) #seriesBack { order: initial; color: var(--link); }
   border-radius: var(--radius); font-size: 1.125rem;
 }
 .art-expand:hover { background: var(--control-hover); }
+.zoomable-art { cursor: zoom-in; }
+.zoom-icon {
+  position: relative; inline-size: 12px; block-size: 12px; border: 1.8px solid currentColor;
+  border-radius: 50%; margin: -3px 3px 0 0;
+}
+.zoom-icon::after {
+  position: absolute; content: ""; inline-size: 7px; block-size: 1.8px;
+  background: currentColor; inset: 8px auto auto 8px; transform: rotate(45deg); transform-origin: left center;
+}
 .scene-context { max-inline-size: min(100%, var(--reading-width)); }
 
 .dialogue-panel {
@@ -296,12 +305,18 @@ dialog::backdrop { background: var(--backdrop); }
   --line: var(--footer-hover); width: calc(100% - var(--left) - var(--right)); max-inline-size: 90rem;
   background: var(--footer); color: var(--footer-text); border: 0; padding: var(--s3);
 }
-.viewer:fullscreen { width: 100%; max-inline-size: none; max-height: 100%; border-radius: 0; }
 .viewer h2 { color: var(--footer-text); }
 .viewer img { max-block-size: calc(80dvh - 70px); object-fit: contain; inline-size: auto; margin-inline: auto; }
-.viewer:fullscreen img { max-block-size: calc(100dvh - 83px); }
 .viewer .art-visual:has(.art-inset) { inline-size: min(100%, calc((80dvh - 70px) * var(--image-ratio)), var(--image-width)); margin-inline: auto; }
-.viewer:fullscreen .art-visual:has(.art-inset) { inline-size: min(100%, calc((100dvh - 83px) * var(--image-ratio)), var(--image-width)); }
+
+.viewer-actions { display: flex; flex: none; gap: var(--s2); }
+.viewer-actions button[aria-pressed=true] { background: var(--active); color: var(--button-primary-text); }
+.viewer-image.viewer-zoomed { max-block-size: calc(80dvh - 70px); overflow: auto; }
+.viewer-image.viewer-zoomed .art-visual { inline-size: 165%; max-inline-size: none; margin: 0; }
+.viewer-image.viewer-zoomed img { inline-size: 100%; max-block-size: none; }
+@media (max-width: 36rem) {
+  .viewer { width: calc(100% - var(--s2)); }
+}
 
 .library { padding-block: clamp(1.25rem, 3vw, 2rem) var(--s8); }
 .library-title { font-size: var(--type-display); margin-block-end: var(--s6); font-weight: 780; letter-spacing: -.04em; }
@@ -362,6 +377,9 @@ dialog::backdrop { background: var(--backdrop); }
   .cover { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
   .bubble-group:has(> :nth-child(2)):not(:has(> :nth-child(3))) { grid-template-columns: 1fr 1fr; }
   body:not(.reading) .mast-inner { gap: var(--s4); }
+}
+@media (36rem < width < 64rem) and (orientation: portrait) {
+  .page-blocks > .art:has(picture) { max-inline-size: 38rem; }
 }
 @media (min-width: 64rem) {
   .reading:not(.focus-reading) .reader:has(.page-blocks) { padding-block-end: calc(60px + var(--bottom)); }

@@ -9,13 +9,13 @@
 <link rel="icon" href="brand/lumen-icon-192.png">
 <link rel="apple-touch-icon" href="brand/lumen-icon-192.png">
 <link rel="stylesheet" href="fonts/inter.css">
-<link rel="stylesheet" href="style.css?v=28">
+<link rel="stylesheet" href="style.css?v=29">
 <script src="theme.js?v=1"></script>
 <title>LUMEN · Комиксы</title>
 <script defer src="episodes/catalog.js?v=30"></script>
 <script defer src="episodes/framing.js?v=28"></script>
 <script defer src="locales.js?v=27"></script>
-<script defer src="reader.js?v=30"></script>
+<script defer src="reader.js?v=31"></script>
 </head>
 <body>
 <a class="skip" href="#page" id="skip">К чтению</a>
@@ -65,7 +65,13 @@
   <button id="focusToggle"></button>
 </dialog>
 <dialog class="viewer" id="viewer" aria-labelledby="viewerTitle">
-  <div class="dialog-head"><h2 id="viewerTitle"></h2><button id="viewerClose">×</button></div>
+  <div class="dialog-head">
+    <h2 id="viewerTitle"></h2>
+    <div class="viewer-actions">
+      <button id="viewerZoom" type="button" aria-controls="viewerImage" aria-pressed="false">+</button>
+      <button id="viewerClose" type="button" autofocus>×</button>
+    </div>
+  </div>
   <div class="viewer-image" id="viewerImage"></div>
 </dialog>
 </body>
