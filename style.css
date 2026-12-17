@@ -529,3 +529,22 @@ dialog::backdrop { background: var(--backdrop); }
   .episode-entry--available .release-cover { flex-basis: 52px; }
   .chapter-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
 }
+
+/* The second issue uses the page's map behind its full, clean artwork. */
+.dialogue-panel:has(img[src^="episodes/02/"]) {
+  background: transparent;
+  padding-inline: 0;
+}
+.dialogue-panel:has(img[src^="episodes/02/"])::before {
+  content: none;
+}
+@media (min-width: 52rem) and (min-aspect-ratio: 4/3) {
+  .dialogue-panel[data-side-layout]:has(img[src^="episodes/02/"]) > .bubble-group {
+    inset-block-start: 0;
+  }
+}
+@media (42rem <= width < 64rem) and (orientation: portrait) {
+  .dialogue-panel:has(img[src^="episodes/02/"]) img {
+    max-block-size: clamp(20rem, 100svh - 21rem, 45rem);
+  }
+}

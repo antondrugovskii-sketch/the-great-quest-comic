@@ -37,8 +37,8 @@ window.questCatalog = [
       }
     },
     planned: {
-      ru: [null, 'В поисках Бога', 'Иисус', 'Что значит быть христианином', 'Слово Бога', 'Грех', 'Распятие Христа', 'Покаяние', 'Крещение', 'Церковь', 'Финал'],
-      en: [null, 'In Search of God', 'Jesus', 'What It Means to Be a Christian', 'The Word of God', 'Sin', 'The Crucifixion of Christ', 'Repentance', 'Baptism', 'The Church', 'Finale']
+      ru: [null, 'Бог в нашем районе', 'Ученики в мегаполисе', 'Что значит быть христианином', 'Слово Бога', 'Грех', 'Распятие Христа', 'Покаяние', 'Крещение', 'Церковь', 'Финал'],
+      en: [null, 'God in Our Neighborhood', 'Disciples in the City', 'What It Means to Be a Christian', 'The Word of God', 'Sin', 'The Crucifixion of Christ', 'Repentance', 'Baptism', 'The Church', 'Finale']
     },
     episodes: [
       {
@@ -53,6 +53,34 @@ window.questCatalog = [
         printSize: [1232, 1772],
         printRevision: 5,
         downloads: {ru: 'The-Great-Quest-RU.pdf', en: 'The-Great-Quest-EN.pdf'}
+      },
+      {
+        "id": "02",
+        "number": 2,
+        "title": {
+          "ru": "Бог в нашем районе",
+          "en": "God in Our Neighborhood"
+        },
+        "description": {
+          "ru": "На скейт-площадке Миша пытается предупредить того, кто не может его понять. Позже, в школе, ему самому предстоит сказать то, что страшно произнести. За один день у друзей возникает вопрос. Как узнать Бога, если Он кажется далёким? История, отрывки из Евангелия и шаг на неделю для самостоятельного чтения и разговора с друзьями, семьёй или группой.",
+          "en": "At the skatepark, Misha tries to warn someone who can’t understand him. Later, at school, he has to say something he’s afraid to admit. Over the course of one day, the friends begin to wonder how they can get to know God when He seems far away. Includes Gospel readings and a step for the week, whether you’re reading on your own or talking with friends, family, or a group."
+        },
+        "cover": {
+          "src": "episodes/02/art/E02-C01.webp",
+          "alt": {
+            "ru": "Миша и трое друзей идут по району.",
+            "en": "Misha and three friends walk through the neighborhood."
+          }
+        },
+        "printSize": [
+          1232,
+          1772
+        ],
+        "printRevision": 1,
+        "downloads": {
+          "ru": "The-Great-Quest-02-RU.pdf",
+          "en": "The-Great-Quest-02-EN.pdf"
+        }
       }
     ]
   },

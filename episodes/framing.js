@@ -24,3 +24,152 @@ window.questFrames = {
   'series/the-house-that-listens.webp': {width: 1200, height: 1127, widths: questMobileWidths, layout: 'landscape'},
   'series/the-house-that-listens-en.webp': {width: 1200, height: 1200, widths: questMobileWidths, layout: 'landscape', coverFocus: '50% 28%'}
 };
+
+
+Object.assign(window.questFrames, {
+  "episodes/02/art/E02-C01.webp": {
+    "layout": "portrait"
+  },
+  "episodes/02/art/E02-P02-01.webp": {
+    "layout": "landscape"
+  },
+  "episodes/02/art/E02-P02-02.webp": {
+    "layout": "landscape",
+    "dialogueSide": {
+      "edge": "right"
+    },
+    "width": 1254,
+    "height": 1254
+  },
+  "episodes/02/art/E02-P02-03.webp": {
+    "layout": "landscape",
+    "dialogueSide": {
+      "edge": "left"
+    }
+  },
+  "episodes/02/art/E02-P03-01.webp": {
+    "layout": "landscape",
+    "dialogueSide": {
+      "edge": "left"
+    }
+  },
+  "episodes/02/art/E02-P03-02.webp": {
+    "layout": "landscape",
+    "dialogueSide": {
+      "edge": "right"
+    }
+  },
+  "episodes/02/art/E02-P04-01.webp": {
+    "layout": "landscape",
+    "dialogueSide": {
+      "edge": "right"
+    }
+  },
+  "episodes/02/art/E02-P05-01.webp": {
+    "layout": "landscape",
+    "dialogueSide": {
+      "edge": "right"
+    }
+  },
+  "episodes/02/art/E02-P05-02.webp": {
+    "layout": "landscape",
+    "dialogueSide": {
+      "edge": "right"
+    }
+  },
+  "episodes/02/art/E02-P05-03.webp": {
+    "layout": "landscape",
+    "dialogueSide": {
+      "edge": "right"
+    }
+  },
+  "episodes/02/art/E02-P06-01.webp": {
+    "layout": "landscape",
+    "dialogueSide": {
+      "edge": "right"
+    },
+    "width": 1254,
+    "height": 1254
+  },
+  "episodes/02/art/E02-P07-01.webp": {
+    "layout": "landscape",
+    "dialogueSide": {
+      "edge": "left"
+    }
+  },
+  "episodes/02/art/E02-P07-02.webp": {
+    "layout": "landscape",
+    "dialogueSide": {
+      "edge": "right"
+    }
+  },
+  "episodes/02/art/E02-P08-01.webp": {
+    "layout": "landscape",
+    "dialogueSide": {
+      "edge": "right"
+    }
+  },
+  "episodes/02/art/E02-P08-02.webp": {
+    "layout": "landscape",
+    "dialogueSide": {
+      "edge": "right"
+    }
+  },
+  "episodes/02/art/E02-P09-01.webp": {
+    "layout": "landscape",
+    "dialogueSide": {
+      "edge": "right"
+    }
+  },
+  "episodes/02/art/E02-P09-02.webp": {
+    "layout": "landscape",
+    "dialogueSide": {
+      "edge": "right"
+    }
+  },
+  "episodes/02/art/E02-P10-01.webp": {
+    "layout": "landscape",
+    "dialogueSide": {
+      "edge": "right"
+    }
+  },
+  "episodes/02/art/E02-P10-02.webp": {
+    "layout": "landscape",
+    "dialogueSide": {
+      "edge": "right"
+    }
+  },
+  "episodes/02/art/E02-P11-01.webp": {
+    "layout": "landscape"
+  },
+  "episodes/02/art/E02-P12-01.webp": {
+    "layout": "landscape",
+    "dialogueSide": {
+      "edge": "right"
+    },
+    "width": 1254,
+    "height": 1254
+  }
+});
+
+Object.assign(window.questFrames['episodes/02/art/E02-C01.webp'], {width: 1122, height: 1402, widths: questMobileWidths, coverFocus: '50% 59%'});
+Object.assign(window.questFrames['episodes/02/art/E02-P02-01.webp'], {width: 1254, height: 1254, widths: questMobileWidths});
+Object.assign(window.questFrames['episodes/02/art/E02-P02-02.webp'], {width: 1254, height: 1254, widths: questMobileWidths});
+Object.assign(window.questFrames['episodes/02/art/E02-P02-03.webp'], {width: 1254, height: 1254, widths: questMobileWidths});
+Object.assign(window.questFrames['episodes/02/art/E02-P03-01.webp'], {width: 1254, height: 1254, widths: questMobileWidths, dialogueSide: {edge: 'left', x: 0.22, y: 0.30}});
+Object.assign(window.questFrames['episodes/02/art/E02-P03-02.webp'], {width: 1254, height: 1254, widths: questMobileWidths, dialogueSide: {edge: 'right', x: 0.87, y: 0.405}});
+Object.assign(window.questFrames['episodes/02/art/E02-P04-01.webp'], {width: 1254, height: 1254, widths: questMobileWidths});
+Object.assign(window.questFrames['episodes/02/art/E02-P05-01.webp'], {width: 1254, height: 1254, widths: questMobileWidths});
+Object.assign(window.questFrames['episodes/02/art/E02-P05-02.webp'], {width: 1254, height: 1254, widths: questMobileWidths});
+Object.assign(window.questFrames['episodes/02/art/E02-P05-03.webp'], {width: 1254, height: 1254, widths: questMobileWidths});
+Object.assign(window.questFrames['episodes/02/art/E02-P06-01.webp'], {width: 1254, height: 1254, widths: questMobileWidths});
+Object.assign(window.questFrames['episodes/02/art/E02-P07-01.webp'], {width: 1254, height: 1254, widths: questMobileWidths});
+Object.assign(window.questFrames['episodes/02/art/E02-P07-02.webp'], {width: 1254, height: 1254, widths: questMobileWidths});
+Object.assign(window.questFrames['episodes/02/art/E02-P08-01.webp'], {width: 1254, height: 1254, widths: questMobileWidths});
+Object.assign(window.questFrames['episodes/02/art/E02-P08-02.webp'], {width: 1254, height: 1254, widths: questMobileWidths});
+Object.assign(window.questFrames['episodes/02/art/E02-P09-01.webp'], {width: 1254, height: 1254, widths: questMobileWidths});
+Object.assign(window.questFrames['episodes/02/art/E02-P09-02.webp'], {width: 1254, height: 1254, widths: questMobileWidths});
+Object.assign(window.questFrames['episodes/02/art/E02-P10-01.webp'], {width: 1254, height: 1254, widths: questMobileWidths});
+Object.assign(window.questFrames['episodes/02/art/E02-P10-02.webp'], {width: 1254, height: 1254, widths: questMobileWidths});
+Object.assign(window.questFrames['episodes/02/art/E02-P11-01.webp'], {width: 1254, height: 1254, widths: questMobileWidths});
+Object.assign(window.questFrames['episodes/02/art/E02-P12-01.webp'], {width: 1254, height: 1254, widths: questMobileWidths});
