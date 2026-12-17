@@ -5,6 +5,7 @@ window.questEpisodes["01"] = {
   "total": 11,
   "firstStory": 7,
   "readingOrder": [
+    18,
     7,
     8,
     9,
@@ -16,8 +17,7 @@ window.questEpisodes["01"] = {
     15,
     16,
     17,
-    5,
-    18
+    5
   ],
   "pageOrder": [
     1,

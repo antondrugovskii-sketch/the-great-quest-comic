@@ -22,7 +22,7 @@
   const saved = (key) => {
     try { return localStorage.getItem('great-quest:' + key); } catch { return null; }
   };
-  const state = {id: null, seriesId: null, lang: 'ru', mode: 'flow', page: 1, part: 1};
+  const state = {id: null, seriesId: null, seriesEpisode: null, lang: 'ru', mode: 'flow', page: 1, part: 1};
   const scripts = new Map();
   const openSeriesPanels = new Map();
   let episode;
@@ -131,7 +131,7 @@
     if (window.questEpisodes?.[id]) return Promise.resolve(window.questEpisodes[id]);
     if (!scripts.has(id)) {
       const script = el('script');
-      script.src = 'episodes/' + id + '/episode.js?v=24';
+      script.src = 'episodes/' + id + '/episode.js?v=25';
       scripts.set(id, new Promise((resolve, reject) => {
         script.onload = () => window.questEpisodes?.[id] ? resolve(window.questEpisodes[id]) : reject();
         script.onerror = reject;
@@ -148,7 +148,8 @@
   const route = (id, lang, page, mode = 'flow', part = 1) =>
     id ? '#' + [id, lang, page, mode === 'original' ? 'original' : 'read'].join('/') +
       (part > 1 ? '/' + part : '') : '#library/' + lang;
-  const seriesRoute = (id, lang) => '#series/' + id + '/' + lang;
+  const seriesRoute = (id, lang, number) => '#series/' + id + '/' + lang + (number ? '/' + number : '');
+  const readingStart = (data) => data.readingOrder?.[0] ?? data.firstStory ?? 1;
   const cutsFor = (page, data = episode) => data?.readingCuts?.[page] || [];
   const partCount = (page, data = episode) => cutsFor(page, data).length + 1;
   const scenesIn = (pages, data = episode) => pages.reduce((total, page) => total + partCount(page, data), 0);
@@ -203,7 +204,7 @@
     try {
       const loaded = next.id ? await load(next.id) : null;
       if (request !== selection) return;
-      const page = loaded ? Math.max(1, Math.min(loaded.pages.length, Number(next.page ?? loaded.firstStory) || 1)) : 1;
+      const page = loaded ? Math.max(1, Math.min(loaded.pages.length, next.page ?? readingStart(loaded))) : 1;
       const entryType = loaded?.pages[page - 1]?.blocks[0]?.type;
       const seriesRedirect = next.mode === 'flow' && loaded?.readingOrder &&
         !loaded.readingOrder.includes(page) && !['cover', 'opener'].includes(entryType);
@@ -232,7 +233,8 @@
       else renderLibrary();
       article.setAttribute('aria-busy', 'false');
       if (write || seriesRedirect) {
-        const hash = state.seriesId ? seriesRoute(state.seriesId, state.lang) : route(state.id, state.lang, state.page, state.mode, state.part);
+        const hash = state.seriesId ? seriesRoute(state.seriesId, state.lang, state.seriesEpisode) :
+          route(state.id, state.lang, state.page, state.mode, state.part);
         if (!moveFocus || seriesRedirect) history.replaceState(null, '', hash);
         else location.hash = hash;
       }
@@ -241,12 +243,17 @@
         save('mode', state.mode);
         const lastKey = 'last:' + state.id;
         const reading = episode.readingOrder || order;
-        if (reading.includes(state.page) && reading.indexOf(state.page) >= reading.indexOf(episode.firstStory)) {
+        if (reading.includes(state.page) &&
+            (state.mode === 'flow' || reading.indexOf(state.page) >= reading.indexOf(episode.firstStory))) {
           save(lastKey, state.page);
           save('last-part:' + state.id, state.part);
         }
       }
-      if (moveFocus) {
+      const entry = state.seriesEpisode && $('episode-entry-' + state.seriesEpisode);
+      if (entry) {
+        entry.focus({preventScroll: true});
+        entry.scrollIntoView({block: 'center'});
+      } else if (moveFocus) {
         article.focus({preventScroll: true});
         window.scrollTo(0, 0);
       }
@@ -258,7 +265,8 @@
   }
   function current(patch, opts = {moveFocus: true}) {
     const part = patch.part ?? ('page' in patch ? 1 : state.part);
-    return select({...state, ...patch, part}, opts);
+    const seriesEpisode = 'seriesId' in patch ? patch.seriesEpisode ?? null : state.seriesEpisode;
+    return select({...state, ...patch, part, seriesEpisode}, opts);
   }
   function fromURL() {
     const [id, second, page, mode, part] = location.hash.slice(1).split('/');
@@ -268,6 +276,7 @@
     return {
       id: releases.has(id) ? id : null,
       seriesId,
+      seriesEpisode: seriesId && /^\d+$/.test(mode || '') ? Number(mode) : null,
       lang: locale[lang] ? lang : (locale[storedLang] ? storedLang : 'ru'),
       mode: mode === 'original' || (releases.has(id) && !mode && saved('mode') === 'original') ? 'original' : 'flow',
       page: /^\d+$/.test(page || '') ? Number(page) : 1,
@@ -359,6 +368,8 @@
     for (let number = 1; number <= series.count; number++) {
       const release = entries.get(number);
       const item = el('li', 'episode-entry');
+      item.id = 'episode-entry-' + number;
+      if (number === state.seriesEpisode) item.tabIndex = -1;
       item.classList.toggle('episode-entry--available', !!release);
       const numeral = el('span', 'episode-number', String(number).padStart(2, '0'));
       numeral.setAttribute('aria-hidden', 'true');
@@ -458,7 +469,9 @@
       close: t.close})) $(id).setAttribute('aria-label', text);
     for (const mode of ['flow','original']) $(mode).setAttribute('aria-pressed', mode === state.mode);
     $('prev').disabled = !adjacent(-1);
-    $('next').disabled = !adjacent(1);
+    const lastScene = !adjacent(1);
+    $('next').disabled = lastScene;
+    $('next').hidden = flow && lastScene && page.blocks.some(block => block.type === 'notes');
     const heading = el('header', 'chapter-head');
     const line = el('div', 'chapter-kicker');
     if (screenLabel) line.append(el('p', 'screen-position', screenLabel));
@@ -518,8 +531,8 @@
       const buttons = el('div', 'cover-actions');
       const last = Number(saved('last:' + state.id));
       const lastPart = Number(saved('last-part:' + state.id)) || 1;
-      buttons.append(action(t.start, () => current({page: episode.firstStory})));
-      if (last > 0 && last <= episode.pages.length && (last !== episode.firstStory || lastPart > 1)) {
+      buttons.append(action(t.start, () => current({page: readingStart(episode)})));
+      if (last > 0 && last <= episode.pages.length && (last !== readingStart(episode) || lastPart > 1)) {
         buttons.append(action(t.resume, () => current({page:last,part:lastPart}), 'action secondary'));
       }
       headline.append(buttons);
@@ -529,7 +542,7 @@
     }
     if (first?.type === 'opener') {
       heading.className = 'opener';
-      heading.append(action(t.start, () => current({page:episode.firstStory})));
+      heading.append(action(t.start, () => current({page:readingStart(episode)})));
       article.replaceChildren(heading);
       return;
     }
@@ -569,10 +582,13 @@
       content = el('div', 'scene-copy');
     }
     const visualIndex = ownArt ? blocks.indexOf(ownArt) : -1;
+    const isIntroduction = state.page === order[0] && state.page !== episode.firstStory;
     blocks.forEach((block, index) => {
       if (block === ownArt || block === frameCaption || (dialogue && block.type === 'speech')) return;
       const node = renderBlock(block, t);
-      if (node) (index < visualIndex && ['place', 'caption'].includes(block.type) ? lead : content).append(node);
+      const beforeArt = (index < visualIndex && ['place', 'caption'].includes(block.type)) ||
+        (ownArt && isIntroduction && block.type === 'caption');
+      if (node) (beforeArt ? lead : content).append(node);
     });
     if (lead.childElementCount) body.prepend(lead);
     if (content !== body && content.childElementCount) body.append(content);
@@ -739,6 +755,21 @@
         field.value = saved(key) || '';
         field.addEventListener('input', () => save(key, field.value));
         panel.append(label, field);
+        const release = releases.get(state.id);
+        if (!adjacent(1) && release.number < release.series.count) {
+          const nextNumber = release.number + 1;
+          const nextRelease = release.series.episodes.find(item => item.number === nextNumber);
+          const title = nextRelease ? translated(nextRelease.title) : translated(release.series.planned)?.[nextNumber - 1];
+          const followup = el('footer', 'episode-followup');
+          const caption = el('p', 'block-label', t.nextEpisode);
+          if (!nextRelease) caption.append(document.createTextNode(' · ' + t.coming));
+          followup.append(caption, el('p', 'episode-followup-title', title || t.untitledEpisode(nextNumber)));
+          const open = nextRelease
+            ? action(t.readNextEpisode, () => current({id:nextRelease.id,seriesId:null,mode:'flow',page:null}))
+            : action(t.viewNextEpisode, () => current({id:null,seriesId:release.series.id,seriesEpisode:nextNumber,mode:'flow',page:1}));
+          followup.append(open);
+          panel.append(followup);
+        }
         return panel;
       }
     }

@@ -197,6 +197,8 @@ body:not(.reading) #seriesBack { order: initial; color: var(--gold); }
 .list li + li, .numbered li + li, .series li + li { margin-block-start: var(--s2); }
 .series span { margin-inline-start: var(--s2); font-size: .875rem; color: var(--quiet); }
 .notes label { display: block; margin-block-end: var(--s3); }
+.episode-followup { margin-block-start: var(--s6); border-block-start: 1px solid var(--line); padding-block-start: var(--s4); }
+.episode-followup-title { font-weight: 750; color: var(--navy); margin-block-end: var(--s3); }
 .notes textarea {
   display: block; inline-size: 100%; min-block-size: 12rem; resize: vertical; padding: var(--s4);
   border: 1px solid #9c978b; border-radius: var(--radius); background: var(--white); scroll-margin-block: 1rem 5rem;
