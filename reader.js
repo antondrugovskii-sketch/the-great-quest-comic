@@ -14,7 +14,7 @@
   const saved = (key) => {
     try { return localStorage.getItem('great-quest:' + key); } catch { return null; }
   };
-  const state = {id: null, seriesId: null, lang: 'ru', mode: 'flow', page: 1};
+  const state = {id: null, seriesId: null, lang: 'ru', mode: 'flow', page: 1, part: 1};
   const scripts = new Map();
   const openedMentorGuides = new Set();
   let episode;
@@ -47,7 +47,7 @@
     if (window.questEpisodes?.[id]) return Promise.resolve(window.questEpisodes[id]);
     if (!scripts.has(id)) {
       const script = el('script');
-    script.src = 'episodes/' + id + '/episode.js?v=5';
+      script.src = 'episodes/' + id + '/episode.js?v=11';
       scripts.set(id, new Promise((resolve, reject) => {
         script.onload = () => window.questEpisodes?.[id] ? resolve(window.questEpisodes[id]) : reject();
         script.onerror = reject;
@@ -61,9 +61,12 @@
     return scripts.get(id);
   }
   const episodePath = (id, file) => 'episodes/' + id + '/' + file;
-  const route = (id, lang, page, mode = 'flow') =>
-    id ? '#' + [id, lang, page, mode === 'original' ? 'original' : 'read'].join('/') : '#library/' + lang;
+  const route = (id, lang, page, mode = 'flow', part = 1) =>
+    id ? '#' + [id, lang, page, mode === 'original' ? 'original' : 'read'].join('/') +
+      (mode === 'flow' && part > 1 ? '/' + part : '') : '#library/' + lang;
   const seriesRoute = (id, lang) => '#series/' + id + '/' + lang;
+  const cutsFor = (page) => (state.mode === 'flow' && episode?.readingCuts?.[page]) || [];
+  const partCount = (page) => cutsFor(page).length + 1;
   function goLink(text, href, className) {
     const link = el('a', className, text);
     link.href = href;
@@ -94,6 +97,7 @@
       );
       const lang = available.includes(next.lang) ? next.lang : available[0];
       Object.assign(state, next, {lang, page: episode ? Math.max(1, Math.min(episode.pages.length, Number(next.page) || 1)) : 1});
+      state.part = Math.max(1, Math.min(partCount(state.page), Number(next.part) || 1));
       order = state.mode === 'flow' ? episode?.readingOrder : undefined;
       order ??= episode?.pageOrder ?? episode?.pages.map((_, index) => index + 1) ?? [];
       renderShell(available);
@@ -102,14 +106,19 @@
       else renderLibrary();
       article.setAttribute('aria-busy', 'false');
       if (write) {
-        const hash = state.seriesId ? seriesRoute(state.seriesId, state.lang) : route(state.id, state.lang, state.page, state.mode);
+        const hash = state.seriesId ? seriesRoute(state.seriesId, state.lang) : route(state.id, state.lang, state.page, state.mode, state.part);
         if (!moveFocus && history.replaceState) history.replaceState(null, '', hash);
         else location.hash = hash;
       }
       save('lang', state.lang);
       if (episode) {
         save('mode', state.mode);
-        if (order.indexOf(state.page) >= order.indexOf(episode.firstStory)) save('last:' + state.id, state.page);
+        const lastKey = 'last:' + state.id;
+        if (order.indexOf(state.page) >= order.indexOf(episode.firstStory) &&
+            (state.mode === 'flow' || Number(saved(lastKey)) !== state.page)) {
+          save(lastKey, state.page);
+          save('last-part:' + state.id, state.part);
+        }
       }
       if (moveFocus) {
         article.focus({preventScroll: true});
@@ -122,10 +131,11 @@
     }
   }
   function current(patch, opts = {moveFocus: true}) {
-    return select({...state, ...patch}, opts);
+    const part = patch.part ?? (patch.page == null ? state.part : 1);
+    return select({...state, ...patch, part}, opts);
   }
   function fromURL() {
-    const [id, second, page, mode] = location.hash.slice(1).split('/');
+    const [id, second, page, mode, part] = location.hash.slice(1).split('/');
     const seriesId = id === 'series' && seriesById.has(second) ? second : null;
     const lang = id === 'series' ? page : second;
     const storedLang = saved('lang');
@@ -134,7 +144,8 @@
       seriesId,
       lang: locale[lang] ? lang : (locale[storedLang] ? storedLang : 'ru'),
       mode: mode === 'original' || (releases.has(id) && !mode && saved('mode') === 'original') ? 'original' : 'flow',
-      page: /^\d+$/.test(page || '') ? Number(page) : 1
+      page: /^\d+$/.test(page || '') ? Number(page) : 1,
+      part: /^\d+$/.test(part || '') ? Number(part) : 1
     };
   }
   function renderShell(available) {
@@ -155,10 +166,14 @@
     $('readerTools').hidden = !episode;
     $('dock').hidden = !episode;
     document.body.classList.toggle('print-fit', !!episode && state.mode === 'original');
+    article.classList.toggle('swipe-reader', !!episode && state.mode === 'flow');
+    if (!episode) article.classList.remove('scene-reader');
     const back = $('seriesBack');
     back.hidden = !episode && !state.seriesId;
     if (episode || state.seriesId) {
-      back.textContent = '← ' + (episode ? t.seriesEpisodes : t.allSeries);
+      const backLabel = episode ? t.seriesEpisodes : t.allSeries;
+      back.textContent = '← ' + backLabel;
+      back.setAttribute('aria-label', backLabel);
       back.href = episode ? seriesRoute(releases.get(state.id).series.id, state.lang) : route(null, state.lang);
     }
     article.classList.toggle('library', !episode);
@@ -182,7 +197,7 @@
       if (series.description) header.append(el('p', 'series-description', translated(series.description)));
       section.append(header);
       const controls = el('div', 'series-actions');
-      const open = goLink(t.showEpisodes, seriesRoute(series.id, state.lang), 'action read-link');
+      const open = action(t.showEpisodes, () => current({id:null,seriesId:series.id,page:1,mode:'flow'}), 'action read-link');
       open.setAttribute('aria-label', t.showEpisodes + ' · ' + translated(series.title));
       controls.append(open);
       section.append(controls);
@@ -221,7 +236,8 @@
       if (release) {
         const actions = el('div', 'release-actions');
         const last = Number(saved('last:' + release.id));
-        actions.append(goLink(last ? t.resume : t.flow, route(release.id, state.lang, last || 1), 'action read-link'));
+        const lastPart = Number(saved('last-part:' + release.id)) || 1;
+        actions.append(goLink(last ? t.resume : t.flow, route(release.id, state.lang, last || 1, 'flow', lastPart), 'action read-link'));
         const pdf = download(release, t.download);
         if (pdf) actions.append(pdf);
         body.append(actions);
@@ -253,17 +269,24 @@
     const release = releases.get(state.id);
     const epLabel = t.episode(release.number, release.series.count);
     const title = translated(page.title);
+    const cuts = cutsFor(state.page);
+    const screens = cuts.length + 1;
+    const screenLabel = screens > 1 ? t.readingPart(state.part, screens) : '';
     document.title = translated(episode.series) + ' — ' + title;
     for (const [id, text] of Object.entries({contents: t.contents, flow: t.flow, original: t.original, prevText: t.prev, nextText: t.next,
       position: position + ' / ' + order.length, menuTitle: t.contents})) $(id).textContent = text;
     for (const [id, text] of Object.entries({modes: t.mode, dock: t.pages,
-      position: t.page + ' ' + position + ' / ' + order.length + ' · ' + t.contents,
+      position: [t.page + ' ' + position + ' / ' + order.length, screenLabel, t.contents].filter(Boolean).join(' · '),
       close: t.close})) $(id).setAttribute('aria-label', text);
     for (const mode of ['flow','original']) $(mode).setAttribute('aria-pressed', mode === state.mode);
-    $('prev').disabled = position === 1;
-    $('next').disabled = position === order.length;
+    $('prev').disabled = position === 1 && state.part === 1;
+    $('next').disabled = position === order.length && state.part === screens;
     const heading = el('header', 'chapter-head');
-    heading.append(el('p', 'eyebrow', epLabel), el('h1', '', title));
+    const line = el('div', 'chapter-kicker');
+    line.append(el('p', 'eyebrow', epLabel));
+    if (screenLabel) line.append(el('p', 'screen-position', screenLabel));
+    heading.append(line, el('h1', '', title));
+    article.classList.toggle('scene-reader', screens > 1);
     $('original').title = t.originalHelp;
     if (state.mode === 'original') {
       const frame = el('div', 'print-scroll');
@@ -306,9 +329,10 @@
       headline.append(el('p', 'eyebrow', epLabel), el('h1', '', title), el('p', '', translated(first.text)));
       const buttons = el('div', 'cover-actions');
       const last = Number(saved('last:' + state.id));
+      const lastPart = Number(saved('last-part:' + state.id)) || 1;
       buttons.append(action(t.start, () => current({page: episode.firstStory})));
-      if (last > 0 && last !== episode.firstStory && last <= episode.pages.length) {
-        buttons.append(action(t.resume, () => current({page:last}), 'action secondary'));
+      if (last > 0 && last <= episode.pages.length && (last !== episode.firstStory || lastPart > 1)) {
+        buttons.append(action(t.resume, () => current({page:last,part:lastPart}), 'action secondary'));
       }
       cover.append(image, headline, buttons);
       article.replaceChildren(cover);
@@ -321,7 +345,9 @@
       return;
     }
     const body = el('div', 'page-blocks');
-    for (const block of page.blocks) {
+    const firstBlock = cuts[state.part - 2] ?? 0;
+    const afterLast = cuts[state.part - 1] ?? page.blocks.length;
+    for (const block of page.blocks.slice(firstBlock, afterLast)) {
       const node = renderBlock(block, t);
       if (node) body.append(node);
     }
@@ -429,11 +455,34 @@
   $('flow').addEventListener('click', () => current({mode:'flow'}));
   $('original').addEventListener('click', () => current({mode:'original'}));
   function turn(offset) {
+    const part = state.part + offset;
+    if (part >= 1 && part <= partCount(state.page)) {
+      current({part});
+      return;
+    }
     const page = order[order.indexOf(state.page) + offset];
-    if (page) current({page});
+    if (page) current({page, part:offset < 0 ? partCount(page) : 1});
   }
   $('prev').addEventListener('click', () => turn(-1));
   $('next').addEventListener('click', () => turn(1));
+  let swipe;
+  document.addEventListener('pointerdown', (event) => {
+    swipe = null;
+    if (!episode || state.mode !== 'flow' || dialog.open || !event.isPrimary || event.pointerType !== 'touch' ||
+        event.target.closest('.masthead, #readerTools, #dock, a, button, textarea, input, select, [contenteditable]')) return;
+    swipe = {id:event.pointerId, x:event.clientX, y:event.clientY};
+  });
+  document.addEventListener('pointercancel', () => { swipe = null; });
+  document.addEventListener('pointerup', (event) => {
+    if (swipe?.id !== event.pointerId) return;
+    const dx = event.clientX - swipe.x;
+    const dy = event.clientY - swipe.y;
+    swipe = null;
+    if (Math.abs(dx) >= 52 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      const forward = ui().direction === 'rtl' ? dx > 0 : dx < 0;
+      turn(forward ? 1 : -1);
+    }
+  });
   document.addEventListener('keydown', (event) => {
     if (!episode || dialog.open || event.altKey || event.metaKey || event.ctrlKey ||
         event.target.closest('textarea, input, select, [contenteditable], .print-scroll.zoomed')) return;

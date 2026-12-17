@@ -429,3 +429,45 @@ dialog::backdrop { background: #111c32ba; }
   }
   .print-fit .print-controls { justify-content: flex-start; gap: .35rem; }
 }
+
+.swipe-reader { touch-action: pan-y pinch-zoom; }
+.chapter-kicker { display: flex; align-items: baseline; justify-content: space-between; gap: .55rem; flex-wrap: wrap; }
+.screen-position { color: var(--subtle); font-size: .82rem; font-weight: 750; font-variant-numeric: tabular-nums; }
+.scene-reader .chapter-head { margin: .55rem 0 .8rem; }
+.scene-reader .art { width: fit-content; max-width: 100%; margin-inline: auto; }
+.scene-reader .art img { width: auto; max-width: 100%; max-height: min(52svh, 540px); }
+.scene-reader .page-blocks:has(.panel, .speech) .art img { max-height: min(39svh, 460px); }
+@media (max-width: 699px) {
+  .scene-reader .chapter-head h1 { font-size: clamp(1.35rem, 6vw, 1.9rem); }
+}
+
+body:has(.swipe-reader) { touch-action: pan-y pinch-zoom; }
+@media (max-width: 699px) {
+  .reader:has(.scene-reader) {
+    display: grid;
+    grid-template-columns: auto minmax(0,1fr);
+    align-items: start;
+    column-gap: .5rem;
+  }
+  .reader:has(.scene-reader) #seriesBack {
+    font-size: 0;
+    width: 44px;
+    justify-content: center;
+    text-decoration: none;
+    background: var(--paper);
+    border: 1px solid #9e9485;
+    border-radius: 7px;
+  }
+  .reader:has(.scene-reader) #seriesBack::before { content: '←'; font-size: 1.25rem; }
+  .reader:has(.scene-reader) #readerTools { margin: 0; }
+  .scene-reader { grid-column: 1 / -1; }
+  .scene-reader .chapter-head { margin: .55rem 0 .65rem; }
+  .scene-reader .page-blocks > * + * { margin-top: .55rem; }
+  .scene-reader .speech, .scene-reader .panel, .scene-reader .verse { padding: .72rem .85rem; }
+  .scene-reader .page-blocks:has(.panel, .speech) .art img { max-height: min(34svh, 420px); }
+}
+@media (max-width: 360px) {
+  .reader:has(.scene-reader) { padding-bottom: calc(3.75rem + env(safe-area-inset-bottom)); }
+  .scene-reader .page-blocks { line-height: 1.45; }
+  .scene-reader .page-blocks:has(.panel, .speech) .art img { max-height: min(29svh, 360px); }
+}

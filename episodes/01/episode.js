@@ -4,7 +4,87 @@ window.questEpisodes["01"] = {
   "number": 1,
   "total": 11,
   "firstStory": 7,
-  "pageOrder": [1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 5, 18],
+  "pageOrder": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    5,
+    18
+  ],
+  "readingCuts": {
+    "7": [
+      2
+    ],
+    "8": [
+      2,
+      3,
+      5,
+      6
+    ],
+    "9": [
+      2,
+      4,
+      5
+    ],
+    "10": [
+      2,
+      3,
+      4
+    ],
+    "11": [
+      2,
+      4,
+      5
+    ],
+    "12": [
+      2,
+      3,
+      4
+    ],
+    "13": [
+      2,
+      3,
+      5,
+      6
+    ],
+    "14": [
+      2,
+      3,
+      4
+    ],
+    "15": [
+      2,
+      4,
+      6
+    ],
+    "16": [
+      1,
+      2
+    ],
+    "17": [
+      1,
+      2,
+      4
+    ],
+    "18": [
+      1,
+      2,
+      3
+    ]
+  },
   "series": {
     "ru": "Великий квест",
     "en": "The Great Quest"
@@ -249,8 +329,19 @@ window.questEpisodes["01"] = {
         {
           "type": "scripture",
           "text": {
-            "ru": "От одной крови Он произвел весь род человеческий для обитания по всему лицу земли, назначив предопределенные времена и пределы их обитанию, дабы они искали Бога, не ощутят ли Его и не найдут ли, хотя Он и недалеко от каждого из нас: ибо мы Им живем, и движемся, и существуем, как и некоторые из ваших стихотворцев говорили: «мы Его и род».",
-            "en": "From one man He made every nation of men, that they should inhabit the whole earth; and He determined their appointed times and the boundaries of their lands. God intended that they would seek Him and perhaps reach out for Him and find Him, though He is not far from each one of us. ‘For in Him we live and move and have our being.’ As some of your own poets have said, ‘We are His offspring.’"
+            "ru": "От одной крови Он произвел весь род человеческий для обитания по всему лицу земли, назначив предопределенные времена и пределы их обитанию,",
+            "en": "From one man He made every nation of men, that they should inhabit the whole earth; and He determined their appointed times and the boundaries of their lands."
+          },
+          "reference": {
+            "ru": "Деяния 17:26–28 · Синодальный перевод",
+            "en": "Acts 17:26–28 · BSB"
+          }
+        },
+        {
+          "type": "scripture",
+          "text": {
+            "ru": "дабы они искали Бога, не ощутят ли Его и не найдут ли, хотя Он и недалеко от каждого из нас: ибо мы Им живем, и движемся, и существуем, как и некоторые из ваших стихотворцев говорили: «мы Его и род».",
+            "en": "God intended that they would seek Him and perhaps reach out for Him and find Him, though He is not far from each one of us. ‘For in Him we live and move and have our being.’ As some of your own poets have said, ‘We are His offspring.’"
           },
           "reference": {
             "ru": "Деяния 17:26–28 · Синодальный перевод",
@@ -303,8 +394,19 @@ window.questEpisodes["01"] = {
         {
           "type": "scripture",
           "text": {
-            "ru": "Ибо только Я знаю намерения, какие имею о вас, говорит Господь, намерения во благо, а не на зло, чтобы дать вам будущность и надежду. И воззовете ко Мне, и пойдете и помолитесь Мне, и Я услышу вас; и взыщете Меня и найдете, если взыщете Меня всем сердцем вашим.",
-            "en": "For I know the plans I have for you, declares the LORD, plans to prosper you and not to harm you, to give you a future and a hope. Then you will call upon Me and come and pray to Me, and I will listen to you. You will seek Me and find Me when you search for Me with all your heart."
+            "ru": "Ибо только Я знаю намерения, какие имею о вас, говорит Господь, намерения во благо, а не на зло, чтобы дать вам будущность и надежду.",
+            "en": "For I know the plans I have for you, declares the LORD, plans to prosper you and not to harm you, to give you a future and a hope."
+          },
+          "reference": {
+            "ru": "Иеремия 29:11–13 · Синодальный перевод",
+            "en": "Jeremiah 29:11–13 · BSB"
+          }
+        },
+        {
+          "type": "scripture",
+          "text": {
+            "ru": "И воззовете ко Мне, и пойдете и помолитесь Мне, и Я услышу вас; и взыщете Меня и найдете, если взыщете Меня всем сердцем вашим.",
+            "en": "Then you will call upon Me and come and pray to Me, and I will listen to you. You will seek Me and find Me when you search for Me with all your heart."
           },
           "reference": {
             "ru": "Иеремия 29:11–13 · Синодальный перевод",
@@ -538,8 +640,19 @@ window.questEpisodes["01"] = {
         {
           "type": "scripture",
           "text": {
-            "ru": "Еще подобно Царство Небесное сокровищу, скрытому на поле, которое, найдя, человек утаил, и от радости о нем идет и продает все, что имеет, и покупает поле то. Еще подобно Царство Небесное купцу, ищущему хороших жемчужин, который, найдя одну драгоценную жемчужину, пошел и продал все, что имел, и купил ее.",
-            "en": "The kingdom of heaven is like treasure hidden in a field. When a man found it, he hid it again, and in his joy he went and sold all he had and bought that field. Again, the kingdom of heaven is like a merchant in search of fine pearls. When he found one very precious pearl, he went away and sold all he had and bought it."
+            "ru": "Еще подобно Царство Небесное сокровищу, скрытому на поле, которое, найдя, человек утаил, и от радости о нем идет и продает все, что имеет, и покупает поле то.",
+            "en": "The kingdom of heaven is like treasure hidden in a field. When a man found it, he hid it again, and in his joy he went and sold all he had and bought that field."
+          },
+          "reference": {
+            "ru": "Матфея 13:44–46 · Синодальный перевод",
+            "en": "Matthew 13:44–46 · BSB"
+          }
+        },
+        {
+          "type": "scripture",
+          "text": {
+            "ru": "Еще подобно Царство Небесное купцу, ищущему хороших жемчужин, который, найдя одну драгоценную жемчужину, пошел и продал все, что имел, и купил ее.",
+            "en": "Again, the kingdom of heaven is like a merchant in search of fine pearls. When he found one very precious pearl, he went away and sold all he had and bought it."
           },
           "reference": {
             "ru": "Матфея 13:44–46 · Синодальный перевод",
@@ -806,8 +919,15 @@ window.questEpisodes["01"] = {
         {
           "type": "caption",
           "text": {
-            "ru": "У Миши есть всё, о чём должен мечтать подросток в большом городе: телефон, полный игр, друзья онлайн, мир, который никогда не перестаёт листаться. Но чего-то не хватает, и он не может понять чего. Когда подруга спрашивает, что он на самом деле ищет, простой вопрос превращается в квест — через людные улицы, честный выбор и страницы древней книги — к сокровищу, которое не ржавеет, не тускнеет и не изнашивается.",
-            "en": "Misha has everything a teenager in a big city is supposed to want: a phone full of games, friends online, a world that never stops scrolling. Yet something is missing, and he can’t say what. When a friend asks what he is really searching for, a simple question turns into a quest — through crowded streets, honest choices and the pages of an ancient book — toward a treasure that will never rust, fade or wear out."
+            "ru": "У Миши есть всё, о чём должен мечтать подросток в большом городе: телефон, полный игр, друзья онлайн, мир, который никогда не перестаёт листаться. Но чего-то не хватает, и он не может понять чего.",
+            "en": "Misha has everything a teenager in a big city is supposed to want: a phone full of games, friends online, a world that never stops scrolling. Yet something is missing, and he can’t say what."
+          }
+        },
+        {
+          "type": "caption",
+          "text": {
+            "ru": "Когда подруга спрашивает, что он на самом деле ищет, простой вопрос превращается в квест — через людные улицы, честный выбор и страницы древней книги — к сокровищу, которое не ржавеет, не тускнеет и не изнашивается.",
+            "en": "When a friend asks what he is really searching for, a simple question turns into a quest — through crowded streets, honest choices and the pages of an ancient book — toward a treasure that will never rust, fade or wear out."
           }
         },
         {
