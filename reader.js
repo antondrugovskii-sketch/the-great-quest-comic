@@ -626,11 +626,23 @@
         ? Math.max(artRect.top, Math.min(artRect.bottom - box.height, targetY - box.height / 2))
         : unshiftedTop;
       bubble.style.setProperty('--rail-shift', top - unshiftedTop + 'px');
-      const axis = side ? targetY - top : targetX - box.left;
+      const edgeInset = 21;
+      const previousX = parseFloat(bubble.style.getPropertyValue('--bubble-shift-x')) || 0;
+      const unshiftedLeft = box.left - previousX;
+      let left = unshiftedLeft;
+      // The top bubble has its own row, so align its tail without moving other replies.
+      if (!side && bubble.dataset.edge === 'above' && box.width < artRect.width) {
+        const minLeft = targetX - box.width + edgeInset + 1;
+        const maxLeft = targetX - edgeInset - 1;
+        const aligned = Math.max(minLeft, Math.min(maxLeft, unshiftedLeft));
+        left = Math.max(artRect.left, Math.min(artRect.right - box.width, aligned));
+      }
+      bubble.style.setProperty('--bubble-shift-x', left - unshiftedLeft + 'px');
+      const axis = side ? targetY - top : targetX - left;
       const extent = side ? box.height : box.width;
       // A short tail is only shown if its projection points at the speaker.
       const nearSide = !side || (side === 'left' ? Number(bubble.dataset.x) < .32 : Number(bubble.dataset.x) > .68);
-      if (nearSide && axis >= 21 && axis <= extent - 21) {
+      if (nearSide && axis >= edgeInset && axis <= extent - edgeInset) {
         bubble.style.setProperty('--tail-position', axis + 'px');
         bubble.dataset.tail = side || bubble.dataset.edge;
       }

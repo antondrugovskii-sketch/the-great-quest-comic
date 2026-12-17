@@ -9,12 +9,12 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="stylesheet" href="fonts/inter.css">
-<link rel="stylesheet" href="style.css?v=20">
+<link rel="stylesheet" href="style.css?v=22">
 <title>Комиксы</title>
 <script defer src="episodes/catalog.js?v=20"></script>
 <script defer src="episodes/framing.js?v=21"></script>
 <script defer src="locales.js?v=20"></script>
-<script defer src="reader.js?v=21"></script>
+<script defer src="reader.js?v=22"></script>
 </head>
 <body>
 <a class="skip" href="#page" id="skip">К чтению</a>
@@ -23,10 +23,10 @@
     <button class="wordmark" id="home"><img src="icons/icon-192.png" alt="" width="32" height="32"><span id="brand">Все комиксы</span></button>
     <button id="seriesBack" type="button" hidden></button>
     <span id="readerTitle" hidden></span>
-    <div class="languages">
+    <label class="languages" for="languages">
       <span class="language-icon" aria-hidden="true">🌐</span>
       <select id="languages" aria-label="Язык"></select>
-    </div>
+    </label>
     <button class="settings-button" id="settingsOpen" aria-haspopup="dialog" hidden>Aa</button>
   </div>
 </header>

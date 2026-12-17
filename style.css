@@ -57,9 +57,9 @@ img { display: block; max-inline-size: 100%; block-size: auto; }
 .masthead button:focus-visible, .languages select:focus-visible { outline-color: var(--gold); }
 .wordmark { display: flex; align-items: center; gap: var(--s2); padding: 0 var(--s2) 0 0; text-align: start; color: var(--white); }
 .wordmark img { flex: none; }
-.languages { position: relative; margin-inline-start: auto; flex: none; }
-.language-icon { position: absolute; inset-inline-start: var(--s2); top: 50%; transform: translateY(-50%); pointer-events: none; font-size: .95rem; }
-.languages select { color: var(--white); color-scheme: dark; padding: 0 var(--s2) 0 var(--s8); font-size: .875rem; max-inline-size: 100%; }
+.languages { display: flex; align-items: center; gap: var(--s2); margin-inline-start: auto; flex: none; cursor: pointer; }
+.language-icon { flex: none; font-size: .95rem; }
+.languages select { color: var(--white); color-scheme: dark; padding: 0 var(--s1); min-inline-size: var(--tap); font-size: .875rem; max-inline-size: 100%; }
 .languages option { color: var(--white); background: var(--navy); }
 #seriesBack { order: -1; color: inherit; padding: 0 var(--s2); text-align: start; }
 body:not(.reading) #seriesBack { order: initial; color: var(--gold); }
@@ -153,7 +153,7 @@ body:not(.reading) #seriesBack { order: initial; color: var(--gold); }
   font-size: calc(1.125rem * var(--text-scale)); line-height: 1.5;
 }
 .speech .block-label { display: block; color: var(--navy); margin-block-end: var(--s1); }
-.speech-balloon { translate: 0 var(--rail-shift, 0px); }
+.speech-balloon { translate: var(--bubble-shift-x, 0px) var(--rail-shift, 0px); }
 .speech-balloon[data-tail]::after {
   content: ""; position: absolute; width: 12px; height: 12px; background: var(--white);
   border: solid var(--bubble-line); border-width: 0 1px 1px 0; transform: rotate(45deg);
