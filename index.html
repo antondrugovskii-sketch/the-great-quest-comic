@@ -8,32 +8,64 @@
 <link rel="manifest" href="manifest.webmanifest?v=4">
 <link rel="icon" href="brand/lumen-icon-192.png">
 <link rel="apple-touch-icon" href="brand/lumen-icon-192.png">
-<link rel="stylesheet" href="fonts/inter.css">
-<link rel="stylesheet" href="style.css?v=20261217catalog">
-<link rel="stylesheet" href="welcome.css?v=2">
 <script>
-  try {
-    if (/^#welcome(?:\/|$)/.test(location.hash) || (!location.hash && !localStorage.getItem('lumen:entered'))) {
-      document.documentElement.dataset.welcomeEntry = '';
+  (() => {
+    const root = document.documentElement;
+    let preference;
+    let visited;
+    try {
+      preference = localStorage.getItem('lumen:theme');
+      visited = localStorage.getItem('lumen:entered');
+    } catch {}
+    const theme = preference === 'dark' || preference === 'light'
+      ? preference : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    root.dataset.theme = theme;
+    const logoURL = theme => 'brand/lumen-' + theme + '.webp';
+    const frames = {
+      portrait: {
+        media: '(width < 520px), (width < 620px) and (height > 500px), (max-width: 1024px) and (orientation: portrait)',
+        srcset: 'welcome/mobile-420.webp 420w, welcome/mobile-768.webp 768w, welcome/mobile-1122.webp 1122w',
+        sizes: '(min-width: 620px) 36rem, (min-width: 455px) 27rem, calc(100vw - 24px)'
+      },
+      wide: {
+        srcset: 'welcome/wide-760.webp 760w, welcome/wide-1150.webp 1150w, welcome/wide.webp 1600w',
+        sizes: 'min(96vw, 76rem, max(31rem, (100svh - 22.5rem) * 1.7778))'
+      }
+    };
+    const avif = frame => frame.srcset.replaceAll('.webp', '.avif');
+    window.lumenEntryAssets = {logoURL, frames, avif};
+    const preload = (url, properties = {}) => {
+      const link = Object.assign(document.createElement('link'), {rel:'preload', as:'image'}, properties);
+      if (url) link.href = url;
+      document.head.append(link);
+    };
+    if (/^#welcome(?:\/|$)/.test(location.hash) || (!location.hash && !visited)) {
+      root.dataset.welcomeEntry = '';
+      const {portrait, wide} = frames;
+      const art = matchMedia(portrait.media).matches ? portrait : wide;
+      preload(null, {type:'image/avif', imageSrcset:avif(art), imageSizes:art.sizes, fetchPriority:'high'});
     }
-  } catch {}
+    if (!/^#\d{2}\//.test(location.hash)) preload(logoURL(theme));
+  })();
 </script>
-<script src="theme.js?v=2"></script>
+<link rel="stylesheet" href="fonts/inter.css">
+<link rel="stylesheet" href="style.css?v=20261217light">
+<link rel="stylesheet" href="welcome.css?v=3">
 <title>LUMEN · Комиксы</title>
+<script defer src="theme.js?v=3"></script>
+<script defer src="locales.js?v=30"></script>
+<script defer src="welcome.js?v=3"></script>
 <script defer src="episodes/catalog.js?v=20261217e03"></script>
 <script defer src="episodes/framing.js?v=20261217e03"></script>
-<script defer src="locales.js?v=29"></script>
 <script defer src="dialogue-layout.js?v=13"></script>
-<script defer src="welcome.js?v=2"></script>
-<script defer src="reader.js?v=40"></script>
+<script defer src="reader.js?v=41"></script>
 </head>
 <body>
 <template id="welcomeTemplate">
   <main class="welcome" id="welcome" aria-labelledby="welcomeTagline">
     <a class="skip" id="welcomeSkip" href="#library">Перейти к каталогу</a>
     <header class="welcome-brand">
-      <img class="logo-light" width="1536" height="1024" src="brand/LUMEN-logo-light.png" alt="">
-      <img class="logo-dark" width="1536" height="1024" src="brand/LUMEN-logo-dark.png" alt="">
+      <img data-lumen-logo width="480" height="320" alt="">
     </header>
     <div class="welcome-cover">
       <picture class="welcome-art"></picture>
@@ -58,8 +90,7 @@
 <header class="masthead">
   <div class="mast-inner">
     <button class="wordmark" id="home">
-      <img class="logo-light" src="brand/LUMEN-logo-light.png" alt="" width="84" height="56">
-      <img class="logo-dark" src="brand/LUMEN-logo-dark.png" alt="" width="84" height="56">
+      <img data-lumen-logo alt="" width="84" height="56">
     </button>
     <button id="seriesBack" type="button" hidden></button>
     <span id="readerTitle" hidden></span>

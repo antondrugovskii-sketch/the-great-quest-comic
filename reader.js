@@ -51,7 +51,7 @@
     }
     image.alt = alt;
     image.decoding = 'async';
-    image.src = src;
+    if (src) image.src = src;
     return image;
   }
   function useResponsiveArt(image, src, format = {}, sizes) {
@@ -111,9 +111,10 @@
     const frame = el('figure', 'comic-frame ' + className);
     frame.dataset.layout = format.layout || 'landscape';
     if (format.width && format.height) frame.style.setProperty('--art-ratio', format.width / format.height);
-    const img = imageElement(src, alt, format);
+    const img = imageElement(null, alt, format);
+    if (className === 'series-art' && document.documentElement.hasAttribute('data-welcome-entry')) img.fetchPriority = 'low';
     const thumbnailSizes = {
-      'series-art': '(min-width: 42rem) min(50vw, 564px), 100vw',
+      'series-art': '(max-height: 510px) and (orientation: landscape) 16vw, (min-width: 42rem) min(48vw, 480px), (max-height: 740px) 33vw, min(94vw, max(160px, (100svh - 28rem) * .625))',
       'series-thumbnail': '140px',
       'release-cover': '120px',
       'cover-art': 'min(100vw, 384px)'
@@ -121,7 +122,6 @@
     useResponsiveArt(img, src, format, thumbnailSizes[className]);
     const visual = el('div', 'art-visual');
     if (format.coverFocus && className === 'series-art') img.style.objectPosition = format.coverFocus;
-    handleImageError(visual, img);
     if (format.mobile) {
       const picture = el('picture');
       const alternate = el('source');
@@ -134,6 +134,8 @@
     } else {
       visual.append(img);
     }
+    img.src = src;
+    handleImageError(visual, img);
     if (inset) {
       const panel = el('div', 'art-inset');
       const [left, top, width, height] = inset.bounds;
@@ -321,6 +323,7 @@
     $('skip').textContent = t.skip;
     $('home').setAttribute('aria-label', 'LUMEN · ' + (!episode && !state.seriesId
       ? window.lumenLanguages.welcome(state.lang).home : t.home));
+    document.body.classList.toggle('reading', !!episode);
     window.lumenTheme.localize(t);
     $('languages').setAttribute('aria-label', t.language);
     $('languages').replaceChildren(...available.map(lang => {
@@ -342,7 +345,6 @@
     for (const id of ['settingsClose', 'viewerClose']) $(id).setAttribute('aria-label', t.closeDialog);
     $('readerTitle').hidden = !episode;
     $('readerTitle').textContent = episode ? translated(episode.series) : '';
-    document.body.classList.toggle('reading', !!episode);
     if (!episode) focusedReading = false;
     applyFocusMode();
     $('readerTools').hidden = !episode;
@@ -435,11 +437,36 @@
             meter.append(progress, status);
             body.insertBefore(meter, actions);
           }).catch(() => {});
-          actions.append(action(t.resume, () => enter(last, lastPart), 'action quest-button'));
-          actions.append(action(t.start, () => enter(null), 'action secondary quest-button'));
-        } else actions.append(action(t.start, () => enter(null), 'action quest-button'));
+        }
+        actions.append(action(last ? t.resume : t.start, () => enter(last || null, last ? lastPart : 1), 'action quest-button'));
         const pdf = download(release, t.download);
-        if (pdf) actions.append(pdf);
+        if (last || pdf) {
+          const more = el('details', 'release-more');
+          more.name = 'release-actions';
+          const summary = el('summary', 'release-more-toggle');
+          summary.setAttribute('aria-label', t.moreActions + ' · ' + (name || t.untitledEpisode(number)));
+          const icon = el('span', '', '•••');
+          icon.setAttribute('aria-hidden', 'true');
+          summary.append(icon);
+          const choices = el('div', 'release-more-options');
+          if (last) choices.append(action(t.restart, () => enter(null), 'release-option'));
+          if (pdf) {
+            pdf.className = 'release-option';
+            choices.append(pdf);
+          }
+          more.append(summary, choices);
+          more.addEventListener('focusout', event => {
+            if (event.relatedTarget && !more.contains(event.relatedTarget)) more.open = false;
+          });
+          more.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && more.open) {
+              event.preventDefault();
+              more.open = false;
+              summary.focus();
+            }
+          });
+          actions.append(more);
+        }
         body.append(actions);
       } else item.append(el('span', 'series-coming', t.coming));
       list.append(item);
@@ -761,14 +788,18 @@
       }
       case 'notes': {
         const panel = el('div', 'panel notes');
-        const label = el('label', '', t.notesLabel + ' · ' + t.notes);
+        const label = el('label', 'visually-hidden', t.notesLabel);
+        const help = el('p', 'notes-help', t.notes);
+        help.id = 'notesHelp';
         const field = el('textarea');
         field.id = 'notes';
+        field.placeholder = t.notesPrompt;
+        field.setAttribute('aria-describedby', help.id);
         label.htmlFor = field.id;
         const key = 'notes:' + episode.id;
         field.value = saved(key) || '';
         field.addEventListener('input', () => save(key, field.value));
-        panel.append(label, field);
+        panel.append(label, field, help);
         const release = releases.get(state.id);
         if (!adjacent(1) && release.number < release.series.count) {
           const nextNumber = release.number + 1;
@@ -923,6 +954,10 @@
       const forward = ui().direction === 'rtl' ? dx > 0 : dx < 0;
       turn(forward ? 1 : -1);
     }
+  });
+  document.addEventListener('click', event => {
+    const expanded = article.querySelector('.release-more[open]');
+    if (expanded && !expanded.contains(event.target)) expanded.open = false;
   });
   document.addEventListener('keydown', (event) => {
     if (!episode || document.querySelector('dialog[open]') || event.altKey || event.metaKey || event.ctrlKey ||

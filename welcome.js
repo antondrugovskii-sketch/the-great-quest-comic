@@ -13,10 +13,8 @@
   let view;
   let bubbles;
   let timer;
-  let turnTimer;
   let locale;
   let localVisit = false;
-  let entering = false;
   let greetingIndex = 6;
   let nextBubble = 0;
   const isWelcomeRoute = () => /^#welcome(?:\/|$)/.test(location.hash);
@@ -111,43 +109,33 @@
   function go(event) {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
     event.preventDefault();
-    if (entering) return;
     localVisit = true;
     set('lumen:entered', '1');
-    const open = () => {
-      const destination = library();
-      if (location.hash === destination) onRoute();
-      else location.hash = destination;
-      requestAnimationFrame(() => {
-        document.getElementById('page')?.focus({preventScroll:true});
-        scrollTo(0, 0);
-      });
-    };
-    if (motion.matches || event.currentTarget.id === 'welcomeSkip') open();
-    else {
-      entering = true;
-      view.dataset.turn = '';
-      turnTimer = setTimeout(open, 420);
-    }
+    const destination = library();
+    location.hash = destination;
+    requestAnimationFrame(() => {
+      document.getElementById('page')?.focus({preventScroll:true});
+      scrollTo(0, 0);
+    });
   }
   function addArt() {
     const picture = view.querySelector('.welcome-art');
-    const mobile = document.createElement('source');
-    mobile.media = '(width < 520px), (width < 620px) and (height > 500px), (max-width: 1024px) and (orientation: portrait)';
-    mobile.srcset = 'welcome/mobile-420.webp 420w, welcome/mobile-768.webp 768w, welcome/mobile-1122.webp 1122w';
-    mobile.sizes = '(min-width: 620px) 36rem, (min-width: 455px) 27rem, calc(100vw - 24px)';
-    const desktop = document.createElement('img');
+    const {frames: {portrait, wide}, avif} = window.lumenEntryAssets;
+    const modern = frame => Object.assign(document.createElement('source'), frame, {
+      srcset: avif(frame), type: 'image/avif'
+    });
+    const mobile = Object.assign(document.createElement('source'), portrait, {type:'image/webp'});
+    const desktop = Object.assign(document.createElement('img'), wide, {
+      decoding: 'sync', fetchPriority: 'high'
+    });
+    picture.append(modern(portrait), mobile, modern(wide), desktop);
     desktop.src = 'welcome/wide-1150.webp';
-    desktop.srcset = 'welcome/wide-760.webp 760w, welcome/wide-1150.webp 1150w, welcome/wide.webp 1600w';
-    desktop.sizes = 'min(96vw, 76rem, max(31rem, (100svh - 22.5rem) * 1.7778))';
-    desktop.fetchPriority = 'high';
-    desktop.decoding = 'async';
-    picture.append(mobile, desktop);
   }
   function create() {
     view = template.content.firstElementChild.cloneNode(true);
-    document.body.prepend(view);
     addArt();
+    window.lumenTheme.paintLogo(view.querySelector('[data-lumen-logo]'));
+    document.body.prepend(view);
     bubbles = registry.welcomeOnly.slice(0, 6).map((text, index) => {
       const span = document.createElement('span');
       span.className = 'welcome-bubble';
@@ -163,9 +151,6 @@
     new MutationObserver(stylesForTheme).observe(root, {attributes:true, attributeFilter:['data-theme']});
   }
   function onRoute() {
-    clearTimeout(turnTimer);
-    entering = false;
-    if (view) delete view.dataset.turn;
     const show = isWelcomeRoute() || (!location.hash && !localVisit && !get('lumen:entered'));
     root.toggleAttribute('data-welcome-entry', show);
     oldUI.forEach(node => {node.inert = show;});
