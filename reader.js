@@ -2,6 +2,7 @@
   const $ = (id) => document.getElementById(id);
   const locale = window.questLocales;
   const catalog = window.questCatalog;
+  const seriesById = new Map(catalog.map(series => [series.id, series]));
   const releases = new Map(catalog.flatMap(series =>
     series.episodes.map(release => [release.id, {...release, series}])
   ));
@@ -13,7 +14,7 @@
   const saved = (key) => {
     try { return localStorage.getItem('great-quest:' + key); } catch { return null; }
   };
-  const state = {id: null, lang: 'ru', mode: 'flow', page: 1};
+  const state = {id: null, seriesId: null, lang: 'ru', mode: 'flow', page: 1};
   const scripts = new Map();
   let episode;
   let order = [];
@@ -61,6 +62,7 @@
   const episodePath = (id, file) => 'episodes/' + id + '/' + file;
   const route = (id, lang, page, mode = 'flow') =>
     id ? '#' + [id, lang, page, mode === 'original' ? 'original' : 'read'].join('/') : '#library/' + lang;
+  const seriesRoute = (id, lang) => '#series/' + id + '/' + lang;
   function goLink(text, href, className) {
     const link = el('a', className, text);
     link.href = href;
@@ -90,10 +92,11 @@
       order ??= episode?.pageOrder ?? episode?.pages.map((_, index) => index + 1) ?? [];
       renderShell(available);
       if (episode) render();
+      else if (state.seriesId) renderSeries(seriesById.get(state.seriesId));
       else renderLibrary();
       article.setAttribute('aria-busy', 'false');
       if (write) {
-        const hash = route(state.id, state.lang, state.page, state.mode);
+        const hash = state.seriesId ? seriesRoute(state.seriesId, state.lang) : route(state.id, state.lang, state.page, state.mode);
         if (!moveFocus && history.replaceState) history.replaceState(null, '', hash);
         else location.hash = hash;
       }
@@ -116,10 +119,13 @@
     return select({...state, ...patch}, opts);
   }
   function fromURL() {
-    const [id, lang, page, mode] = location.hash.slice(1).split('/');
+    const [id, second, page, mode] = location.hash.slice(1).split('/');
+    const seriesId = id === 'series' && seriesById.has(second) ? second : null;
+    const lang = id === 'series' ? page : second;
     const storedLang = saved('lang');
     return {
       id: releases.has(id) ? id : null,
+      seriesId,
       lang: locale[lang] ? lang : (locale[storedLang] ? storedLang : 'ru'),
       mode: mode === 'original' || (releases.has(id) && !mode && saved('mode') === 'original') ? 'original' : 'flow',
       page: /^\d+$/.test(page || '') ? Number(page) : 1
@@ -142,6 +148,12 @@
     $('languages').value = state.lang;
     $('readerTools').hidden = !episode;
     $('dock').hidden = !episode;
+    const back = $('seriesBack');
+    back.hidden = !episode && !state.seriesId;
+    if (episode || state.seriesId) {
+      back.textContent = '← ' + (episode ? t.seriesEpisodes : t.allSeries);
+      back.href = episode ? seriesRoute(releases.get(state.id).series.id, state.lang) : route(null, state.lang);
+    }
     article.classList.toggle('library', !episode);
   }
   function renderLibrary() {
@@ -162,38 +174,54 @@
       header.append(el('p', 'series-count', t.count(series.count)), el('h2', '', translated(series.title)));
       if (series.description) header.append(el('p', 'series-description', translated(series.description)));
       section.append(header);
-      if (!series.episodes.length) {
-        const body = el('div', 'release-body upcoming-body');
-        if (series.upcoming) {
-          body.append(el('p', 'eyebrow', t.episode(series.upcoming.number, series.count)),
-            el('h3', '', translated(series.upcoming.title)));
-        }
-        body.append(el('p', 'series-coming', t.coming));
-        section.append(body);
-      }
-      for (const release of series.episodes) {
-        const card = el('div', 'release-card');
-        if (release.cover) {
-          const image = el('img');
-          image.src = episodePath(release.id, release.cover);
-          image.alt = '';
-          image.decoding = 'async';
-          card.append(image);
-        }
-        const body = el('div', 'release-body');
-        body.append(el('p', 'eyebrow', t.episode(release.number, series.count)), el('h3', '', translated(release.title)));
+      const controls = el('div', 'series-actions');
+      const open = goLink(t.showEpisodes, seriesRoute(series.id, state.lang), 'action read-link');
+      open.setAttribute('aria-label', t.showEpisodes + ' · ' + translated(series.title));
+      controls.append(open);
+      section.append(controls);
+      list.append(section);
+    }
+    article.replaceChildren(el('h1', 'library-title', t.library), list);
+  }
+  function renderSeries(series) {
+    const t = ui();
+    const title = translated(series.title);
+    document.title = title + ' · ' + t.episodes;
+    const heading = el('header', 'series-detail');
+    const text = el('div');
+    text.append(el('p', 'eyebrow', t.count(series.count)), el('h1', '', title));
+    if (series.description) text.append(el('p', 'series-description', translated(series.description)));
+    if (series.cover) {
+      const img = el('img');
+      img.src = series.cover.src;
+      img.alt = translated(series.cover.alt) || '';
+      heading.append(img);
+    }
+    heading.append(text);
+    const entries = new Map(series.episodes.map(release => [release.number, release]));
+    const planned = translated(series.planned) || [];
+    const list = el('ol', 'series-episode-list');
+    for (let number = 1; number <= series.count; number++) {
+      const release = entries.get(number);
+      const item = el('li', 'episode-entry');
+      item.classList.toggle('episode-entry--available', !!release);
+      const numeral = el('span', 'episode-number', String(number).padStart(2, '0'));
+      numeral.setAttribute('aria-hidden', 'true');
+      const name = release ? translated(release.title) : planned[number - 1];
+      const body = el('div', 'episode-info');
+      body.append(el('h2', '', name || t.untitledEpisode(number)));
+      item.append(numeral, body);
+      if (release) {
         const actions = el('div', 'release-actions');
         const last = Number(saved('last:' + release.id));
         actions.append(goLink(last ? t.resume : t.flow, route(release.id, state.lang, last || 1), 'action read-link'));
         const pdf = download(release, t.download);
         if (pdf) actions.append(pdf);
         body.append(actions);
-        card.append(body);
-        section.append(card);
-      }
-      list.append(section);
+      } else item.append(el('span', 'series-coming', t.coming));
+      list.append(item);
     }
-    article.replaceChildren(el('h1', 'library-title', t.library), list);
+    article.replaceChildren(heading, list);
   }
   function render() {
     const t = ui();
@@ -366,7 +394,7 @@
     article.focus();
     article.scrollIntoView();
   });
-  $('home').addEventListener('click', () => current({id:null,page:1,mode:'flow'}));
+  $('home').addEventListener('click', () => current({id:null,seriesId:null,page:1,mode:'flow'}));
   $('contents').addEventListener('click', openMenu);
   $('position').addEventListener('click', openMenu);
   $('close').addEventListener('click', () => dialog.close());
