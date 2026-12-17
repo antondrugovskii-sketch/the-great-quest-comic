@@ -99,6 +99,7 @@
     const format = frames[src] || {};
     const frame = el('figure', 'comic-frame ' + className);
     frame.dataset.layout = format.layout || 'landscape';
+    if (format.width && format.height) frame.style.setProperty('--art-ratio', format.width / format.height);
     const img = imageElement(src, alt, format);
     const thumbnailSizes = {
       'series-art': '(min-width: 42rem) min(50vw, 564px), 100vw',
@@ -473,7 +474,6 @@
     $('next').disabled = lastScene;
     $('next').hidden = flow && lastScene && page.blocks.some(block => block.type === 'notes');
     const heading = el('header', 'chapter-head');
-    if (flow && state.part > 1) heading.classList.add('chapter-head--continued');
     heading.append(el('h1', '', title));
     $('sceneStatus').textContent = [title, screenLabel, positionLabel].filter(Boolean).join(' · ');
     $('original').title = t.originalHelp;
@@ -551,7 +551,6 @@
     const blocks = page.blocks.slice(firstBlock, afterLast);
     let content = body;
     let ownArt;
-    let frameCaption;
     let dialogue;
     let contextFrame;
     if (screens > 1 || blocks.some(block => block.type === 'speech')) {
@@ -564,16 +563,6 @@
         body.append(dialogue);
       } else if (visual) {
         const frame = art(visual, !ownArt);
-        if (frames[asset(visual.src)]?.withCaption) {
-          frameCaption = blocks.find(block => block.type === 'example');
-          if (frameCaption) {
-            frame.classList.add('comic-frame--example');
-            frame.prepend(el('p', 'block-label frame-label', translated(frameCaption.heading)));
-            const caption = el('figcaption', 'frame-caption');
-            caption.append(el('p', '', translated(frameCaption.text)));
-            frame.append(caption);
-          }
-        }
         if (ownArt) body.append(frame);
         else contextFrame = frame;
       }
@@ -582,7 +571,7 @@
     const visualIndex = ownArt ? blocks.indexOf(ownArt) : -1;
     const isIntroduction = state.page === order[0] && state.page !== episode.firstStory;
     blocks.forEach((block, index) => {
-      if (block === ownArt || block === frameCaption || (dialogue && block.type === 'speech')) return;
+      if (block === ownArt || (dialogue && block.type === 'speech')) return;
       const node = renderBlock(block, t);
       const beforeArt = (index < visualIndex && ['place', 'caption'].includes(block.type)) ||
         (ownArt && isIntroduction && block.type === 'caption');
@@ -591,6 +580,12 @@
     if (lead.childElementCount) body.prepend(lead);
     if (content !== body && content.childElementCount) body.append(content);
     if (contextFrame) body.append(contextFrame);
+    const sceneArt = body.querySelector(':scope > .art');
+    if (sceneArt) {
+      body.style.setProperty('--art-ratio', sceneArt.style.getPropertyValue('--art-ratio'));
+      if (content !== body && content.childElementCount) body.dataset.split = 'copy';
+      else if (lead.childElementCount) body.dataset.split = 'lead';
+    }
     const image = body.querySelector('img');
     if (image) {
       const expand = action('↗', () => openImage(image), 'art-expand');
@@ -614,10 +609,12 @@
     const frame = art(visual);
     frame.classList.add('dialogue-art');
     panel.dataset.layout = frame.dataset.layout;
+    panel.style.setProperty('--art-ratio', frame.style.getPropertyValue('--art-ratio'));
     const allBelow = lines.every(line => line.below);
     if (!allBelow && lines.length === 2 &&
         lines[1].anchor?.x - lines[0].anchor?.x >= .20) {
       panel.dataset.paired = '';
+      panel.style.setProperty('--paired-offset', (lines[0].anchor.x + lines[1].anchor.x) / 2 - .5);
     }
     const group = el('div', 'bubble-group');
     panel.append(frame, group);
