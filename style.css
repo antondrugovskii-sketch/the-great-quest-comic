@@ -33,11 +33,25 @@ button:disabled { opacity: .47; cursor: default; }
 .mast-inner { max-width: 1080px; padding: .5rem clamp(.7rem,4vw,2rem); margin: auto; }
 .wordmark { display: inline-flex; gap: .4rem; align-items: center; padding: 0 .25rem; letter-spacing: .018em; }
 .languages { position: relative; flex: none; }
+.languages::after {
+  content: '';
+  position: absolute;
+  inset-inline-end: .8rem;
+  top: calc(50% - .22rem);
+  width: .42rem;
+  height: .42rem;
+  border: solid var(--navy);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
 .language-icon { position: absolute; inset-inline-start: .65rem; top: 50%; transform: translateY(-50%); pointer-events: none; font-size: 1.15rem; }
 .languages select {
-  min-height: 44px;
-  max-width: min(42vw, 11rem);
-  padding-inline: 2.15rem .48rem;
+  appearance: none;
+  display: block;
+  height: 44px;
+  max-width: min(45vw, 13rem);
+  padding-inline: 2rem 1.6rem;
   font: inherit;
   font-size: .86rem;
   font-weight: 750;
