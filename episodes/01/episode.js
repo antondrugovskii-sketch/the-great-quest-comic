@@ -254,10 +254,6 @@ window.questEpisodes["01"] = {
           "alt": {
             "ru": "Миша и друзья в осеннем парке.",
             "en": "Misha and his friends in an autumn park."
-          },
-          "dialogueFrame": {
-            "ratio": 1.34,
-            "focus": 50
           }
         },
         {
@@ -294,10 +290,6 @@ window.questEpisodes["01"] = {
           "alt": {
             "ru": "Друзья на набережной.",
             "en": "Friends on the riverside."
-          },
-          "dialogueFrame": {
-            "ratio": 2.399,
-            "focus": 50
           }
         },
         {
@@ -315,10 +307,6 @@ window.questEpisodes["01"] = {
           "alt": {
             "ru": "Миша и подруга разговаривают, двое друзей слушают.",
             "en": "Misha and his friend talk while the other two listen."
-          },
-          "dialogueFrame": {
-            "ratio": 2.399,
-            "focus": 50
           }
         },
         {
@@ -375,10 +363,6 @@ window.questEpisodes["01"] = {
           "alt": {
             "ru": "Миша и подруга разговаривают на кухне.",
             "en": "Misha and his friend talk in the kitchen."
-          },
-          "dialogueFrame": {
-            "ratio": 1.34,
-            "focus": 56
           }
         },
         {
@@ -442,10 +426,6 @@ window.questEpisodes["01"] = {
           "alt": {
             "ru": "Продавец помогает Мише достать товар с высокой полки.",
             "en": "A clerk helps Misha reach an item on a high shelf."
-          },
-          "dialogueFrame": {
-            "ratio": 1.34,
-            "focus": 44
           }
         },
         {
@@ -507,10 +487,6 @@ window.questEpisodes["01"] = {
           "alt": {
             "ru": "Друзья рассматривают открытую Библию в классе.",
             "en": "The friends look at an open Bible in a classroom."
-          },
-          "dialogueFrame": {
-            "ratio": 1.34,
-            "focus": 67
           }
         },
         {
@@ -567,10 +543,6 @@ window.questEpisodes["01"] = {
           "alt": {
             "ru": "Два кадра в метро, где друзья замечают разные пути.",
             "en": "Two subway panels show the friends noticing different routes."
-          },
-          "dialogueFrame": {
-            "ratio": 1.22,
-            "focus": 82
           }
         },
         {
@@ -633,10 +605,6 @@ window.questEpisodes["01"] = {
           "alt": {
             "ru": "Четверо друзей остановились у витрины с золотым сундуком.",
             "en": "Four friends stop at a shop window with a golden chest."
-          },
-          "dialogueFrame": {
-            "ratio": 1.34,
-            "focus": 66
           }
         },
         {
@@ -700,10 +668,6 @@ window.questEpisodes["01"] = {
           "alt": {
             "ru": "Четверо друзей беседуют в автобусе.",
             "en": "Four friends talk on a bus."
-          },
-          "dialogueFrame": {
-            "ratio": 1.34,
-            "focus": 69
           }
         },
         {

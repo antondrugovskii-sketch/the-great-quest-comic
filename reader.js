@@ -2,6 +2,7 @@
   const $ = (id) => document.getElementById(id);
   const locale = window.questLocales;
   const catalog = window.questCatalog;
+  const frames = window.questFrames;
   const seriesById = new Map(catalog.map(series => [series.id, series]));
   const releases = new Map(catalog.flatMap(series =>
     series.episodes.map(release => [release.id, {...release, series}])
@@ -34,20 +35,29 @@
     button.addEventListener('click', handler);
     return button;
   }
-  function art(src, alt, repeated = false) {
-    const frame = el('figure', repeated ? 'art scene-context' : 'art');
+  function artwork(src, alt, className) {
+    const frame = el('figure', 'comic-frame ' + className);
+    const format = frames[src];
+    if (format?.contain) {
+      frame.classList.add('comic-frame--contained');
+      frame.style.setProperty('--frame-tone', format.tone);
+      frame.style.setProperty('--frame-image', 'url("' + src + '")');
+    } else if (format) frame.style.setProperty('--frame-focus', format.focus + '%');
     const img = el('img');
-    img.src = asset(src);
+    img.src = src;
     img.alt = alt;
     img.decoding = 'async';
     frame.append(img);
     return frame;
   }
+  function art(src, alt, repeated = false) {
+    return artwork(asset(src), alt, repeated ? 'art scene-context' : 'art');
+  }
   function load(id) {
     if (window.questEpisodes?.[id]) return Promise.resolve(window.questEpisodes[id]);
     if (!scripts.has(id)) {
       const script = el('script');
-      script.src = 'episodes/' + id + '/episode.js?v=14';
+      script.src = 'episodes/' + id + '/episode.js?v=15';
       scripts.set(id, new Promise((resolve, reject) => {
         script.onload = () => window.questEpisodes?.[id] ? resolve(window.questEpisodes[id]) : reject();
         script.onerror = reject;
@@ -191,11 +201,7 @@
     for (const series of catalog) {
       const section = el('section', 'library-series');
       if (series.cover) {
-        const image = el('img', 'series-art');
-        image.src = series.cover.src;
-        image.alt = translated(series.cover.alt) || '';
-        image.decoding = 'async';
-        section.append(image);
+        section.append(artwork(series.cover.src, translated(series.cover.alt) || '', 'series-art'));
       }
       section.classList.toggle('library-series--upcoming', !series.episodes.length);
       const header = el('header', 'series-head');
@@ -220,10 +226,7 @@
     text.append(el('p', 'eyebrow', t.count(series.count)), el('h1', '', title));
     if (series.description) text.append(el('p', 'series-description', translated(series.description)));
     if (series.cover) {
-      const img = el('img');
-      img.src = series.cover.src;
-      img.alt = translated(series.cover.alt) || '';
-      heading.append(img);
+      heading.append(artwork(series.cover.src, translated(series.cover.alt) || '', 'series-thumbnail'));
     }
     heading.append(text);
     const entries = new Map(series.episodes.map(release => [release.number, release]));
@@ -349,11 +352,9 @@
     const first = page.blocks[0];
     if (first?.type === 'cover') {
       const cover = el('section', 'cover');
-      const image = el('img');
-      image.src = asset(first.src);
-      image.alt = '';
-      image.fetchPriority = 'high';
-      const headline = el('div');
+      const image = artwork(asset(first.src), '', 'cover-art');
+      image.firstElementChild.fetchPriority = 'high';
+      const headline = el('div', 'cover-copy');
       headline.append(el('p', 'eyebrow', epLabel), el('h1', '', title), el('p', '', translated(first.text)));
       const buttons = el('div', 'cover-actions');
       const last = Number(saved('last:' + state.id));
@@ -362,7 +363,8 @@
       if (last > 0 && last <= episode.pages.length && (last !== episode.firstStory || lastPart > 1)) {
         buttons.append(action(t.resume, () => current({page:last,part:lastPart}), 'action secondary'));
       }
-      cover.append(image, headline, buttons);
+      headline.append(buttons);
+      cover.append(image, headline);
       article.replaceChildren(cover);
       return;
     }
@@ -378,6 +380,7 @@
     const blocks = page.blocks.slice(firstBlock, afterLast);
     let content = body;
     let ownArt;
+    let frameCaption;
     let dialogue;
     if (screens > 1) {
       ownArt = blocks.find(block => block.type === 'art');
@@ -387,11 +390,24 @@
       if (visual && lines.length) {
         dialogue = dialoguePanel(visual, lines, t);
         body.append(dialogue);
-      } else if (visual) body.append(art(visual.src, translated(visual.alt), !ownArt));
+      } else if (visual) {
+        const frame = art(visual.src, translated(visual.alt), !ownArt);
+        if (frames[asset(visual.src)]?.withCaption) {
+          frameCaption = blocks.find(block => block.type === 'example');
+          if (frameCaption) {
+            frame.classList.add('comic-frame--example');
+            frame.prepend(el('p', 'block-label frame-label', translated(frameCaption.heading)));
+            const caption = el('figcaption', 'frame-caption');
+            caption.append(el('p', '', translated(frameCaption.text)));
+            frame.append(caption);
+          }
+        }
+        body.append(frame);
+      }
       content = el('div', 'scene-copy');
     }
     for (const block of blocks) {
-      if (block === ownArt || (dialogue && block.type === 'speech')) continue;
+      if (block === ownArt || block === frameCaption || (dialogue && block.type === 'speech')) continue;
       const node = renderBlock(block, t);
       if (node) content.append(node);
     }
@@ -403,17 +419,16 @@
     panel.classList.toggle('dialogue-panel--solo', lines.length === 1);
     const frame = art(visual.src, translated(visual.alt));
     frame.classList.add('dialogue-art');
-    if (visual.dialogueFrame) {
-      frame.style.setProperty('--dialogue-ratio', visual.dialogueFrame.ratio);
-      frame.style.setProperty('--dialogue-focus', visual.dialogueFrame.focus + '%');
-    }
+    const containedRatio = frames[asset(visual.src)]?.contain;
+    const artFraction = containedRatio ? Math.min(1, containedRatio * .75) : 1;
     const leftmost = Math.min(...lines.map(line => line.anchor ?? .5));
     panel.append(frame);
     lines.forEach((line, index) => {
       const anchor = line.anchor ?? .5;
       const bubble = renderBlock(line, t);
       bubble.classList.add('speech-balloon');
-      bubble.style.setProperty('--speaker-x', Math.round(anchor * 100) + '%');
+      const position = (1 - artFraction) / 2 + anchor * artFraction;
+      bubble.style.setProperty('--speaker-x', (position * 100).toFixed(2) + '%');
       bubble.dataset.edge = line.below || index > 0 ? 'below' : 'above';
       bubble.dataset.side = (lines.length === 1 ? anchor < .5 : anchor === leftmost) ? 'left' : 'right';
       if (bubble.dataset.edge === 'above') panel.insertBefore(bubble, frame);
