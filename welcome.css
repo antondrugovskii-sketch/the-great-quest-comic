@@ -145,25 +145,28 @@ html[data-welcome-entry] body::before { display: none; }
 }
 .welcome-open > :last-child { font-size: 1.3em; }
 .welcome-support {
+  --support-surface: #091a2d;
+  --support-text: #f9f6ed;
+  --support-accent: #ffbd19;
   justify-content: start;
   gap: .65em;
   margin-block-start: clamp(4px, 1.8svh, 18px);
-  padding-inline: .45em;
-  background: transparent;
+  padding-inline: .75em;
+  background: var(--support-surface);
   border: 1px solid transparent;
-  color: var(--entry-text);
+  color: var(--support-text);
   font-size: clamp(.85rem, 1.5vw, 1.25rem);
   font-weight: 680;
 }
-.welcome-support > :last-child { text-decoration: underline; text-underline-offset: .24em; text-decoration-color: var(--entry-accent); }
-.welcome-heart { color: var(--entry-accent); font-size: 1.7em; line-height: 1; }
+.welcome-support > :last-child { text-decoration: underline; text-underline-offset: .24em; text-decoration-color: var(--support-accent); }
+.welcome-heart { color: var(--support-accent); font-size: 1.7em; line-height: 1; }
 .welcome[dir="rtl"] .welcome-open > :last-child { transform: scaleX(-1); }
 .welcome-support-dialog { max-inline-size: min(90vw, 30rem); padding: 1.5rem; }
 .welcome-support-dialog h2 { margin-block: 0 .8rem; font-size: 1.3rem; }
 .welcome-support-dialog button { min-block-size: 44px; padding-inline: 1rem; }
 @media (hover: hover) {
   .welcome-open:hover { background: #ffcb49; }
-  .welcome-support:hover { border-color: var(--entry-accent); }
+  .welcome-support:hover { border-color: var(--support-accent); }
   .welcome-choices button:hover { color: var(--preference-accent); }
 }
 
@@ -216,8 +219,11 @@ html[data-welcome-entry] body::before { display: none; }
   .welcome-description { max-inline-size: none; margin: .4rem auto 0; font-size: clamp(.81rem, 3.65vw, 1.06rem); }
   .welcome-open { inline-size: min(100%, 25rem); margin: .8rem auto 0; font-size: clamp(.92rem, 4vw, 1.15rem); }
   .welcome-support {
+    --support-surface: var(--entry-surface);
+    --support-text: var(--entry-muted);
+    --support-accent: var(--entry-accent);
     margin: .12rem auto 0; padding-inline: .5rem;
-    justify-content: center; border: 0; color: var(--entry-muted);
+    justify-content: center; border: 0;
   }
   .welcome-support > :last-child { text-decoration: none; }
   .welcome-heart { font-size: 1.4em; }
