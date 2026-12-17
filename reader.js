@@ -154,6 +154,7 @@
     $('languages').value = state.lang;
     $('readerTools').hidden = !episode;
     $('dock').hidden = !episode;
+    document.body.classList.toggle('print-fit', !!episode && state.mode === 'original');
     const back = $('seriesBack');
     back.hidden = !episode && !state.seriesId;
     if (episode || state.seriesId) {
@@ -276,17 +277,22 @@
         frame.tabIndex = active ? 0 : -1;
         zoom.textContent = active ? t.fit : t.zoom;
         zoom.setAttribute('aria-expanded', active);
-        if (!active) frame.scrollLeft = 0;
+        if (!active) frame.scrollTo(0, 0);
       }, '');
       zoom.setAttribute('aria-expanded', 'false');
       zoom.setAttribute('aria-controls', 'printPage');
       frame.id = 'printPage';
       frame.setAttribute('aria-label', image.alt);
-      const pdf = download(release, t.downloadOriginal);
-      if (pdf) tools.append(pdf);
-      tools.append(zoom);
+      const explanation = el('details', 'print-explanation');
+      explanation.append(el('summary', '', t.originalAbout), el('p', 'format-help', t.originalHelp));
+      const pdf = download(release, t.download);
+      if (pdf) {
+        pdf.setAttribute('aria-label', t.downloadOriginal);
+        tools.append(pdf);
+      }
+      tools.append(zoom, explanation);
       frame.append(image);
-      article.replaceChildren(heading, el('p', 'format-help', t.originalHelp), tools, frame);
+      article.replaceChildren(heading, tools, frame);
       return;
     }
     const first = page.blocks[0];

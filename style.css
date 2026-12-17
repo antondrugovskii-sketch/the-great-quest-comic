@@ -63,7 +63,7 @@ button:disabled { opacity: .47; cursor: default; }
 .modes { display: flex; gap: 2px; }
 .modes [aria-pressed=true] { color: var(--navy); background: var(--gold); }
 .format-help { color: var(--subtle); font-size: .9rem; margin: -.25rem 0 .65rem; }
-.reader { width: min(760px,100%); margin: auto; padding: .65rem clamp(.65rem,4vw,1.9rem) 7.5rem; }
+.reader { width: min(760px,100%); margin: auto; padding: .65rem clamp(.65rem,4vw,1.9rem) calc(4rem + env(safe-area-inset-bottom)); }
 .tools { margin-bottom: .75rem; flex-wrap: wrap; }
 .tools button { padding: 0 .72rem; font-size: .87rem; }
 .modes { border: 1px solid #9e9485; border-radius: 9px; background: var(--paper); }
@@ -103,9 +103,9 @@ h1 { font-size: clamp(1.75rem, 7vw, 3.3rem); text-wrap: balance; font-weight: 85
 .series li { padding: .28em 0; }
 .series a { color: #13476e; font-weight: 700; }
 .series span { display: block; color: var(--subtle); font-size: .8em; }
-.notes textarea { width: 100%; display: block; resize: vertical; min-height: 19rem; border: 1px solid #9e9485; color: var(--ink); padding: .6rem; line-height: 1.7; background: var(--paper); }
+.notes textarea { width: 100%; display: block; resize: vertical; min-height: clamp(10rem, calc(100svh - 335px - env(safe-area-inset-bottom)), 19rem); border: 1px solid #9e9485; color: var(--ink); padding: .6rem; line-height: 1.7; background: var(--paper); }
 .notes label { display: block; font-size: .9rem; margin: .3rem 0 .65rem; }
-.cover { position: relative; min-height: clamp(355px,calc(100svh - 205px),700px); display: flex; flex-direction: column; justify-content: space-between; padding: clamp(1.1rem,4vw,2.4rem); overflow: hidden; border-radius: 8px; background: var(--navy); color: white; isolation: isolate; }
+.cover { position: relative; min-height: clamp(250px, calc(100svh - 242px - env(safe-area-inset-bottom)), 690px); display: flex; flex-direction: column; justify-content: space-between; padding: clamp(1.1rem,4vw,2.4rem); overflow: hidden; border-radius: 8px; background: var(--navy); color: white; isolation: isolate; }
 .cover > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 60%; z-index: -2; }
 .cover::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg,#111c32ed 0%, #111c32a8 27%,transparent 55%,#111c3288 83%,#111c32ba); z-index: -1; }
 .cover .eyebrow, .opener .eyebrow { color: var(--gold); }
@@ -316,3 +316,116 @@ dialog::backdrop { background: #111c32ba; }
 .mentor-steps li + li { margin-top: .65rem; }
 .mentor-steps li::marker { font-weight: 750; }
 .mentor-steps h2 { margin: 0 0 .15rem; font-size: 1rem; line-height: 1.4; }
+
+
+/* Keep the active print page and navigation in one viewport. On very short
+   or narrow screens the regular flow remains available. */
+@media (min-width: 300px) and (min-height: 470px) {
+  .print-fit {
+    display: grid;
+    grid-template-rows: auto minmax(0,1fr) auto;
+    height: 100vh;
+    height: 100dvh;
+  }
+  .print-fit .masthead { grid-row: 1; }
+  .print-fit .reader {
+    grid-row: 2;
+    display: grid;
+    grid-template-rows: auto auto minmax(0,1fr);
+    min-height: 0;
+    margin: 0 auto;
+    padding-bottom: .4rem;
+  }
+  .print-fit .dock { grid-row: 3; position: static; }
+  .print-fit #page {
+    display: grid;
+    grid-template-rows: auto auto minmax(0,1fr);
+    min-height: 0;
+    min-width: 0;
+  }
+  .print-fit .chapter-head { margin: 0 0 .32rem; }
+  .print-fit h1 { font-size: clamp(1.1rem, 4.4vw, 1.65rem); }
+  .print-fit .format-help { margin: 0 0 .25rem; font-size: .83rem; }
+  .print-fit .print-scroll {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 0;
+    min-width: 0;
+    overflow: hidden;
+  }
+  .print-fit .print-image {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    box-shadow: none;
+  }
+  .print-fit .print-scroll.zoomed {
+    display: block;
+    overflow: auto;
+    max-height: none;
+  }
+  .print-fit .print-scroll.zoomed .print-image {
+    width: 170%;
+    max-width: none;
+    max-height: none;
+  }
+}
+
+/* On phone-sized viewports the covers sit beside the series titles so
+   both choices stay visible without hiding any controls. */
+@media (max-width: 699px) and (max-height: 850px) {
+  .reader:has(.library-grid) { padding-top: 1rem; padding-bottom: .75rem; }
+  .library-title { font-size: clamp(1.7rem, 6.5vw, 2.35rem); margin-bottom: .55em; }
+  .library-grid { gap: .75rem; }
+  .library-series {
+    display: grid;
+    grid-template-columns: minmax(84px, 32%) minmax(0,1fr);
+    grid-template-rows: 1fr auto;
+  }
+  .series-art {
+    grid-row: 1 / -1;
+    width: 100%;
+    height: 100%;
+    min-height: 135px;
+    aspect-ratio: auto;
+    border-bottom: 0;
+    border-inline-end: 3px solid var(--series-accent);
+  }
+  .series-head { padding: .6rem .7rem .35rem; }
+  .series-head h2 { font-size: clamp(1.06rem, 4.75vw, 1.4rem); }
+  .series-head .series-count { margin-bottom: .35rem; }
+  .series-head .series-description { font-size: .84rem; margin-top: .25rem; }
+  .series-actions { margin: 0; padding: .15rem .7rem .65rem; }
+  .series-actions .read-link { padding-inline: .65rem; font-size: .88rem; }
+}
+
+.print-explanation {
+  font-size: .83rem;
+  min-width: 0;
+  color: var(--subtle);
+}
+.print-explanation summary {
+  display: list-item;
+  padding: .6rem .3rem;
+  cursor: pointer;
+  font-weight: 750;
+}
+.print-explanation[open] {
+  flex: 1 0 100%;
+  padding-inline: .25rem;
+}
+.print-explanation .format-help { margin: 0 0 .4rem; }
+@media (min-width: 300px) and (max-width: 699px) and (min-height: 470px) {
+  .print-fit #page { grid-template-rows: auto minmax(0,1fr); }
+  .print-fit .chapter-head {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .print-fit .print-controls { justify-content: flex-start; gap: .35rem; }
+}
