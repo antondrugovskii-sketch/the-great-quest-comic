@@ -54,9 +54,19 @@
     image.src = src;
     return image;
   }
+  function useResponsiveArt(image, src, format = {}, sizes) {
+    if (!format.widths?.length) return;
+    const variants = format.widths.map(width => src.replace(/\.webp$/, '-' + width + 'w.webp') + ' ' + width + 'w');
+    image.sizes = sizes || (format.layout === 'portrait' ? 'min(100vw, 528px)' : 'min(100vw, 1040px)');
+    image.srcset = [...variants, src + ' ' + format.width + 'w'].join(', ');
+  }
   function handleImageError(container, image) {
     const source = image.getAttribute('src');
     image.addEventListener('error', () => {
+      if (image.srcset) {
+        image.removeAttribute('srcset');
+        return;
+      }
       image.hidden = true;
       const notice = el('div', 'image-error');
       notice.setAttribute('role', 'status');
@@ -70,7 +80,7 @@
   }
   function openImage(image) {
     const t = ui();
-    const enlarged = imageElement(image.currentSrc || image.src, image.alt, image);
+    const enlarged = imageElement(image.src, image.alt, {width: Number(image.getAttribute('width')), height: Number(image.getAttribute('height'))});
     $('viewerTitle').textContent = image.alt || t.fullImage;
     $('viewerImage').replaceChildren(enlarged);
     handleImageError($('viewerImage'), enlarged);
@@ -82,6 +92,13 @@
     const frame = el('figure', 'comic-frame ' + className);
     frame.dataset.layout = format.layout || 'landscape';
     const img = imageElement(src, alt, format);
+    const thumbnailSizes = {
+      'series-art': format.layout === 'portrait' ? 'min(100vw, 300px)' : 'min(100vw, 450px)',
+      'series-thumbnail': '140px',
+      'release-cover': '120px',
+      'cover-art': 'min(100vw, 384px)'
+    };
+    useResponsiveArt(img, src, format, thumbnailSizes[className]);
     const visual = el('div', 'art-visual');
     handleImageError(visual, img);
     visual.append(img);
@@ -138,6 +155,7 @@
     if (src && prefetch?.getAttribute('src') !== src) {
       prefetch = new Image();
       prefetch.fetchPriority = 'low';
+      if (state.mode === 'flow') useResponsiveArt(prefetch, src, frames[src]);
       prefetch.src = src;
     }
   }

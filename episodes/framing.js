@@ -1,20 +1,21 @@
 // Intrinsic sizes keep each original panel intact and reserve space during loading.
+const questMobileWidths = [480, 800];
 window.questFrames = {
-  'episodes/01/art/01-1.webp': {width: 1049, height: 1499, layout: 'portrait'},
-  'episodes/01/art/07-1.webp': {width: 1190, height: 1322, layout: 'portrait'},
-  'episodes/01/art/08-1.webp': {width: 1250, height: 521, layout: 'panorama'},
-  'episodes/01/art/08-2.webp': {width: 1250, height: 521, layout: 'panorama'},
-  'episodes/01/art/09-1.webp': {width: 1250, height: 1081, layout: 'landscape'},
-  'episodes/01/art/10-1.webp': {width: 1250, height: 1112, layout: 'landscape'},
-  'episodes/01/art/11-1.webp': {width: 1145, height: 1283, layout: 'portrait'},
-  'episodes/01/art/12-1.webp': {width: 1250, height: 1214, layout: 'multi-panel'},
-  'episodes/01/art/13-1.webp': {width: 1049, height: 1059, layout: 'portrait'},
-  'episodes/01/art/14-1.webp': {width: 1145, height: 1342, layout: 'portrait'},
-  'episodes/01/art/15-1.webp': {width: 1086, height: 294, layout: 'panorama', withCaption: true},
-  'episodes/01/art/15-2.webp': {width: 1086, height: 294, layout: 'panorama', withCaption: true},
-  'episodes/01/art/15-3.webp': {width: 1086, height: 294, layout: 'panorama', withCaption: true},
-  'episodes/01/art/15-4.webp': {width: 1086, height: 294, layout: 'panorama', withCaption: true},
-  'episodes/01/art/16-1.webp': {width: 1250, height: 752, layout: 'landscape'},
-  'episodes/01/art/17-1.webp': {width: 1122, height: 1235, layout: 'portrait'},
-  'series/the-house-that-listens.webp': {width: 1200, height: 1127, layout: 'landscape'}
+  'episodes/01/art/01-1.webp': {width: 1049, height: 1499, widths: questMobileWidths, layout: 'portrait'},
+  'episodes/01/art/07-1.webp': {width: 1190, height: 1322, widths: questMobileWidths, layout: 'portrait'},
+  'episodes/01/art/08-1.webp': {width: 1250, height: 521, widths: questMobileWidths, layout: 'panorama'},
+  'episodes/01/art/08-2.webp': {width: 1250, height: 521, widths: questMobileWidths, layout: 'panorama'},
+  'episodes/01/art/09-1.webp': {width: 1250, height: 1081, widths: questMobileWidths, layout: 'landscape'},
+  'episodes/01/art/10-1.webp': {width: 1250, height: 1112, widths: questMobileWidths, layout: 'landscape'},
+  'episodes/01/art/11-1.webp': {width: 1145, height: 1283, widths: questMobileWidths, layout: 'portrait'},
+  'episodes/01/art/12-1.webp': {width: 1250, height: 1214, widths: questMobileWidths, layout: 'multi-panel'},
+  'episodes/01/art/13-1.webp': {width: 1049, height: 1059, widths: questMobileWidths, layout: 'portrait'},
+  'episodes/01/art/14-1.webp': {width: 1145, height: 1342, widths: questMobileWidths, layout: 'portrait'},
+  'episodes/01/art/15-1.webp': {width: 1086, height: 294, widths: questMobileWidths, layout: 'panorama', withCaption: true},
+  'episodes/01/art/15-2.webp': {width: 1086, height: 294, widths: questMobileWidths, layout: 'panorama', withCaption: true},
+  'episodes/01/art/15-3.webp': {width: 1086, height: 294, widths: questMobileWidths, layout: 'panorama', withCaption: true},
+  'episodes/01/art/15-4.webp': {width: 1086, height: 294, widths: questMobileWidths, layout: 'panorama', withCaption: true},
+  'episodes/01/art/16-1.webp': {width: 1250, height: 752, widths: questMobileWidths, layout: 'landscape'},
+  'episodes/01/art/17-1.webp': {width: 1122, height: 1235, widths: questMobileWidths, layout: 'portrait'},
+  'series/the-house-that-listens.webp': {width: 1200, height: 1127, widths: questMobileWidths, layout: 'landscape'}
 };
