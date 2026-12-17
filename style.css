@@ -455,9 +455,9 @@ dialog::backdrop { background: var(--backdrop); }
 .action:hover { background: var(--button-hover); }
 .action.secondary, .download-link { background: var(--surface); color: var(--text-primary); border-color: var(--control-border); }
 .action.secondary:hover, .download-link:hover { background: var(--control-hover); }
-.series-detail { display: flex; align-items: center; gap: var(--s4); margin-block-end: var(--s6); }
+.series-detail { display: flex; align-items: center; gap: var(--s4); margin-block-end: var(--s4); }
 .series-detail h1 { font-size: var(--type-heading); letter-spacing: -.025em; margin-block-start: var(--s1); }
-.series-thumbnail { flex: 0 0 clamp(65px, 15vw, 140px); }
+.series-thumbnail { flex: 0 0 clamp(56px, 10vw, 84px); }
 .series-about, .mentor-guide { border-block-start: 1px solid var(--control-border); }
 .series-about summary, .mentor-guide summary { cursor: pointer; padding-block: var(--s3); color: var(--text-primary); font-weight: 700; }
 /* The series chooser budgets room for its covers, labels and controls in one viewport. */
@@ -542,14 +542,34 @@ dialog::backdrop { background: var(--backdrop); }
 .mentor-steps { padding-inline-start: 1.5em; }
 .mentor-steps li + li, .series-credits, .series-credits p + p { margin-block-start: var(--s3); }
 .series-list-title { margin-block: var(--s6) var(--s3); font-size: var(--type-subheading); }
-.series-episode-list { list-style: none; padding: 0; margin: 0; }
-.episode-entry { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: var(--s3); padding-block: var(--s3); border-block-start: 1px solid var(--border); }
+.series-episode-list {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4);
+  list-style: none; padding: 0; margin: 0;
+}
+.episode-entry { min-inline-size: 0; }
+.episode-entry:not(.episode-entry--available) {
+  grid-column: 1 / -1; display: flex; align-items: baseline; flex-wrap: wrap;
+  gap: var(--s1) var(--s3); padding-block: var(--s2); border-block-start: 1px solid var(--border);
+}
 .episode-info { flex: 1 1 9rem; min-inline-size: 0; }
 .episode-info h2 { font-size: var(--type-subheading); margin-block: var(--s1); }
 .episode-number { color: var(--text-secondary); font-size: .8125rem; font-weight: 720; font-variant-numeric: tabular-nums; }
-.episode-entry--available { align-items: start; background: var(--surface); padding: var(--s4); border-radius: var(--radius); margin-block-end: var(--s3); border: 0; }
-.episode-entry--available .episode-number { padding-block-start: var(--s1); }
-.release-cover { flex: 0 0 clamp(56px, 12vw, 120px); }
+.episode-entry--available {
+  display: flex; flex-direction: column; background: var(--surface);
+  border: 1px solid var(--border); border-radius: calc(var(--radius) + .25rem);
+}
+.episode-entry--available .episode-info {
+  flex: 1 0 auto; display: flex; flex-direction: column; padding: var(--s3) var(--s4) var(--s4);
+}
+.release-cover {
+  aspect-ratio: 3 / 4; background: var(--header);
+  border-radius: calc(var(--radius) + .25rem) calc(var(--radius) + .25rem) 0 0; overflow: hidden;
+}
+.release-cover .art-visual, .release-cover picture { display: block; inline-size: 100%; block-size: 100%; }
+.release-cover img { display: block; inline-size: 100%; block-size: 100%; object-fit: contain; border-radius: 0; }
+.release-heading { display: flex; gap: var(--s2); align-items: baseline; }
+.release-heading h2 { margin-block: 0; line-height: 1.2; overflow-wrap: anywhere; }
+.release-heading .episode-number { flex: none; }
 .release-description { color: var(--text-secondary); font-size: .9375rem; margin-block: var(--s2); }
 .release-actions {
   display: flex;
@@ -558,6 +578,7 @@ dialog::backdrop { background: var(--backdrop); }
   gap: .375rem;
   margin-block-start: var(--s3);
 }
+.episode-entry--available .release-actions { margin-block-start: auto; padding-block-start: var(--s3); }
 .release-actions .quest-button {
   min-inline-size: 0;
   padding-inline: clamp(.6rem, 2vw, 1rem);
@@ -613,6 +634,7 @@ dialog::backdrop { background: var(--backdrop); }
 }
 .release-option:hover { background: var(--control-hover); }
 @media (width >= 42rem) {
+  .series-episode-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .release-actions { flex-wrap: wrap; }
   .release-more { display: none; }
   .release-inline-actions { display: flex; flex-wrap: wrap; gap: .375rem; }
@@ -621,7 +643,14 @@ dialog::backdrop { background: var(--backdrop); }
     border: 1px solid var(--control-border);
   }
 }
+@media (width >= 72rem) {
+  .series-episode-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (72rem <= width < 88rem) and (pointer: coarse) {
+  .series-episode-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (width >= 42rem) and (height < 31rem) and (orientation: landscape) and (pointer: coarse) {
+  .series-episode-list { grid-template-columns: minmax(0, 30rem); }
   .release-actions { flex-wrap: nowrap; }
   .release-more { display: block; }
   .release-inline-actions { display: none; }
@@ -696,7 +725,6 @@ dialog::backdrop { background: var(--backdrop); }
 @media (max-width: 26rem) {
   body:not(.reading):has(#seriesBack:not([hidden])) .mast-inner { flex-wrap: wrap; }
   body:not(.reading) #seriesBack { order: 3; flex-basis: 100%; }
-  .episode-entry--available .release-cover { flex-basis: 52px; }
   .chapter-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
 }
 

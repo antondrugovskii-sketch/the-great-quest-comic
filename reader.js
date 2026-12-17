@@ -116,8 +116,8 @@
     if (className === 'series-art' && document.documentElement.hasAttribute('data-welcome-entry')) img.fetchPriority = 'low';
     const thumbnailSizes = {
       'series-art': '(max-height: 510px) and (orientation: landscape) 16vw, (min-width: 42rem) min(48vw, 480px), (max-height: 740px) 33vw, min(94vw, max(160px, (100svh - 28rem) * .625))',
-      'series-thumbnail': '140px',
-      'release-cover': '120px',
+      'series-thumbnail': '84px',
+      'release-cover': '(max-height: 510px) and (orientation: landscape) and (pointer: coarse) min(100vw, 480px), (min-width: 72rem) min(32vw, 360px), (min-width: 42rem) min(48vw, 480px), min(100vw, 480px)',
       'cover-art': 'min(100vw, 384px)'
     };
     useResponsiveArt(img, src, format, thumbnailSizes[className]);
@@ -429,8 +429,16 @@
       numeral.setAttribute('aria-hidden', 'true');
       const name = release ? translated(release.title) : planned[number - 1];
       const body = el('div', 'episode-info');
-      body.append(el('h2', '', name || t.untitledEpisode(number)));
-      item.append(numeral, body);
+      const title = el('h2', '', name || t.untitledEpisode(number));
+      if (release) {
+        const caption = el('div', 'release-heading');
+        caption.append(numeral, title);
+        body.append(caption);
+        item.append(body);
+      } else {
+        body.append(title);
+        item.append(numeral, body);
+      }
       if (release) {
         const actions = el('div', 'release-actions');
         const last = Number(saved('last:' + release.id));
