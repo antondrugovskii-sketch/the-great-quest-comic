@@ -14,7 +14,7 @@
       bubble.hasAttribute('data-tail-bend-x') && !(stacked && index < balloons.length - 1)
     ));
     for (const bubble of balloons) {
-      const clearSpeaker = side ? bubble.hasAttribute('data-side-x') : directBalloons.has(bubble);
+      const clearSpeaker = side ? bubble.hasAttribute('data-side-x') : !fillWidth && directBalloons.has(bubble);
       bubble.querySelector('.block-label')?.classList.toggle('visually-hidden', clearSpeaker);
     }
     const fit = () => {
@@ -44,6 +44,7 @@
     const {width, height, left, top} = fit();
     const tails = panel.querySelector('.dialogue-tails');
     tails.replaceChildren();
+    if (fillWidth) return;
     for (const bubble of balloons) {
       if (side ? !bubble.hasAttribute('data-side-x') : !bubble.hasAttribute('data-x')) continue;
       const rect = bubble.getBoundingClientRect();

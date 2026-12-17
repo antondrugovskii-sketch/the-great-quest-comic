@@ -247,6 +247,7 @@ body:not(.reading) #seriesBack { order: initial; color: var(--link); }
     block-size: auto;
     grid-template-rows: auto auto;
   }
+  .dialogue-panel[data-side-layout] > .dialogue-art { grid-row: 1; }
   .dialogue-panel[data-side-layout] :is(.art-visual, picture, img) { block-size: auto; }
 }
 @media (min-width: 52rem) and (min-aspect-ratio: 4/3) {
