@@ -29,14 +29,22 @@
       word = registry.welcomeOnly[greetingIndex++ % registry.welcomeOnly.length];
     } while (visible.some(node => node.textContent === word));
     writeGreeting(bubble, word);
+    fitGreetings([bubble]);
     bubble.animate?.([{opacity: .28}, {opacity: 1}], {duration: 320});
   }
   function writeGreeting(bubble, word) {
-    bubble.textContent = word;
-    const count = [...word].length;
-    const wide = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u.test(word);
-    const density = count * (wide ? .9 : .55);
-    bubble.style.setProperty('--greeting-scale', String(Math.min(1, 4.15 / density)));
+    const label = bubble.firstElementChild;
+    label.textContent = word;
+    label.toggleAttribute('data-italic', /^[\p{Script=Latin}\p{Script=Cyrillic}]/u.test(word));
+  }
+  function fitGreetings(items) {
+    for (const bubble of items) bubble.style.removeProperty('--greeting-scale');
+    const sizes = items.map(bubble => {
+      const width = bubble.getBoundingClientRect().width;
+      const text = bubble.firstElementChild.getBoundingClientRect().width;
+      return width && text ? Math.min(1, width / text) : 1;
+    });
+    items.forEach((bubble, index) => bubble.style.setProperty('--greeting-scale', sizes[index]));
   }
   function greet() {
     clearInterval(timer);
@@ -141,15 +149,16 @@
     view = template.content.firstElementChild.cloneNode(true);
     addArt();
     document.body.prepend(view);
-    bubbles = registry.welcomeOnly.slice(0, 6).map((text, index) => {
+    bubbles = registry.welcomeOnly.slice(0, 6).map(text => {
       const span = document.createElement('span');
       span.className = 'welcome-bubble';
-      span.style.setProperty('--greeting-order', index);
-      span.dir = 'auto';
+      span.append(document.createElement('bdi'));
       writeGreeting(span, text);
       return span;
     });
     view.querySelector('.welcome-greetings').append(...bubbles);
+    new ResizeObserver(() => fitGreetings(bubbles)).observe(view.querySelector('.welcome-cover'));
+    document.fonts.ready.then(() => fitGreetings(bubbles));
     view.querySelectorAll('#welcomeOpen, #welcomeSkip').forEach(anchor => anchor.addEventListener('click', go));
     view.querySelectorAll('[data-theme-choice]').forEach(button =>
       button.addEventListener('click', () => window.lumenTheme.choose(button.dataset.themeChoice)));

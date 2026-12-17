@@ -14,8 +14,8 @@ html[data-welcome-entry] body::before {
     max(.375rem, env(safe-area-inset-left));
 }
 .welcome-cover {
-  --greeting-size: 5.55cqw;
-  --greeting-width: 22%;
+  --greeting-size: 3.85cqw;
+  --greeting-width: 14%;
   --tagline-x: 51%;
   --tagline-y: 70.65%;
   --tagline-width: 76%;
@@ -54,20 +54,23 @@ html[data-welcome-entry] body::before {
 .welcome-bubble {
   position: absolute;
   inset: var(--y) auto auto var(--x);
-  transform: translate(-50%, -50%) skewX(-8deg);
+  transform: translate(-50%, -50%);
+  display: grid;
+  justify-items: center;
   inline-size: var(--greeting-width);
   color: var(--brand-navy);
-  font: 850 calc(var(--greeting-size) * var(--greeting-scale, 1))/1.06
+  font: 800 calc(var(--greeting-size) * var(--greeting-scale, 1))/1.15
     Inter, system-ui, "PingFang SC", "Hiragino Sans", "Apple SD Gothic Neo", sans-serif;
-  letter-spacing: -.055em;
-  text-align: center;
-  overflow-wrap: normal;
   white-space: nowrap;
 }
-.welcome-bubble:nth-child(1) { --x: 13%; --y: 23.8%; }
-.welcome-bubble:nth-child(2) { --x: 10.6%; --y: 38.65%; }
-.welcome-bubble:nth-child(3) { --x: 86.4%; --y: 22.7%; }
-.welcome-bubble:nth-child(4) { --x: 88.2%; --y: 38.35%; }
+.welcome-bubble bdi {
+  inline-size: max-content;
+}
+.welcome-bubble bdi[data-italic] { transform: skewX(-8deg); }
+.welcome-bubble:nth-child(1) { --x: 13.2%; --y: 23.7%; }
+.welcome-bubble:nth-child(2) { --x: 10.3%; --y: 38.7%; }
+.welcome-bubble:nth-child(3) { --x: 86.1%; --y: 22.9%; }
+.welcome-bubble:nth-child(4) { --x: 88.2%; --y: 38.4%; }
 .welcome-bubble:nth-child(n+5) { display: none; }
 
 #welcomeTagline {
@@ -191,8 +194,8 @@ html[data-welcome-entry] body::before {
   (min-width: 620px) and (orientation: landscape), (min-width: 1025px) {
   .welcome-cover {
     --cover-ratio: 1672 / 941;
-    --greeting-width: 16%;
-    --greeting-size: 3.85cqw;
+    --greeting-width: 11.2%;
+    --greeting-size: 2.7cqw;
     --tagline-x: 50%;
     --tagline-y: 76.3%;
     --tagline-width: 55%;
@@ -206,12 +209,12 @@ html[data-welcome-entry] body::before {
     --track-width: 10.3cqw;
     inline-size: min(100%, 94rem, (100svh - 1.25rem - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * 1.7768);
   }
-  .welcome-bubble:nth-child(1) { --x: 20.7%; --y: 24.3%; }
-  .welcome-bubble:nth-child(2) { --x: 14.9%; --y: 38.9%; }
-  .welcome-bubble:nth-child(3) { --x: 80.7%; --y: 23.7%; }
-  .welcome-bubble:nth-child(4) { --x: 86%; --y: 39.25%; }
-  .welcome-bubble:nth-child(5) { --x: 12%; --y: 54%; display: block; }
-  .welcome-bubble:nth-child(6) { --x: 88.9%; --y: 55.25%; display: block; }
+  .welcome-bubble:nth-child(1) { --x: 20.4%; --y: 23.7%; }
+  .welcome-bubble:nth-child(2) { --x: 15.1%; --y: 38.5%; }
+  .welcome-bubble:nth-child(3) { --x: 80.6%; --y: 23.7%; }
+  .welcome-bubble:nth-child(4) { --x: 85.6%; --y: 39.4%; }
+  .welcome-bubble:nth-child(5) { --x: 11.4%; --y: 53.9%; display: grid; }
+  .welcome-bubble:nth-child(6) { --x: 88.9%; --y: 55.4%; display: grid; }
   .welcome-preferences { gap: 2.45cqw; }
   .welcome-choices::before { block-size: min(100%, 2.65cqw); }
   .welcome-choices button[aria-pressed="true"]::before { block-size: min(100%, calc(2.65cqw - 2px)); }
