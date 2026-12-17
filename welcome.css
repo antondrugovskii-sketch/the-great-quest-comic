@@ -3,7 +3,7 @@ html[data-welcome-entry] body > :is(.skip, .masthead, .reader, .dock) {
 }
 
 .welcome {
-  --cover-width: min(100%, 27rem);
+  --cover-width: min(100%, 27rem, max(13.25rem, (100svh - 19rem) * .8));
   --cover-ratio: 1122 / 1402;
   display: grid;
   align-content: center;
@@ -176,18 +176,17 @@ html[data-welcome-entry] body > :is(.skip, .masthead, .reader, .dock) {
 }
 
 @media (width < 620px) and (max-height: 650px) {
-  .welcome { --cover-width: min(100%, max(15rem, (100svh - 14.25rem) * .8)); }
   .welcome-brand img { inline-size: 7rem; }
 }
 @media (min-width: 620px) and (orientation: portrait) {
-  .welcome { --cover-width: min(100%, 36rem, max(27rem, (100svh - 17rem) * .8)); }
+  .welcome { --cover-width: min(100%, 36rem, max(18rem, (100svh - 22rem) * .8)); }
   .welcome-brand img { inline-size: 11.5rem; }
   .welcome-bubble { --bubble-size: 1rem; min-inline-size: 5.5rem; }
 }
 @media (min-width: 620px) and (orientation: landscape), (min-width: 1025px) {
   .welcome {
     --cover-ratio: 16 / 9;
-    --cover-width: min(100%, 76rem, max(31rem, (100svh - 21rem) * 1.7778));
+    --cover-width: min(100%, 76rem, max(31rem, (100svh - 22.5rem) * 1.7778));
   }
   .welcome-brand img { inline-size: clamp(9rem, 23svh, 13.25rem); }
   .welcome-bubble {
@@ -202,6 +201,22 @@ html[data-welcome-entry] body > :is(.skip, .masthead, .reader, .dock) {
   .welcome-bubble:nth-child(5) { display: grid; left: 3%; top: 65%; }
   .welcome-bubble:nth-child(6) { display: grid; right: 3%; top: 66%; }
   .welcome-entry h1 { font-size: clamp(1.5rem, 3vw, 2.25rem); }
+}
+@media (min-width: 520px) and (max-height: 500px) and (orientation: landscape) {
+  .welcome {
+    --cover-width: 100%;
+    --cover-ratio: 16 / 9;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    grid-template-areas: "art brand" "art entry";
+    align-items: center;
+    column-gap: 1rem;
+  }
+  .welcome-cover { grid-area: art; }
+  .welcome-brand { grid-area: brand; align-self: end; }
+  .welcome-brand img { inline-size: 7.5rem; }
+  .welcome-entry { grid-area: entry; align-self: start; }
+  .welcome-entry h1 { font-size: 1.25rem; }
+  .welcome-open { gap: .4em; padding-inline: .5em; font-size: 1rem; }
 }
 @keyframes welcome-ink {
   from { opacity: 0; }

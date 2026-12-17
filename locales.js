@@ -77,7 +77,7 @@ window.questLocales = {
 window.lumenLanguages = {
   entries: window.questLocales,
   fallback: 'en',
-  welcomeOnly: ['Привет!', 'Hello!', '¡Hola!', 'Bonjour!', 'Hallo!', 'Ciao!', 'Olá!', '你好！', 'こんにちは', '안녕하세요', 'שלום', 'مرحبًا'],
+  welcomeOnly: ['Привет!', 'Hello!', '¡Hola!', 'Hej!', 'Bonjour!', 'Hallo!', 'Ciao!', 'Olá!', '你好！', 'こんにちは', '안녕하세요', 'שלום', 'مرحبًا'],
   choose(explicit, saved) {
     for (const preferred of [explicit, saved, ...(navigator.languages ?? [])]) {
       if (!preferred) continue;

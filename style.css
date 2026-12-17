@@ -441,6 +441,51 @@ dialog::backdrop { background: var(--backdrop); }
 .series-thumbnail { flex: 0 0 clamp(65px, 15vw, 140px); }
 .series-about, .mentor-guide { border-block-start: 1px solid var(--control-border); }
 .series-about summary, .mentor-guide summary { cursor: pointer; padding-block: var(--s3); color: var(--text-primary); font-weight: 700; }
+/* The series chooser budgets room for its covers, labels and controls in one viewport. */
+.library:has(> .library-grid) {
+  padding-block: clamp(.625rem, 2svh, 1.25rem) max(.75rem, var(--bottom));
+}
+.library > .library-title { margin-block-end: clamp(.625rem, 1.8svh, 1.25rem); }
+.library-grid { gap: clamp(.625rem, 2vw, 1.5rem); }
+.library-series > .series-art {
+  inline-size: min(100%, max(12rem, (100svh - 20rem) * 1.25));
+  justify-self: center;
+}
+.library-series > .series-head { padding-block: .625rem .25rem; }
+.library-series .series-head h2 { font-size: clamp(1.125rem, 2vw, 1.625rem); }
+.library-series .series-description { margin-block-start: .25rem; font-size: .9375rem; }
+.library-series > .series-actions { padding-block: .375rem .625rem; }
+@media (width < 42rem) {
+  .library-grid { --library-cover: max(10rem, (100svh - 28rem) * .625); }
+  .library-series > .series-art { inline-size: min(100%, var(--library-cover)); }
+}
+@media (width < 42rem) and (height > 740px) {
+  .library-series > :is(.series-head, .series-actions) {
+    inline-size: min(100%, var(--library-cover));
+    justify-self: center;
+  }
+}
+@media (min-width: 42rem) and (height > 510px) {
+  .library { --library-columns: min(100%, 62rem, 2 * max(12rem, (100svh - 20rem) * 1.25) + 1.5rem); }
+  .library > :is(.library-title, .library-grid) { inline-size: var(--library-columns); margin-inline: auto; }
+}
+@media (min-width: 520px) and (max-height: 510px) and (orientation: landscape) {
+  .library-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .library .library-title { font-size: 1.5rem; }
+}
+@media (width < 42rem) and (max-height: 740px), (max-height: 510px) and (orientation: landscape) {
+  .library-series {
+    grid-template-columns: minmax(0, 36%) minmax(0, 1fr);
+    grid-template-areas: "art head" "art action";
+    grid-template-rows: 1fr auto;
+    align-items: center;
+    column-gap: .625rem;
+  }
+  .library-series > .series-art { grid-area: art; inline-size: 100%; }
+  .library-series > .series-head { grid-area: head; align-self: end; padding-block-start: .25rem; }
+  .library-series > .series-actions { grid-area: action; }
+  .library-series .action { min-inline-size: 0; padding-inline: .55rem; }
+}
 .mentor-body { max-inline-size: var(--reading-width); padding-block: 0 var(--s4); }
 .mentor-body h2 { font-size: 1rem; margin-block-end: var(--s1); }
 .mentor-steps { padding-inline-start: 1.5em; }
