@@ -17,10 +17,9 @@
     const theme = preference === 'system' ? (system.matches ? 'dark' : 'light') : preference;
     root.dataset.theme = theme;
     document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#040D1B' : '#FCF9F2';
-    if (labels ? !document.body.classList.contains('reading') : !/^#\d{2}\//.test(location.hash)) document.querySelectorAll('[data-lumen-logo]').forEach(paintLogo);
-    else {
-      const welcomeLogo = document.querySelector('.welcome [data-lumen-logo]');
-      if (welcomeLogo) paintLogo(welcomeLogo);
+    if (!root.hasAttribute('data-welcome-entry') &&
+        (labels ? !document.body.classList.contains('reading') : !/^#\d{2}\//.test(location.hash))) {
+      document.querySelectorAll('[data-lumen-logo]').forEach(paintLogo);
     }
     const button = document.getElementById('themeToggle');
     const choice = document.getElementById('themeChoice');
@@ -42,7 +41,6 @@
   }
   window.lumenTheme = {
     choose,
-    paintLogo,
     get preference() { return preference; },
     localize(t) {
       labels = t;

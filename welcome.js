@@ -28,8 +28,15 @@
     do {
       word = registry.welcomeOnly[greetingIndex++ % registry.welcomeOnly.length];
     } while (visible.some(node => node.textContent === word));
-    bubble.textContent = word;
+    writeGreeting(bubble, word);
     bubble.animate?.([{opacity: .28}, {opacity: 1}], {duration: 320});
+  }
+  function writeGreeting(bubble, word) {
+    bubble.textContent = word;
+    const count = [...word].length;
+    const wide = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u.test(word);
+    const density = count * (wide ? .9 : .55);
+    bubble.style.setProperty('--greeting-scale', String(Math.min(1, 4.15 / density)));
   }
   function greet() {
     clearInterval(timer);
@@ -87,8 +94,7 @@
     skip.textContent = labels.skip;
     skip.href = library();
     view.querySelector('#welcomeOpen').href = library();
-    view.querySelector('.welcome-art img').alt = labels.art;
-    view.querySelectorAll('.welcome-brand img').forEach(image => {image.alt = labels.logo;});
+    view.querySelector('.welcome-art img').alt = labels.logo + '. ' + labels.art;
     view.querySelector('#welcomeTheme').setAttribute('aria-label', labels.toggleTheme);
     for (const [mode, label] of [['light', t.themeLight], ['dark', t.themeDark]]) {
       const button = view.querySelector('[data-theme-choice="'+mode+'"]');
@@ -129,19 +135,18 @@
       decoding: 'sync', fetchPriority: 'high'
     });
     picture.append(modern(portrait), mobile, modern(wide), desktop);
-    desktop.src = 'welcome/wide-1150.webp';
+    desktop.src = 'welcome/poster-wide-1150.webp';
   }
   function create() {
     view = template.content.firstElementChild.cloneNode(true);
     addArt();
-    window.lumenTheme.paintLogo(view.querySelector('[data-lumen-logo]'));
     document.body.prepend(view);
     bubbles = registry.welcomeOnly.slice(0, 6).map((text, index) => {
       const span = document.createElement('span');
       span.className = 'welcome-bubble';
       span.style.setProperty('--greeting-order', index);
       span.dir = 'auto';
-      span.textContent = text;
+      writeGreeting(span, text);
       return span;
     });
     view.querySelector('.welcome-greetings').append(...bubbles);
