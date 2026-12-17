@@ -286,3 +286,33 @@ dialog::backdrop { background: #111c32ba; }
   .episode-entry { gap: .35rem; padding-inline: .5rem; }
   .episode-entry .series-coming { padding-inline: .45rem; font-size: .76rem; }
 }
+
+.mentor-guide {
+  margin: 0 0 1.15rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+}
+.mentor-guide summary {
+  min-height: 48px;
+  padding: .69rem .95rem;
+  border-radius: 8px;
+  color: var(--navy);
+  font-weight: 800;
+  cursor: pointer;
+}
+.mentor-guide summary::marker { color: var(--subtle); }
+.mentor-guide summary:hover { text-decoration: underline; text-underline-offset: .18em; }
+.mentor-guide[open] summary {
+  background: var(--gold);
+  border-radius: 7px 7px 0 0;
+}
+.mentor-body {
+  padding: .9rem clamp(.9rem, 3vw, 1.2rem) 1rem;
+  max-width: 78ch;
+  color: var(--ink);
+}
+.mentor-steps { margin: .8rem 0 0; padding-inline-start: 1.35rem; }
+.mentor-steps li + li { margin-top: .65rem; }
+.mentor-steps li::marker { font-weight: 750; }
+.mentor-steps h2 { margin: 0 0 .15rem; font-size: 1rem; line-height: 1.4; }

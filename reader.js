@@ -16,6 +16,7 @@
   };
   const state = {id: null, seriesId: null, lang: 'ru', mode: 'flow', page: 1};
   const scripts = new Map();
+  const openedMentorGuides = new Set();
   let episode;
   let order = [];
   let selection = 0;
@@ -221,7 +222,27 @@
       } else item.append(el('span', 'series-coming', t.coming));
       list.append(item);
     }
-    article.replaceChildren(heading, list);
+    const guide = translated(series.mentorGuide);
+    article.replaceChildren(heading);
+    if (guide) {
+      const details = el('details', 'mentor-guide');
+      details.open = openedMentorGuides.has(series.id);
+      details.addEventListener('toggle', () => {
+        if (details.open) openedMentorGuides.add(series.id);
+        else openedMentorGuides.delete(series.id);
+      });
+      const body = el('div', 'mentor-body');
+      const steps = el('ol', 'mentor-steps');
+      for (const [title, text] of [[t.mentorRead, guide.read], [t.mentorDiscuss, guide.discuss], [t.mentorPractice, guide.practice]]) {
+        const step = el('li');
+        step.append(el('h2', '', title), el('p', '', text));
+        steps.append(step);
+      }
+      body.append(el('p', '', guide.intro), steps);
+      details.append(el('summary', '', t.mentors), body);
+      article.append(details);
+    }
+    article.append(list);
   }
   function render() {
     const t = ui();
