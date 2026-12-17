@@ -14,7 +14,8 @@
     if (image.getAttribute('src') !== url) image.src = url;
   }
   function apply() {
-    const theme = preference === 'system' ? (system.matches ? 'dark' : 'light') : preference;
+    const systemDark = root.hasAttribute('data-welcome-entry') || system.matches;
+    const theme = preference === 'system' ? (systemDark ? 'dark' : 'light') : preference;
     root.dataset.theme = theme;
     document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#040D1B' : '#FCF9F2';
     if (!root.hasAttribute('data-welcome-entry') &&
@@ -41,6 +42,7 @@
   }
   window.lumenTheme = {
     choose,
+    refresh: apply,
     get preference() { return preference; },
     localize(t) {
       labels = t;

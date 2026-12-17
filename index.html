@@ -23,13 +23,13 @@
     const logoURL = theme => 'brand/lumen-' + theme + '.webp';
     const frames = {
       portrait: {
-        media: '(width < 880px) and (orientation: portrait) and (min-height: 650px)',
-        srcset: 'welcome/mobile-420.webp 420w, welcome/mobile-768.webp 768w, welcome/mobile-1122.webp 1122w',
-        sizes: 'min(calc(100vw - 36px), 45.6svh, 32rem)'
+        media: '(width < 880px) and (orientation: portrait)',
+        srcset: 'welcome/hero-mobile-420.webp 420w, welcome/hero-mobile-768.webp 768w, welcome/hero-mobile-1100.webp 1100w',
+        sizes: 'min(100vw, 54svh, 42rem)'
       },
       wide: {
-        srcset: 'welcome/wide-760.webp 760w, welcome/wide-1150.webp 1150w, welcome/wide.webp 1600w',
-        sizes: '(min-width: 880px) min(60vw, 52rem), min(calc(100vw - 36px), 44rem)'
+        srcset: 'welcome/hero-wide-760.webp 760w, welcome/hero-wide-1150.webp 1150w, welcome/hero-wide-1600.webp 1600w',
+        sizes: '100vw'
       }
     };
     const avif = frame => frame.srcset.replaceAll('.webp', '.avif');
@@ -41,6 +41,7 @@
     };
     if (/^#welcome(?:\/|$)/.test(location.hash) || (!location.hash && !visited)) {
       root.dataset.welcomeEntry = '';
+      if (!preference || preference === 'system') root.dataset.theme = 'dark';
       const {portrait, wide} = frames;
       const art = matchMedia(portrait.media).matches ? portrait : wide;
       preload(null, {type:'image/avif', imageSrcset:avif(art), imageSizes:art.sizes, fetchPriority:'high'});
@@ -49,16 +50,16 @@
   })();
 </script>
 <link rel="stylesheet" href="fonts/inter.css">
-<link rel="stylesheet" href="style.css?v=20261217cards">
-<link rel="stylesheet" href="welcome.css?v=8">
+<link rel="stylesheet" href="style.css?v=20261217covergrid">
+<link rel="stylesheet" href="welcome.css?v=9">
 <title>LUMEN · Комиксы</title>
-<script defer src="theme.js?v=4"></script>
-<script defer src="locales.js?v=31"></script>
-<script defer src="welcome.js?v=7"></script>
+<script defer src="theme.js?v=5"></script>
+<script defer src="locales.js?v=32"></script>
+<script defer src="welcome.js?v=8"></script>
 <script defer src="episodes/catalog.js?v=20261217bookends"></script>
 <script defer src="episodes/framing.js?v=20261217skate"></script>
 <script defer src="dialogue-layout.js?v=13"></script>
-<script defer src="reader.js?v=48"></script>
+<script defer src="reader.js?v=49"></script>
 </head>
 <body>
 <template id="welcomeTemplate">
@@ -66,7 +67,6 @@
     <a class="skip" id="welcomeSkip" href="#library">Перейти к каталогу</a>
     <div class="welcome-cover">
       <header class="welcome-header">
-        <img class="welcome-logo" alt="" width="105" height="70">
         <div class="welcome-preferences">
           <div id="welcomeLanguage" class="welcome-choices"></div>
           <div id="welcomeTheme" class="welcome-choices" role="group">
@@ -75,16 +75,27 @@
           </div>
         </div>
       </header>
-      <div class="welcome-copy">
+      <img class="welcome-logo" src="welcome/hero-wordmark.webp" alt="" width="420" height="210">
+      <div class="welcome-visual">
+        <picture class="welcome-art"></picture>
         <p class="welcome-greeting" aria-hidden="true"><bdi></bdi></p>
+      </div>
+      <div class="welcome-copy">
         <h1 id="welcomeTagline" tabindex="-1"><span></span> <span></span></h1>
         <p class="welcome-description"></p>
         <a class="welcome-open" id="welcomeOpen" href="#library">
           <span></span><span aria-hidden="true">→</span>
         </a>
+        <button class="welcome-support" id="welcomeSupport" type="button" aria-haspopup="dialog">
+          <span class="welcome-heart" aria-hidden="true">♡</span><span></span>
+        </button>
       </div>
-      <picture class="welcome-art"></picture>
     </div>
+    <dialog class="welcome-support-dialog" aria-labelledby="welcomeSupportTitle">
+      <h2 id="welcomeSupportTitle"></h2>
+      <p></p>
+      <form method="dialog"><button autofocus></button></form>
+    </dialog>
   </main>
 </template>
 <a class="skip" href="#page" id="skip">К чтению</a>

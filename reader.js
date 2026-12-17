@@ -122,7 +122,7 @@
     };
     useResponsiveArt(img, src, format, thumbnailSizes[className]);
     const visual = el('div', 'art-visual');
-    if (format.coverFocus && className === 'series-art') img.style.objectPosition = format.coverFocus;
+    if (format.coverFocus && ['series-art', 'release-cover'].includes(className)) img.style.objectPosition = format.coverFocus;
     if (format.mobile) {
       const picture = el('picture');
       const alternate = el('source');
@@ -456,12 +456,18 @@
           });
           item.prepend(coverLink);
         }
-        const description = translated(release.summary || release.description);
+        const description = translated(release.description || release.summary);
         if (description) {
-          const descriptionBlock = el('p', 'release-description', description);
-          descriptionBlock.classList.toggle('release-description--summary', !!release.summary);
-          body.append(descriptionBlock);
+          const preview = el('p', 'release-description', translated(release.summary) || description);
+          const details = el('details', 'release-description-details');
+          const summary = el('summary', 'release-description-toggle');
+          summary.append(el('span', 'release-description-more', t.readDescription),
+                         el('span', 'release-description-less', t.collapseDescription));
+          details.append(summary, el('p', 'release-description-full', description));
+          body.append(preview, details);
         }
+        const footer = el('div', 'release-footer');
+        const meter = el('div', 'release-meter');
         if (last) {
           load(release.id).then(data => {
             const pages = data.readingOrder || data.pageOrder || data.pages.map((_, index) => index + 1);
@@ -473,9 +479,7 @@
             progress.setAttribute('aria-label', t.readProgress);
             const status = el('span', '', Math.round(progress.value / progress.max * 100) + '%');
             status.setAttribute('aria-hidden', 'true');
-            const meter = el('div', 'release-meter');
             meter.append(progress, status);
-            body.insertBefore(meter, actions);
           }).catch(() => {});
         }
         actions.append(action(last ? t.resume : t.start, () => enter(last || null, last ? lastPart : 1), 'action quest-button'));
@@ -513,7 +517,8 @@
           });
           actions.append(more, inline);
         }
-        body.append(actions);
+        footer.append(meter, actions);
+        body.append(footer);
       } else item.append(el('span', 'series-coming', t.coming));
       list.append(item);
     }

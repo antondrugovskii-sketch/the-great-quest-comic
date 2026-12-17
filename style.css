@@ -575,21 +575,29 @@ dialog::backdrop { background: var(--backdrop); }
 .episode-number { color: var(--text-secondary); font-size: .8125rem; font-weight: 720; font-variant-numeric: tabular-nums; }
 .episode-entry--available {
   display: flex; flex-direction: column; background: var(--surface);
-  border: 1px solid var(--border); border-radius: calc(var(--radius) + .375rem);
+  border: 1px solid var(--border); border-radius: calc(var(--radius) + .5rem);
 }
 .episode-entry--available .episode-info {
   flex: 1 0 auto; display: flex; flex-direction: column; padding: var(--s2) var(--s3) var(--s3);
 }
 .release-cover-link {
-  display: block; margin: var(--s2);
-  border-radius: var(--radius); text-decoration: none;
+  display: block;
+  border-start-start-radius: inherit; border-start-end-radius: inherit;
+  text-decoration: none;
 }
 .release-cover {
-  aspect-ratio: 3 / 4; background: var(--header);
-  border-radius: var(--radius); overflow: hidden;
+  aspect-ratio: 4 / 5; background: var(--header);
+  border-start-start-radius: inherit; border-start-end-radius: inherit; overflow: hidden;
 }
 .release-cover .art-visual, .release-cover picture { display: block; inline-size: 100%; block-size: 100%; }
-.release-cover img { display: block; inline-size: 100%; block-size: 100%; object-fit: contain; border-radius: 0; }
+.release-cover img {
+  display: block; inline-size: 100%; block-size: 100%; object-fit: cover;
+  object-position: center 56%; border-radius: 0;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .release-cover img { transition: transform .22s ease-out; }
+  .release-cover-link:hover img { transform: scale(1.025); }
+}
 .release-heading { display: flex; gap: var(--s2); align-items: baseline; }
 .release-heading h2 { margin-block: 0; line-height: 1.2; overflow-wrap: anywhere; }
 .release-heading .episode-number { flex: none; }
@@ -597,14 +605,32 @@ dialog::backdrop { background: var(--backdrop); }
   display: -webkit-box;
   overflow: hidden;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
-  line-clamp: 3;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
   color: var(--text-secondary);
   font-size: .9375rem;
   line-height: 1.4;
   margin-block: var(--s2);
 }
-.release-description--summary { -webkit-line-clamp: 2; line-clamp: 2; }
+.episode-info:has(> .release-description-details[open]) > .release-description,
+.release-description-details[open] .release-description-more,
+.release-description-details:not([open]) .release-description-less { display: none; }
+.release-description-toggle {
+  display: flex; align-items: center; gap: .4rem; min-block-size: 44px;
+  width: fit-content; cursor: pointer; list-style: none;
+  color: var(--link); font-size: .875rem; font-weight: 700;
+}
+.release-description-toggle::-webkit-details-marker { display: none; }
+.release-description-toggle::after {
+  content: ""; inline-size: .35rem; block-size: .35rem;
+  border-inline-end: 1.5px solid currentColor; border-block-end: 1.5px solid currentColor;
+  transform: rotate(45deg) translateY(-2px);
+}
+.release-description-details[open] .release-description-toggle::after { transform: rotate(225deg); }
+.release-description-full { color: var(--text-secondary); font-size: .9375rem; line-height: 1.5; margin: 0 0 var(--s2); }
+.release-footer { margin-block-start: auto; padding-block-start: var(--s2); }
+.release-footer .release-meter { min-block-size: 1.35rem; }
+@media (width < 42rem) { .release-footer .release-meter:empty { display: none; } }
 .release-actions {
   display: flex;
   flex-wrap: nowrap;
@@ -612,7 +638,7 @@ dialog::backdrop { background: var(--backdrop); }
   gap: .375rem;
   margin-block-start: var(--s3);
 }
-.episode-entry--available .release-actions { margin-block-start: auto; padding-block-start: var(--s3); }
+.episode-entry--available .release-actions { margin-block-start: var(--s2); }
 .release-actions .quest-button {
   flex: 1 1 auto; min-inline-size: 0;
   padding-inline: clamp(.6rem, 2vw, 1rem);

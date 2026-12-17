@@ -31,7 +31,6 @@
   }
   function stylesForTheme() {
     if (!view || view.hidden) return;
-    view.querySelector('.welcome-logo').src = window.lumenEntryAssets.logoURL(root.dataset.theme);
     for (const button of view.querySelectorAll('[data-theme-choice]')) {
       button.setAttribute('aria-pressed', String(root.dataset.theme === button.dataset.themeChoice));
     }
@@ -81,6 +80,11 @@
     });
     view.querySelector('.welcome-description').textContent = labels.welcomeDescription;
     view.querySelector('#welcomeOpen span').textContent = labels.openComics;
+    view.querySelector('#welcomeSupport span:last-child').textContent = labels.support;
+    const support = view.querySelector('.welcome-support-dialog');
+    support.querySelector('h2').textContent = labels.support;
+    support.querySelector('p').textContent = labels.supportStatus;
+    support.querySelector('button').textContent = t.closeDialog;
     const skip = view.querySelector('#welcomeSkip');
     skip.textContent = labels.skip;
     skip.href = library();
@@ -129,7 +133,7 @@
       decoding: 'async', fetchPriority: 'high'
     });
     picture.append(modern(portrait), mobile, modern(wide), desktop);
-    desktop.src = 'welcome/wide-1150.webp';
+    desktop.src = 'welcome/hero-wide-1150.webp';
   }
   function create() {
     view = template.content.firstElementChild.cloneNode(true);
@@ -137,6 +141,9 @@
     document.body.prepend(view);
     greeting = view.querySelector('.welcome-greeting bdi');
     view.querySelectorAll('#welcomeOpen, #welcomeSkip').forEach(anchor => anchor.addEventListener('click', go));
+    view.querySelector('#welcomeSupport').addEventListener('click', () => {
+      view.querySelector('.welcome-support-dialog').showModal();
+    });
     view.querySelectorAll('[data-theme-choice]').forEach(button =>
       button.addEventListener('click', () => window.lumenTheme.choose(button.dataset.themeChoice)));
     new MutationObserver(stylesForTheme).observe(root, {attributes:true, attributeFilter:['data-theme']});
@@ -144,9 +151,13 @@
   function onRoute() {
     const show = isWelcomeRoute() || (!location.hash && !localVisit && !get('lumen:entered'));
     root.toggleAttribute('data-welcome-entry', show);
+    window.lumenTheme.refresh();
     oldUI.forEach(node => {node.inert = show;});
     if (!show) {
-      if (view) view.hidden = true;
+      if (view) {
+        view.querySelector('.welcome-support-dialog').close();
+        view.hidden = true;
+      }
       greet();
       return;
     }
