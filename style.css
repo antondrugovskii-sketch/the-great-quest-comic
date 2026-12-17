@@ -473,7 +473,7 @@ dialog::backdrop { background: var(--backdrop); }
   }
   .page-blocks[data-split] > .art { grid-area: art; justify-self: start; }
   .page-blocks[data-copy-crop] { min-block-size: 0; }
-  .page-blocks[data-copy-crop] > .art { align-self: center; }
+  .page-blocks[data-copy-crop] > :is(.art, .scene-copy) { align-self: center; }
   .page-blocks[data-copy-crop] > .art img {
     aspect-ratio: var(--copy-aspect);
     object-fit: cover;
