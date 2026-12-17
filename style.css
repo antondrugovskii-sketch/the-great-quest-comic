@@ -505,7 +505,7 @@ dialog::backdrop { background: var(--backdrop); }
 .release-actions {
   display: flex;
   flex-wrap: nowrap;
-  align-items: flex-start;
+  align-items: center;
   gap: .375rem;
   margin-block-start: var(--s3);
 }
@@ -522,10 +522,16 @@ dialog::backdrop { background: var(--backdrop); }
   border: 1px solid var(--control-border);
   border-radius: var(--radius);
   color: var(--text-primary);
-  line-height: 1;
-  font-size: 1.35rem;
   cursor: pointer;
   list-style: none;
+}
+.release-more-icon { display: flex; align-items: center; gap: 3px; }
+.release-more-icon::before, .release-more-icon::after { content: ''; }
+.release-more-icon > span, .release-more-icon::before, .release-more-icon::after {
+  inline-size: 4px;
+  block-size: 4px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
 }
 .release-more-toggle::-webkit-details-marker { display: none; }
 .release-more-toggle:hover, .release-more[open] > summary { background: var(--control-hover); }

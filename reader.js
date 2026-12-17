@@ -460,8 +460,9 @@
           more.name = 'release-actions';
           const summary = el('summary', 'release-more-toggle');
           summary.setAttribute('aria-label', t.moreActions + ' · ' + (name || t.untitledEpisode(number)));
-          const icon = el('span', '', '…');
+          const icon = el('span', 'release-more-icon');
           icon.setAttribute('aria-hidden', 'true');
+          icon.append(el('span'));
           summary.append(icon);
           const choices = el('div', 'release-more-options');
           const inline = el('div', 'release-inline-actions');
