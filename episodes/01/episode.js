@@ -501,8 +501,7 @@ window.questEpisodes["01"] = {
             "en": "I want to find out for myself: read the Bible and check what it says."
           },
           "speaker": "misha",
-          "anchor": {"x": 0.474, "y": 0.644},
-          "tailBendX": 0.47
+          "anchor": {"x": 0.43, "y": 0.64}
         },
         {
           "type": "speech",

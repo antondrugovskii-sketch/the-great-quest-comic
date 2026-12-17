@@ -155,7 +155,7 @@
     if (window.questEpisodes?.[id]) return Promise.resolve(window.questEpisodes[id]);
     if (!scripts.has(id)) {
       const script = el('script');
-      script.src = 'episodes/' + id + '/episode.js?v=27';
+      script.src = 'episodes/' + id + '/episode.js?v=28';
       scripts.set(id, new Promise((resolve, reject) => {
         script.onload = () => window.questEpisodes?.[id] ? resolve(window.questEpisodes[id]) : reject();
         script.onerror = reject;
@@ -650,17 +650,14 @@
     frame.classList.add('dialogue-art');
     const framing = frames[asset(visual.src)];
     if (framing?.dialogueSpace) panel.dataset.clearTop = framing.dialogueSpace;
-    if (lines.length === 1 && framing?.dialogueSide) {
-      panel.dataset.sideX = framing.dialogueSide.x;
-      panel.dataset.sideY = framing.dialogueSide.y;
-    }
+    if (framing?.dialogueSide) panel.dataset.sideLayout = '';
     panel.style.setProperty('--scene-art', `url("${frame.querySelector('img').src}")`);
     if (lines.length === 2 && lines[0].anchor?.x > lines[1].anchor?.x) panel.dataset.sequence = 'cross';
     const group = el('div', 'bubble-group');
     const tails = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     tails.classList.add('dialogue-tails');
     tails.setAttribute('aria-hidden', 'true');
-    for (const line of lines) {
+    for (const [index, line] of lines.entries()) {
       const bubble = renderBlock(line, t);
       bubble.classList.add('speech-balloon');
       const {x, y} = line.anchor || {};
@@ -670,6 +667,11 @@
         if (Number.isFinite(line.tailBendX) && line.tailBendX >= 0 && line.tailBendX <= 1) {
           bubble.dataset.tailBendX = line.tailBendX;
         }
+      }
+      const sideAnchor = framing?.dialogueSide;
+      if (sideAnchor && index === (sideAnchor.line ?? 0)) {
+        bubble.dataset.sideX = sideAnchor.x;
+        bubble.dataset.sideY = sideAnchor.y;
       }
       group.append(bubble);
     }

@@ -12,7 +12,8 @@
       bubble.hasAttribute('data-tail-bend-x') && !(stacked && index < balloons.length - 1)
     ));
     for (const bubble of balloons) {
-      bubble.querySelector('.block-label')?.classList.toggle('visually-hidden', side || directBalloons.has(bubble));
+      const clearSpeaker = side ? bubble.hasAttribute('data-side-x') : directBalloons.has(bubble);
+      bubble.querySelector('.block-label')?.classList.toggle('visually-hidden', clearSpeaker);
     }
     const fit = () => {
       const box = image.getBoundingClientRect();
@@ -25,7 +26,8 @@
         top: box.top - outer.top + (box.height - height) / 2
       };
     };
-    if (panel.dataset.clearTop) {
+    if (side) delete panel.dataset.overlay;
+    else if (panel.dataset.clearTop) {
       panel.dataset.overlay = '';
       const full = fit();
       const bubbleWidth = Math.max(0, Math.min(outer.width - 16, full.width * 1.32));
@@ -41,10 +43,10 @@
     const tails = panel.querySelector('.dialogue-tails');
     tails.replaceChildren();
     for (const bubble of balloons) {
-      if (!bubble.hasAttribute('data-x')) continue;
+      if (side ? !bubble.hasAttribute('data-side-x') : !bubble.hasAttribute('data-x')) continue;
       const rect = bubble.getBoundingClientRect();
-      const targetX = left + width * Number(side ? panel.dataset.sideX : bubble.dataset.x);
-      const targetY = top + height * Number(side ? panel.dataset.sideY : bubble.dataset.y);
+      const targetX = left + width * Number(side ? bubble.dataset.sideX : bubble.dataset.x);
+      const targetY = top + height * Number(side ? bubble.dataset.sideY : bubble.dataset.y);
       const tail = document.createElementNS('http://www.w3.org/2000/svg', 'path');
       if (side) {
         const x = rect.left - outer.left + 1;
