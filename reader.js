@@ -306,7 +306,7 @@
       id: releases.has(id) ? id : null,
       seriesId,
       seriesEpisode: seriesId && /^\d+$/.test(mode || '') ? Number(mode) : null,
-      lang: locale[lang] ? lang : (locale[storedLang] ? storedLang : 'ru'),
+      lang: window.lumenLanguages.choose(lang, storedLang),
       mode: mode === 'original' || (releases.has(id) && !mode && saved('mode') === 'original') ? 'original' : 'flow',
       page: /^\d+$/.test(page || '') ? Number(page) : 1,
       part: /^\d+$/.test(part || '') ? Number(part) : 1
@@ -314,10 +314,13 @@
   }
   function renderShell(available) {
     const t = ui();
-    document.documentElement.lang = state.lang;
-    document.documentElement.dir = t.direction;
+    if (!document.documentElement.hasAttribute('data-welcome-entry')) {
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = t.direction;
+    }
     $('skip').textContent = t.skip;
-    $('home').setAttribute('aria-label', 'LUMEN · ' + t.home);
+    $('home').setAttribute('aria-label', 'LUMEN · ' + (!episode && !state.seriesId
+      ? window.lumenLanguages.welcome(state.lang).home : t.home));
     window.lumenTheme.localize(t);
     $('languages').setAttribute('aria-label', t.language);
     $('languages').replaceChildren(...available.map(lang => {
@@ -359,7 +362,9 @@
   }
   function renderLibrary() {
     const t = ui();
-    document.title = t.library + ' · LUMEN';
+    if (!document.documentElement.hasAttribute('data-welcome-entry')) {
+      document.title = t.library + ' · LUMEN';
+    }
     const list = el('div', 'library-grid');
     for (const series of catalog) {
       const section = el('section', 'library-series');
@@ -827,7 +832,10 @@
     article.focus();
     article.scrollIntoView();
   });
-  $('home').addEventListener('click', () => current({id:null,seriesId:null,page:1,mode:'flow'}));
+  $('home').addEventListener('click', () => {
+    if (!episode && !state.seriesId && window.lumenWelcome) window.lumenWelcome.open(state.lang);
+    else current({id:null,seriesId:null,page:1,mode:'flow'});
+  });
   $('seriesBack').addEventListener('click', () => current({
     id:null, seriesId:episode ? releases.get(state.id).series.id : null, page:1, mode:'flow'
   }));
@@ -932,7 +940,10 @@
   window.addEventListener('focusout', () => document.body.classList.remove('keyboard-open'));
   window.addEventListener('hashchange', () => {
     const next = fromURL();
-    if (Object.keys(state).some(key => state[key] !== next[key])) select(next, {write:false,moveFocus:true});
+    const hashIsLibrary = !location.hash || location.hash.startsWith('#library/');
+    if (hashIsLibrary || Object.keys(state).some(key => state[key] !== next[key])) {
+      select(next, {write:false,moveFocus:true});
+    }
   });
   select(fromURL(), {write:false});
 })();

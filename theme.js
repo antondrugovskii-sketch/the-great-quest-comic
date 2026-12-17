@@ -32,6 +32,8 @@
     apply();
   }
   window.lumenTheme = {
+    choose,
+    get preference() { return preference; },
     localize(t) {
       labels = t;
       document.getElementById('themeLabel').textContent = t.theme;

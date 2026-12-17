@@ -1,6 +1,17 @@
 window.questLocales = {
   ru: {
     label: 'Русский', short: 'RU', direction: 'ltr', language: 'Язык', mode: 'Режим чтения',
+    welcome: {
+      title: 'LUMEN · Студия христианских комиксов',
+      tagline: 'Истории, несущие свет.',
+      openComics: 'Открыть комиксы',
+      selectLanguage: 'Выбрать язык',
+      toggleTheme: 'Оформление страницы',
+      skip: 'Перейти к каталогу',
+      home: 'Приветственная страница',
+      art: 'Двое друзей читают комикс среди осенних городских пейзажей.',
+      logo: 'LUMEN Christian Comics Studio'
+    },
     skip: 'К чтению', flow: 'Читать', original: 'Оригинал', contents: 'Содержание', episodes: 'Эпизоды',
     prev: 'Назад', next: 'Далее', close: 'Закрыть содержание', pages: 'Страницы', page: 'Страница',
     start: 'Начать квест', resume: 'Продолжить', home: 'Все комиксы', coming: 'Скоро',
@@ -27,6 +38,17 @@ window.questLocales = {
   },
   en: {
     label: 'English', short: 'EN', direction: 'ltr', language: 'Language', mode: 'Reading mode',
+    welcome: {
+      title: 'LUMEN · Christian Comics Studio',
+      tagline: 'Stories that carry light.',
+      openComics: 'Explore comics',
+      selectLanguage: 'Choose a language',
+      toggleTheme: 'Page appearance',
+      skip: 'Skip to the comics library',
+      home: 'Welcome page',
+      art: 'Two friends discover a comic together against an autumn city backdrop.',
+      logo: 'LUMEN Christian Comics Studio'
+    },
     skip: 'Skip to comic', flow: 'Read', original: 'Original', contents: 'Contents', episodes: 'Episodes',
     prev: 'Back', next: 'Next', close: 'Close contents', pages: 'Pages', page: 'Page',
     start: 'Start the quest', resume: 'Continue reading', home: 'All comics', coming: 'Coming soon',
@@ -50,5 +72,23 @@ window.questLocales = {
     imageError: 'The image couldn’t load.', retry: 'Retry', zoomOut: 'Zoom out',
     scene: 'Scene', readProgress: 'Reading progress',
     loadError: 'Could not open the episode. Try refreshing the page.'
+  }
+};
+window.lumenLanguages = {
+  entries: window.questLocales,
+  fallback: 'en',
+  welcomeOnly: ['Привет!', 'Hello!', '¡Hola!', 'Bonjour!', 'Hallo!', 'Ciao!', 'Olá!', '你好！', 'こんにちは', '안녕하세요', 'שלום', 'مرحبًا'],
+  choose(explicit, saved) {
+    for (const preferred of [explicit, saved, ...(navigator.languages ?? [])]) {
+      if (!preferred) continue;
+      const key = Object.keys(this.entries).find(code =>
+        code.toLowerCase() === preferred.toLowerCase() ||
+        code.toLowerCase() === preferred.toLowerCase().split('-')[0]);
+      if (key) return key;
+    }
+    return this.fallback;
+  },
+  welcome(code) {
+    return {...this.entries[this.fallback].welcome, ...this.entries[code]?.welcome};
   }
 };
