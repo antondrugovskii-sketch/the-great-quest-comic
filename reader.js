@@ -16,6 +16,7 @@
   const state = {id: null, lang: 'ru', mode: 'flow', page: 1};
   const scripts = new Map();
   let episode;
+  let order = [];
   let selection = 0;
   const ui = () => locale[state.lang];
   const translated = (value) => value?.[state.lang] ?? value?.ru ?? Object.values(value ?? {})[0];
@@ -44,7 +45,7 @@
     if (window.questEpisodes?.[id]) return Promise.resolve(window.questEpisodes[id]);
     if (!scripts.has(id)) {
       const script = el('script');
-      script.src = 'episodes/' + id + '/episode.js';
+      script.src = 'episodes/' + id + '/episode.js?v=4';
       scripts.set(id, new Promise((resolve, reject) => {
         script.onload = () => window.questEpisodes?.[id] ? resolve(window.questEpisodes[id]) : reject();
         script.onerror = reject;
@@ -84,6 +85,8 @@
       );
       const lang = available.includes(next.lang) ? next.lang : available[0];
       Object.assign(state, next, {lang, page: episode ? Math.max(1, Math.min(episode.pages.length, Number(next.page) || 1)) : 1});
+      order = state.mode === 'flow' ? episode?.readingOrder : undefined;
+      order ??= episode?.pages.map((_, index) => index + 1) ?? [];
       renderShell(available);
       if (episode) render();
       else renderLibrary();
@@ -96,7 +99,7 @@
       save('lang', state.lang);
       if (episode) {
         save('mode', state.mode);
-        if (state.page >= episode.firstStory) save('last:' + state.id, state.page);
+        if (order.indexOf(state.page) >= order.indexOf(episode.firstStory)) save('last:' + state.id, state.page);
       }
       if (moveFocus) {
         article.focus({preventScroll: true});
@@ -178,18 +181,19 @@
   function render() {
     const t = ui();
     const page = episode.pages[state.page - 1];
+    const position = order.indexOf(state.page) + 1;
     const release = releases.get(state.id);
     const epLabel = t.episode(release.number, release.series.count);
     const title = translated(page.title);
     document.title = translated(episode.series) + ' — ' + title;
     for (const [id, text] of Object.entries({contents: t.contents, flow: t.flow, original: t.original, prevText: t.prev, nextText: t.next,
-      position: state.page + ' / ' + episode.pages.length, menuTitle: t.contents})) $(id).textContent = text;
+      position: position + ' / ' + order.length, menuTitle: t.contents})) $(id).textContent = text;
     for (const [id, text] of Object.entries({modes: t.mode, dock: t.pages,
-      position: t.page + ' ' + state.page + ' / ' + episode.pages.length + ' · ' + t.contents,
+      position: t.page + ' ' + position + ' / ' + order.length + ' · ' + t.contents,
       close: t.close})) $(id).setAttribute('aria-label', text);
     for (const mode of ['flow','original']) $(mode).setAttribute('aria-pressed', mode === state.mode);
-    $('prev').disabled = state.page === 1;
-    $('next').disabled = state.page === episode.pages.length;
+    $('prev').disabled = position === 1;
+    $('next').disabled = position === order.length;
     const heading = el('header', 'chapter-head');
     heading.append(el('p', 'eyebrow', epLabel), el('h1', '', title));
     $('original').title = t.originalHelp;
@@ -229,7 +233,7 @@
       const buttons = el('div', 'cover-actions');
       const last = Number(saved('last:' + state.id));
       buttons.append(action(t.start, () => current({page: episode.firstStory})));
-      if (last > episode.firstStory && last <= episode.pages.length) {
+      if (last > 0 && last !== episode.firstStory && last <= episode.pages.length) {
         buttons.append(action(t.resume, () => current({page:last}), 'action secondary'));
       }
       cover.append(image, headline, buttons);
@@ -325,13 +329,14 @@
     const menu = $('menuItems');
     menu.replaceChildren();
     menu.append(el('h3', '', t.pages));
-    episode.pages.forEach((item, i) => {
+    order.forEach((page, i) => {
+      const item = episode.pages[page - 1];
       const jump = action('', () => {
         dialog.close();
-        current({page: i + 1});
+        current({page});
       }, 'jump');
       jump.append(el('span', '', i + 1), document.createTextNode(translated(item.title)));
-      if (state.page === i + 1) jump.setAttribute('aria-current', 'page');
+      if (state.page === page) jump.setAttribute('aria-current', 'page');
       menu.append(jump);
     });
     dialog.showModal();
@@ -349,13 +354,17 @@
   $('close').addEventListener('click', () => dialog.close());
   $('flow').addEventListener('click', () => current({mode:'flow'}));
   $('original').addEventListener('click', () => current({mode:'original'}));
-  $('prev').addEventListener('click', () => current({page:state.page - 1}));
-  $('next').addEventListener('click', () => current({page:state.page + 1}));
+  function turn(offset) {
+    const page = order[order.indexOf(state.page) + offset];
+    if (page) current({page});
+  }
+  $('prev').addEventListener('click', () => turn(-1));
+  $('next').addEventListener('click', () => turn(1));
   document.addEventListener('keydown', (event) => {
     if (!episode || dialog.open || event.altKey || event.metaKey || event.ctrlKey ||
         event.target.closest('textarea, input, select, [contenteditable], .print-scroll.zoomed')) return;
-    if (event.key === 'ArrowLeft' && state.page > 1) current({page:state.page - 1});
-    if (event.key === 'ArrowRight' && state.page < episode.pages.length) current({page:state.page + 1});
+    if (event.key === 'ArrowLeft') turn(-1);
+    if (event.key === 'ArrowRight') turn(1);
   });
   window.addEventListener('hashchange', () => {
     const next = fromURL();
