@@ -728,7 +728,7 @@ dialog::backdrop { background: var(--backdrop); }
     color: var(--link);
   }
 }
-@media (width >= 60rem) and (pointer: fine) {
+@media (width >= 52rem) and (not (pointer: coarse)) {
   .series-episode-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (width >= 42rem) and (height < 31rem) and (orientation: landscape) and (pointer: coarse) {

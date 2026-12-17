@@ -117,7 +117,7 @@
     const thumbnailSizes = {
       'series-art': '(max-height: 510px) and (orientation: landscape) 16vw, (min-width: 42rem) min(48vw, 480px), (max-height: 740px) 33vw, min(94vw, max(160px, (100svh - 28rem) * .625))',
       'series-thumbnail': '84px',
-      'release-cover': '(max-height: 510px) and (orientation: landscape) and (pointer: coarse) min(100vw, 480px), (min-width: 60rem) and (pointer: fine) min(32vw, 360px), (min-width: 42rem) min(48vw, 480px), min(100vw, 480px)',
+      'release-cover': '(max-height: 510px) and (orientation: landscape) and (pointer: coarse) min(100vw, 480px), (min-width: 52rem) and (not (pointer: coarse)) min(32vw, 360px), (min-width: 42rem) min(48vw, 480px), min(100vw, 480px)',
       'cover-art': 'min(100vw, 384px)'
     };
     useResponsiveArt(img, src, format, thumbnailSizes[className]);
