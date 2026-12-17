@@ -18,5 +18,5 @@ window.questFrames = {
   'episodes/01/art/16-1.webp': {width: 1250, height: 752, widths: questMobileWidths, layout: 'landscape'},
   'episodes/01/art/17-1.webp': {width: 1122, height: 1235, widths: questMobileWidths, layout: 'portrait'},
   'series/the-house-that-listens.webp': {width: 1200, height: 1127, widths: questMobileWidths, layout: 'landscape'},
-  'series/the-house-that-listens-en.webp': {width: 1200, height: 1200, widths: questMobileWidths, layout: 'landscape'}
+  'series/the-house-that-listens-en.webp': {width: 1200, height: 1200, widths: questMobileWidths, layout: 'landscape', coverFocus: '50% 28%'}
 };
