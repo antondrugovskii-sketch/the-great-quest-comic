@@ -125,3 +125,39 @@ window.questCatalog = [
     episodes: []
   }
 ];
+
+{
+  const series = window.questCatalog.find(item => item.id === "discipleship");
+  series.episodes.push({
+  "id": "03",
+  "number": 3,
+  "title": {
+    "ru": "Ученики в мегаполисе",
+    "en": "Disciples in the City"
+  },
+  "description": {
+    "ru": "У скейт-площадки Миша замечает подростка, который держится в стороне. На следующий день в столовой ему придётся решить, как отреагировать, когда остальные начнут над ним смеяться. История о том, как выглядит ученичество в обычный день, с отрывками из Библии, вопросом для разговора и шагом на неделю.",
+    "en": "At the skatepark, Misha notices a teen keeping to himself. At lunch the next day, Misha has to decide what to do when others start laughing at him. A story about following Jesus in everyday life, with Bible readings, a question to talk about, and a step for the week."
+  },
+  "printSize": [
+    1232,
+    1772
+  ],
+  "printRevision": 1,
+  "downloads": {
+    "ru": "The-Great-Quest-03-RU.pdf",
+    "en": "The-Great-Quest-03-EN.pdf"
+  },
+  "cover": {
+    "src": "episodes/03/art/E03-C01.webp",
+    "alt": {
+      "ru": "Четверо друзей у ограды скейт-площадки.",
+      "en": "Four friends near the skatepark fence."
+    }
+  }
+});
+  series.planned.ru[2] = "Ученики в мегаполисе";
+  series.planned.en[2] = "Disciples in the City";
+  series.planned.ru[3] = "Навигатор. Слово Бога в большом городе";
+  series.planned.en[3] = "Finding Our Way: God’s Word in the City";
+}

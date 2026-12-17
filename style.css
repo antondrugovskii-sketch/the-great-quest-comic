@@ -531,11 +531,11 @@ dialog::backdrop { background: var(--backdrop); }
 }
 
 /* The second issue uses the page's map behind its full, clean artwork. */
-.dialogue-panel:has(img[src^="episodes/02/"]) {
+.dialogue-panel:has(img:is([src^="episodes/02/"],[src^="episodes/03/"])) {
   background: transparent;
   padding-inline: 0;
 }
-.dialogue-panel:has(img[src^="episodes/02/"])::before {
+.dialogue-panel:has(img:is([src^="episodes/02/"],[src^="episodes/03/"]))::before {
   content: none;
 }
 .dialogue-panel[data-mobile-overlay] > .bubble-group {
@@ -549,7 +549,7 @@ dialog::backdrop { background: var(--backdrop); }
   max-inline-size: none;
 }
 @media (min-width: 52rem) and (min-aspect-ratio: 4/3) {
-  .dialogue-panel[data-side-layout]:not([data-desktop-overlay]):has(img[src^="episodes/02/"]) > .bubble-group {
+  .dialogue-panel[data-side-layout]:not([data-desktop-overlay]):has(img:is([src^="episodes/02/"],[src^="episodes/03/"])) > .bubble-group {
     inset-block-start: 0;
   }
   .dialogue-panel[data-side-layout][data-desktop-overlay] {
@@ -564,7 +564,7 @@ dialog::backdrop { background: var(--backdrop); }
   }
 }
 @media (42rem <= width < 64rem) and (orientation: portrait) {
-  .dialogue-panel:has(img[src^="episodes/02/"]) img {
+  .dialogue-panel:has(img:is([src^="episodes/02/"],[src^="episodes/03/"])) img {
     max-block-size: clamp(20rem, 100svh - 21rem, 45rem);
   }
 }
