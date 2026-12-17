@@ -79,6 +79,11 @@
   }
   async function select(next, {write = true, moveFocus = false} = {}) {
     const request = ++selection;
+    const guide = article.querySelector('.mentor-guide');
+    if (state.seriesId && guide) {
+      if (guide.open) openedMentorGuides.add(state.seriesId);
+      else openedMentorGuides.delete(state.seriesId);
+    }
     if (next.id && (!episode || next.id !== episode.id)) article.setAttribute('aria-busy', 'true');
     try {
       const loaded = next.id ? await load(next.id) : null;
@@ -227,10 +232,6 @@
     if (guide) {
       const details = el('details', 'mentor-guide');
       details.open = openedMentorGuides.has(series.id);
-      details.addEventListener('toggle', () => {
-        if (details.open) openedMentorGuides.add(series.id);
-        else openedMentorGuides.delete(series.id);
-      });
       const body = el('div', 'mentor-body');
       const steps = el('ol', 'mentor-steps');
       for (const [title, text] of [[t.mentorRead, guide.read], [t.mentorDiscuss, guide.discuss], [t.mentorPractice, guide.practice]]) {
