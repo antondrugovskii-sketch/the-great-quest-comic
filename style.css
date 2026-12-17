@@ -241,6 +241,14 @@ body:not(.reading) #seriesBack { order: initial; color: var(--link); }
   position: absolute; inset-inline-start: var(--bubble-left); inset-block-start: var(--bubble-top);
   inline-size: var(--bubble-width);
 }
+@media (max-width: 41.999rem) {
+  .dialogue-panel[data-side-layout] {
+    --speech-fill-width: yes;
+    block-size: auto;
+    grid-template-rows: auto auto;
+  }
+  .dialogue-panel[data-side-layout] :is(.art-visual, picture, img) { block-size: auto; }
+}
 @media (min-width: 52rem) and (min-aspect-ratio: 4/3) {
   .dialogue-panel[data-side-layout] {
     --speech-on-side: yes;

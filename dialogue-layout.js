@@ -5,7 +5,9 @@
     const group = panel.querySelector('.bubble-group');
     const outer = panel.getBoundingClientRect();
     const balloons = [...group.children];
-    const side = getComputedStyle(panel).getPropertyValue('--speech-on-side').trim() === 'yes';
+    const layout = getComputedStyle(panel);
+    const side = layout.getPropertyValue('--speech-on-side').trim() === 'yes';
+    const fillWidth = layout.getPropertyValue('--speech-fill-width').trim() === 'yes';
     // A direct tail from the first balloon could cut through the second in a stack.
     const stacked = balloons.length > 1 && getComputedStyle(group).gridTemplateColumns.split(' ').length === 1;
     const directBalloons = new Set(balloons.filter((bubble, index) =>
@@ -26,7 +28,7 @@
         top: box.top - outer.top + (box.height - height) / 2
       };
     };
-    if (side) delete panel.dataset.overlay;
+    if (side || fillWidth) delete panel.dataset.overlay;
     else if (panel.dataset.clearTop) {
       panel.dataset.overlay = '';
       const full = fit();
