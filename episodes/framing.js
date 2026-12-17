@@ -5,11 +5,11 @@ window.questFrames = {
   'episodes/01/art/07-1.webp': {width: 1190, height: 1322, widths: questMobileWidths, layout: 'portrait', dialogueSpace: 0.25, dialogueSide: {edge: 'left'}},
   'episodes/01/art/08-1.webp': {width: 1250, height: 521, widths: questMobileWidths, layout: 'panorama', dialogueSide: {edge: 'below'}},
   'episodes/01/art/08-2.webp': {width: 1250, height: 521, widths: questMobileWidths, layout: 'panorama', dialogueSide: {edge: 'below'}, copyAspect: 2},
-  'episodes/01/art/09-1.webp': {width: 1250, height: 1081, widths: questMobileWidths, layout: 'landscape', dialogueSpace: 0.3, dialogueSide: {edge: 'both', anchors: [{edge: 'left', x: 0.18, y: 0.54}, {edge: 'right', x: 0.865, y: 0.52}]}},
+  'episodes/01/art/09-1.webp': {width: 1250, height: 1081, widths: questMobileWidths, layout: 'landscape', dialogueSpace: 0.3, dialogueSide: {edge: 'both', anchors: [{edge: 'left', x: 0.163, y: 0.54}, {edge: 'right', x: 0.884, y: 0.52}]}},
   'episodes/01/art/10-1.webp': {width: 1250, height: 1112, widths: questMobileWidths, layout: 'landscape', dialogueSpace: 0.22, dialogueSide: {edge: 'left', x: 0.106, y: 0.48}},
   'episodes/01/art/11-1.webp': {width: 1145, height: 1283, widths: questMobileWidths, layout: 'portrait', dialogueSpace: 0.28, dialogueSide: {line: 1, x: 0.85, y: 0.66}},
   'episodes/01/art/12-1.webp': {width: 1250, height: 1214, widths: questMobileWidths, layout: 'multi-panel', dialogueSide: {x: 0.85, y: 0.72}},
-  'episodes/01/art/13-1.webp': {width: 1049, height: 1059, widths: questMobileWidths, layout: 'portrait', dialogueSpace: 0.3, dialogueSide: {edge: 'both', anchors: [{edge: 'left', x: 0.302, y: 0.64}, {edge: 'right'}]}},
+  'episodes/01/art/13-1.webp': {width: 1049, height: 1059, widths: questMobileWidths, layout: 'portrait', dialogueSpace: 0.3, dialogueSide: {edge: 'both', anchors: [{edge: 'left', x: 0.294, y: 0.64}, {edge: 'right'}]}},
   'episodes/01/art/14-1.webp': {width: 1145, height: 1342, widths: questMobileWidths, layout: 'portrait', dialogueSpace: 0.31},
   'episodes/01/art/15-1.webp': {
     width: 1086, height: 294, widths: questMobileWidths, layout: 'panorama',

@@ -14,8 +14,10 @@
       bubble.hasAttribute('data-tail-bend-x') && !(stacked && index < balloons.length - 1)
     ));
     for (const bubble of balloons) {
-      const clearSpeaker = side ? bubble.hasAttribute('data-side-x') : !fillWidth && directBalloons.has(bubble);
-      bubble.querySelector('.block-label')?.classList.toggle('visually-hidden', clearSpeaker);
+      if (!side || !bubble.hasAttribute('data-side-x')) {
+        bubble.querySelector('.block-label')?.classList.toggle('visually-hidden',
+          !side && !fillWidth && directBalloons.has(bubble));
+      }
     }
     const fit = () => {
       const box = image.getBoundingClientRect();
@@ -40,20 +42,37 @@
       const margin = directBalloons.size ? 12 : 28;
       if (group.offsetHeight + margin > clear) delete panel.dataset.overlay;
     }
-    panel.style.setProperty('--balloons-height', (panel.hasAttribute('data-overlay') ? 0 : group.offsetHeight) + 'px');
+    const balloonsHeight = side && panel.dataset.sideLayout === 'both'
+      ? Math.max(...balloons.map(bubble => bubble.offsetHeight))
+      : group.offsetHeight;
+    panel.style.setProperty('--balloons-height', (panel.hasAttribute('data-overlay') ? 0 : balloonsHeight) + 'px');
     const {width, height, left, top} = fit();
     const tails = panel.querySelector('.dialogue-tails');
     tails.replaceChildren();
     if (fillWidth) return;
-    for (const bubble of balloons) {
+    // Measure every balloon before toggling labels, which can change its height.
+    const boxes = balloons.map(bubble => ({bubble, rect: bubble.getBoundingClientRect()}));
+    for (const {bubble, rect} of boxes) {
       if (side ? !bubble.hasAttribute('data-side-x') : !bubble.hasAttribute('data-x')) continue;
-      const rect = bubble.getBoundingClientRect();
       const targetX = left + width * Number(side ? bubble.dataset.sideX : bubble.dataset.x);
       const targetY = top + height * Number(side ? bubble.dataset.sideY : bubble.dataset.y);
       const tail = document.createElementNS('http://www.w3.org/2000/svg', 'path');
       if (side) {
-        const x = bubble.dataset.sideEdge === 'left' ? rect.right - outer.left - 1 : rect.left - outer.left + 1;
+        const fromLeft = bubble.dataset.sideEdge === 'left';
+        const x = fromLeft ? rect.right - outer.left - 1 : rect.left - outer.left + 1;
         const y = Math.max(rect.top - outer.top + 18, Math.min(targetY, rect.bottom - outer.top - 18));
+        const xMin = Math.min(x, targetX) + outer.left;
+        const xMax = Math.max(x, targetX) + outer.left;
+        const yMin = Math.min(y - 7, targetY) + outer.top;
+        const yMax = Math.max(y + 7, targetY) + outer.top;
+        // The Bézier curves stay within these bounds. Ignore the one-pixel
+        // attachment inside the border when stacked balloons share an edge.
+        const obstructed = boxes.some(other => other.bubble !== bubble &&
+          xMin < other.rect.right - 1 && xMax > other.rect.left + 1 &&
+          yMin < other.rect.bottom && yMax > other.rect.top);
+        const pointsOutward = fromLeft ? targetX > x : targetX < x;
+        bubble.querySelector('.block-label')?.classList.toggle('visually-hidden', !obstructed && pointsOutward);
+        if (obstructed || !pointsOutward) continue;
         const bendX = (x + targetX) / 2;
         tail.setAttribute('d', `M ${x} ${y - 7} Q ${bendX} ${y - 7} ${targetX} ${targetY} Q ${bendX} ${y + 7} ${x} ${y + 7}`);
         tails.append(tail);

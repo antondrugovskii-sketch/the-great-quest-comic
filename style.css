@@ -291,6 +291,7 @@ body:not(.reading) #seriesBack { order: initial; color: var(--link); }
   .dialogue-panel[data-side-layout="left"] > .bubble-group { grid-area: 1 / 1; inset-block-start: 0; }
   .dialogue-panel[data-side-layout="left"] .speech-balloon { justify-self: end; }
   .dialogue-panel[data-side-layout="both"] {
+    block-size: max(var(--beat-height), calc(var(--balloons-height, 0px) + 2rem));
     grid-template-columns: minmax(0, 1fr) minmax(0, min(54%, calc(var(--beat-height) * 1.16))) minmax(0, 1fr);
     gap: clamp(12px, 1.7vw, 24px);
   }
