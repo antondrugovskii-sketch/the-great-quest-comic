@@ -34,8 +34,8 @@
     button.addEventListener('click', handler);
     return button;
   }
-  function art(src, alt) {
-    const frame = el('figure', 'art');
+  function art(src, alt, repeated = false) {
+    const frame = el('figure', repeated ? 'art scene-context' : 'art');
     const img = el('img');
     img.src = asset(src);
     img.alt = alt;
@@ -47,7 +47,7 @@
     if (window.questEpisodes?.[id]) return Promise.resolve(window.questEpisodes[id]);
     if (!scripts.has(id)) {
       const script = el('script');
-      script.src = 'episodes/' + id + '/episode.js?v=12';
+      script.src = 'episodes/' + id + '/episode.js?v=13';
       scripts.set(id, new Promise((resolve, reject) => {
         script.onload = () => window.questEpisodes?.[id] ? resolve(window.questEpisodes[id]) : reject();
         script.onerror = reject;
@@ -181,7 +181,6 @@
       const backLabel = episode ? t.seriesEpisodes : t.allSeries;
       back.textContent = '← ' + backLabel;
       back.setAttribute('aria-label', backLabel);
-      back.href = episode ? seriesRoute(releases.get(state.id).series.id, state.lang) : route(null, state.lang);
     }
     article.classList.toggle('library', !episode);
   }
@@ -204,7 +203,7 @@
       if (series.description) header.append(el('p', 'series-description', translated(series.description)));
       section.append(header);
       const controls = el('div', 'series-actions');
-      const open = action(t.showEpisodes, () => current({id:null,seriesId:series.id,page:1,mode:'flow'}), 'action read-link');
+      const open = action(t.showEpisodes, () => current({id:null,seriesId:series.id,page:1,mode:'flow'}), 'action series-button');
       open.setAttribute('aria-label', t.showEpisodes + ' · ' + translated(series.title));
       controls.append(open);
       section.append(controls);
@@ -245,8 +244,8 @@
         const last = Number(saved('last:' + release.id));
         const lastPart = Number(saved('last-part:' + release.id)) || 1;
         const enter = (page, part = 1) => current({id:release.id,seriesId:null,mode:'flow',page,part});
-        actions.append(action(t.start, () => enter(null), 'action read-link'));
-        if (last) actions.append(action(t.resume, () => enter(last,lastPart), 'action secondary read-link'));
+        actions.append(action(t.start, () => enter(null), 'action quest-button'));
+        if (last) actions.append(action(t.resume, () => enter(last,lastPart), 'action secondary quest-button'));
         const pdf = download(release, t.download);
         if (pdf) actions.append(pdf);
         body.append(actions);
@@ -376,10 +375,22 @@
     const body = el('div', 'page-blocks');
     const firstBlock = cuts[state.part - 2] ?? 0;
     const afterLast = cuts[state.part - 1] ?? page.blocks.length;
-    for (const block of page.blocks.slice(firstBlock, afterLast)) {
-      const node = renderBlock(block, t);
-      if (node) body.append(node);
+    const blocks = page.blocks.slice(firstBlock, afterLast);
+    let content = body;
+    let ownArt;
+    if (screens > 1) {
+      ownArt = blocks.find(block => block.type === 'art');
+      const visual = ownArt || page.blocks.slice(0, firstBlock).findLast(block => block.type === 'art') ||
+        page.blocks.find(block => block.type === 'art');
+      if (visual) body.append(art(visual.src, translated(visual.alt), !ownArt));
+      content = el('div', 'scene-copy');
     }
+    for (const block of blocks) {
+      if (block === ownArt) continue;
+      const node = renderBlock(block, t);
+      if (node) content.append(node);
+    }
+    if (content !== body && content.childElementCount) body.append(content);
     article.replaceChildren(heading, body);
   }
   function renderBlock(block, t) {
@@ -478,6 +489,9 @@
     article.scrollIntoView();
   });
   $('home').addEventListener('click', () => current({id:null,seriesId:null,page:1,mode:'flow'}));
+  $('seriesBack').addEventListener('click', () => current({
+    id:null, seriesId:episode ? releases.get(state.id).series.id : null, page:1, mode:'flow'
+  }));
   $('contents').addEventListener('click', openMenu);
   $('position').addEventListener('click', openMenu);
   $('close').addEventListener('click', () => dialog.close());
