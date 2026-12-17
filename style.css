@@ -158,7 +158,16 @@ body:not(.reading) #seriesBack { order: initial; color: var(--link); }
   font-size: var(--type-meta); line-height: 1.45; font-weight: 710; color: var(--text-secondary);
 }
 .page-blocks, .scene-copy, .scene-lead { display: grid; gap: var(--s4); min-inline-size: 0; }
-.page-blocks { gap: clamp(1rem, 2.6vw, 1.5rem); }
+.page-blocks {
+  --beat-height: max(20rem, calc(100svh - 15rem - var(--bottom)));
+  gap: clamp(1rem, 2.6vw, 1.5rem);
+}
+.page-blocks:has(> .scene-lead) { --beat-height: max(20rem, calc(100svh - 17.5rem - var(--bottom))); }
+.page-blocks:has(.dialogue-panel) { max-inline-size: 57rem; margin-inline: auto; }
+.page-blocks[data-split] { min-block-size: min(var(--beat-height), 100svh); }
+@media (max-width: 41.999rem) {
+  .page-blocks[data-dialogue-copy] { --beat-height: max(19rem, calc(100svh - 20rem - var(--bottom))); }
+}
 .scene-copy, .scene-lead { inline-size: min(100%, var(--reading-width)); justify-self: center; }
 .scene-lead { gap: var(--s2); }
 .scene-copy > *, .scene-lead > * { min-inline-size: 0; }
@@ -203,27 +212,52 @@ body:not(.reading) #seriesBack { order: initial; color: var(--link); }
 }
 .scene-context { max-inline-size: min(100%, var(--reading-width)); }
 
+/* Balloons share the illustrated panel. The image itself stays clear under them. */
 .dialogue-panel {
-  display: grid; justify-items: center; gap: var(--s4); inline-size: 100%;
+  position: relative; display: grid; isolation: isolate;
+  align-items: stretch; gap: 14px; padding: clamp(8px, 1.35vw, 18px); overflow: hidden;
+  inline-size: 100%; min-inline-size: 0; block-size: max(var(--beat-height), calc(var(--balloons-height, 0px) + 12rem)); grid-template-rows: auto minmax(0, 1fr);
+  background: var(--footer); border-radius: var(--radius);
 }
-.bubble-group { display: grid; gap: var(--s3); inline-size: min(100%, 44rem); }
-.bubble-group:empty { display: none; }
-.dialogue-panel > .speech-balloon { inline-size: min(100%, 31rem); }
+.dialogue-panel::before, .scene-vignette::before {
+  content: ""; position: absolute; z-index: -1; inset: -22px;
+  background: var(--scene-art) center / cover; filter: blur(24px); opacity: .58;
+}
+.bubble-group { display: grid; gap: 16px; inline-size: 100%; align-items: start; z-index: 1; }
 .speech {
-  position: relative; isolation: isolate; background: var(--speech-bubble); border: 1px solid var(--speech-border); border-radius: 18px;
-  padding: var(--s3) var(--s4); color: var(--speech-text); min-inline-size: 0;
-  font-size: calc(var(--type-body) * var(--text-scale)); line-height: 1.5;
+  position: relative; background: var(--speech-bubble); border: 1px solid var(--speech-border); border-radius: 16px;
+  padding: var(--s2) var(--s3); color: var(--speech-text); min-inline-size: 0;
+  font-size: calc(var(--type-body) * var(--text-scale)); line-height: 1.35;
 }
-.speech .block-label { display: block; color: var(--speech-text); margin-block-end: var(--s1); }
-.speech-balloon { translate: var(--bubble-shift-x, 0px) var(--rail-shift, 0px); }
-.speech-balloon[data-tail]::after {
-  content: ""; position: absolute; width: 12px; height: 12px; background: var(--speech-bubble);
-  border: solid var(--speech-border); border-width: 0 1px 1px 0; transform: rotate(45deg);
+.speech .block-label { display: block; color: var(--speech-text); margin-block-end: 2px; }
+.dialogue-panel .speech-balloon:only-child { inline-size: fit-content; max-inline-size: min(100%, 31rem); justify-self: center; }
+.dialogue-panel > .dialogue-art {
+  display: grid; min-block-size: 0; max-inline-size: none; align-self: stretch; inline-size: 100%;
 }
-.speech-balloon[data-tail=above]::after { left: calc(var(--tail-position) - 6px); bottom: -7px; }
-.speech-balloon[data-tail=below]::after { left: calc(var(--tail-position) - 6px); top: -7px; transform: rotate(225deg); }
-.speech-balloon[data-tail=left]::after { right: -7px; top: calc(var(--tail-position) - 6px); transform: rotate(-45deg); }
-.speech-balloon[data-tail=right]::after { left: -7px; top: calc(var(--tail-position) - 6px); transform: rotate(135deg); }
+.dialogue-art .art-visual, .dialogue-art picture { display: block; min-block-size: 0; block-size: 100%; }
+.dialogue-art img { inline-size: 100%; block-size: 100%; object-fit: contain; }
+.dialogue-panel[data-overlay] > .dialogue-art { position: absolute; inset: 0; }
+.dialogue-panel[data-overlay] > .bubble-group {
+  position: absolute; inset-inline-start: var(--bubble-left); inset-block-start: var(--bubble-top);
+  inline-size: var(--bubble-width);
+}
+.dialogue-tails { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; z-index: 2; pointer-events: none; }
+.dialogue-tails path { fill: var(--speech-bubble); stroke: var(--speech-border); stroke-width: 1; stroke-linejoin: round; }
+.scene-vignette {
+  position: relative; isolation: isolate; display: grid; grid-template-rows: minmax(0, 1fr) auto;
+  justify-self: center; inline-size: min(100%, 57rem); block-size: var(--beat-height);
+  gap: var(--s3); padding: clamp(8px, 1.35vw, 18px); overflow: hidden;
+  background: var(--footer); border-radius: var(--radius);
+}
+.scene-vignette > .art { min-block-size: 0; display: grid; }
+.scene-vignette .art-visual { block-size: 100%; min-block-size: 0; }
+.scene-vignette img { inline-size: 100%; block-size: 100%; object-fit: contain; }
+.scene-vignette .scene-copy { inline-size: 100%; }
+.scene-vignette .example {
+  padding: var(--s2) var(--s3); border: 0; border-inline-start: 3px solid var(--brand-gold);
+  background: var(--surface); border-radius: var(--radius);
+}
+
 
 .panel, .notes, .opener, .cover-copy { font-size: calc(var(--type-body) * var(--text-scale)); line-height: 1.55; }
 .panel p + p { margin-block-start: var(--s3); }
@@ -361,21 +395,9 @@ dialog::backdrop { background: var(--backdrop); }
 .release-progress { accent-color: var(--reading-progress); height: .5rem; width: min(7rem, 65%); }
 
 @media (min-width: 42rem) {
-  .dialogue-panel[data-paired] {
-    --paired-below: 1;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: start;
-  }
-  .dialogue-panel[data-paired][data-layout=portrait] {
-    max-inline-size: 44rem;
-    justify-self: center;
-  }
-  .dialogue-panel[data-paired] > .dialogue-art { grid-area: 1 / 1 / 2 / -1; }
-  .dialogue-panel[data-paired] > .speech-balloon { grid-area: 2 / 1; inline-size: 100%; }
-  .dialogue-panel[data-paired] > .bubble-group { grid-area: 2 / 2; inline-size: 100%; }
+  .bubble-group:has(> :nth-child(2)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .library-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cover { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
-  .bubble-group:has(> :nth-child(2)):not(:has(> :nth-child(3))) { grid-template-columns: 1fr 1fr; }
   body:not(.reading) .mast-inner { gap: var(--s4); }
 }
 @media (36rem < width < 64rem) and (orientation: portrait) {
@@ -385,8 +407,7 @@ dialog::backdrop { background: var(--backdrop); }
   .reading:not(.focus-reading) .reader:has(.page-blocks) { padding-block-end: calc(60px + var(--bottom)); }
   .page-blocks { row-gap: var(--s3); }
   .page-blocks, .cover, .dialogue-panel { --art-fit: max(14rem, calc((100svh - 16rem) * var(--art-ratio, 1))); }
-  .dialogue-panel:not([data-rail]) { --art-fit: max(14rem, calc((100svh - 24rem) * var(--art-ratio, 1))); }
-  .page-blocks > .art, .dialogue-panel > .dialogue-art, .cover-art { max-inline-size: min(100%, 42rem, var(--art-fit)); }
+  .page-blocks > .art, .cover-art { max-inline-size: min(100%, 42rem, var(--art-fit)); }
   .cover > .cover-art { max-inline-size: min(100%, 24rem, var(--art-fit)); }
   .page-blocks[data-split] {
     grid-template-columns: minmax(0, min(56%, 42rem, var(--art-fit))) minmax(0, 1fr);
@@ -402,24 +423,13 @@ dialog::backdrop { background: var(--backdrop); }
   .page-blocks[data-split] > :is(.scene-copy, .scene-lead) { inline-size: 100%; }
   .page-blocks[data-split] > .scene-copy, .page-blocks[data-split=lead] > .scene-lead { max-inline-size: 49ch; justify-self: start; }
   .page-blocks[data-split=lead] > .scene-lead { align-self: center; }
-  .dialogue-panel[data-paired] {
-    max-inline-size: clamp(35rem, var(--art-fit), 42rem);
-    grid-template-columns: minmax(0, calc(50% + clamp(-3rem, min(100%, var(--art-fit)) * var(--paired-offset, 0), 3rem))) minmax(0, 1fr);
-    justify-self: center;
+  .page-blocks[data-dialogue-copy] {
+    grid-template-columns: minmax(0, 2.1fr) minmax(15rem, 1fr); align-items: start;
   }
+  .page-blocks[data-dialogue-copy] > .scene-lead { grid-column: 1 / -1; }
+  .page-blocks[data-dialogue-copy] > .scene-copy { align-self: center; }
   .library-grid { max-inline-size: 62rem; margin-inline: auto; }
   .library-title { max-inline-size: 62rem; margin-inline: auto; }
-}
-@media (min-width: 68rem) {
-  .dialogue-panel[data-rail] {
-    --rail-active: 1;
-    grid-template-columns: minmax(0, 1fr) min(var(--portrait-width), var(--art-fit)) minmax(0, 1fr);
-    align-items: center;
-  }
-  .dialogue-panel[data-rail] > .dialogue-art { grid-area: 1 / 2; }
-  .dialogue-panel[data-rail=left] > :is(.speech-balloon, .bubble-group) { grid-area: 1 / 1; }
-  .dialogue-panel[data-rail=right] > :is(.speech-balloon, .bubble-group) { grid-area: 1 / 3; }
-  .dialogue-panel[data-rail] > .speech-balloon { inline-size: 100%; }
 }
 @media (max-width: 26rem) {
   body:not(.reading):has(#seriesBack:not([hidden])) .mast-inner { flex-wrap: wrap; }

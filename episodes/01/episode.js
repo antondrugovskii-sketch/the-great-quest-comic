@@ -681,8 +681,8 @@ window.questEpisodes["01"] = {
             "ru": "Подруга в жёлтом шарфе",
             "en": "Friend in the yellow scarf"
           },
-          "anchor": {"x": 0.42, "y": 0.64},
-          "below": true
+          "anchor": {"x": 0.35, "y": 0.635},
+          "tailBendX": 0.28
         },
         {
           "type": "list",

@@ -15,7 +15,7 @@
   let focusedReading = false;
   let size = 100;
   let prefetch;
-  const speechLayout = new ResizeObserver(() => positionTails());
+  let stopSpeechLayout;
   const save = (key, value) => {
     try { localStorage.setItem('great-quest:' + key, value); } catch {}
   };
@@ -148,13 +148,14 @@
     return frame;
   }
   function art(block, repeated = false) {
-    return artwork(asset(block.src), translated(block.alt), repeated ? 'art scene-context' : 'art', block.inset);
+    const source = asset(block.src);
+    return artwork(frames[source]?.reader ?? source, translated(block.alt), repeated ? 'art scene-context' : 'art', block.inset);
   }
   function load(id) {
     if (window.questEpisodes?.[id]) return Promise.resolve(window.questEpisodes[id]);
     if (!scripts.has(id)) {
       const script = el('script');
-      script.src = 'episodes/' + id + '/episode.js?v=25';
+      script.src = 'episodes/' + id + '/episode.js?v=26';
       scripts.set(id, new Promise((resolve, reject) => {
         script.onload = () => window.questEpisodes?.[id] ? resolve(window.questEpisodes[id]) : reject();
         script.onerror = reject;
@@ -251,7 +252,8 @@
       order = state.mode === 'flow' ? episode?.readingOrder : undefined;
       order ??= episode?.pageOrder ?? episode?.pages.map((_, index) => index + 1) ?? [];
       renderShell(available);
-      speechLayout.disconnect();
+      stopSpeechLayout?.();
+      stopSpeechLayout = undefined;
       if (episode) {
         render();
         requestAnimationFrame(prefetchNext);
@@ -605,11 +607,19 @@
     if (lead.childElementCount) body.prepend(lead);
     if (content !== body && content.childElementCount) body.append(content);
     if (contextFrame) body.append(contextFrame);
+    if (dialogue && content.childElementCount) body.dataset.dialogueCopy = '';
     const sceneArt = body.querySelector(':scope > .art');
     if (sceneArt) {
       body.style.setProperty('--art-ratio', sceneArt.style.getPropertyValue('--art-ratio'));
       if (content !== body && content.childElementCount) body.dataset.split = 'copy';
       else if (lead.childElementCount) body.dataset.split = 'lead';
+      if (ownArt && blocks.some(block => block.type === 'example')) {
+        const vignette = el('div', 'scene-vignette');
+        vignette.style.setProperty('--scene-art', `url("${sceneArt.querySelector('img').src}")`);
+        vignette.append(sceneArt, content);
+        body.append(vignette);
+        delete body.dataset.split;
+      }
     }
     const image = body.querySelector('img');
     if (image) {
@@ -629,12 +639,7 @@
       });
     }
     article.replaceChildren(heading, body);
-    if (dialogue) {
-      const visual = dialogue.querySelector('img');
-      speechLayout.observe(visual);
-      dialogue.querySelectorAll('.speech-balloon').forEach(bubble => speechLayout.observe(bubble));
-      positionTails();
-    }
+    if (dialogue) stopSpeechLayout = window.observeDialoguePanel(dialogue);
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
       body.animate?.([{opacity: .7}, {opacity: 1}], {duration: 150});
     }
@@ -643,80 +648,30 @@
     const panel = el('div', 'dialogue-panel');
     const frame = art(visual);
     frame.classList.add('dialogue-art');
-    panel.dataset.layout = frame.dataset.layout;
-    panel.style.setProperty('--art-ratio', frame.style.getPropertyValue('--art-ratio'));
-    const allBelow = lines.every(line => line.below);
-    if (!allBelow && lines.length === 2 &&
-        lines[1].anchor?.x - lines[0].anchor?.x >= .20) {
-      panel.dataset.paired = '';
-      panel.style.setProperty('--paired-offset', (lines[0].anchor.x + lines[1].anchor.x) / 2 - .5);
-    }
+    const clearTop = frames[asset(visual.src)]?.dialogueSpace;
+    if (clearTop) panel.dataset.clearTop = clearTop;
+    panel.style.setProperty('--scene-art', `url("${frame.querySelector('img').src}")`);
+    if (lines.length === 2 && lines[0].anchor?.x > lines[1].anchor?.x) panel.dataset.sequence = 'cross';
     const group = el('div', 'bubble-group');
-    panel.append(frame, group);
-    lines.forEach((line, index) => {
+    const tails = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    tails.classList.add('dialogue-tails');
+    tails.setAttribute('aria-hidden', 'true');
+    for (const line of lines) {
       const bubble = renderBlock(line, t);
       bubble.classList.add('speech-balloon');
-      const anchor = line.anchor;
-      if (anchor && [anchor.x, anchor.y].every(value => Number.isFinite(value) && value >= 0 && value <= 1)) {
-        bubble.dataset.x = anchor.x;
-        bubble.dataset.y = anchor.y;
+      const {x, y} = line.anchor || {};
+      if ([x, y].every(value => Number.isFinite(value) && value >= 0 && value <= 1)) {
+        bubble.dataset.x = x;
+        bubble.dataset.y = y;
+        if (Number.isFinite(line.tailBendX) && line.tailBendX >= 0 && line.tailBendX <= 1) {
+          bubble.dataset.tailBendX = line.tailBendX;
+          bubble.querySelector('.block-label')?.classList.add('visually-hidden');
+        }
       }
-      if (!allBelow && index === 0) {
-        bubble.dataset.edge = 'above';
-        panel.prepend(bubble);
-      } else {
-        bubble.dataset.edge = 'below';
-        group.append(bubble);
-      }
-      if (lines.length === 1 && !line.below && panel.dataset.layout === 'portrait' && anchor &&
-          (anchor.x > .68 || anchor.x < .32)) {
-        panel.dataset.rail = anchor.x > .55 ? 'right' : 'left';
-      }
-    });
+      group.append(bubble);
+    }
+    panel.append(group, frame, tails);
     return panel;
-  }
-  function positionTails() {
-    const panel = article.querySelector('.dialogue-panel');
-    const image = panel?.querySelector('img');
-    if (!image) return;
-    const artRect = image.getBoundingClientRect();
-    const layout = getComputedStyle(panel);
-    const side = layout.getPropertyValue('--rail-active').trim() && panel.dataset.rail;
-    const pairedBelow = layout.getPropertyValue('--paired-below').trim() === '1';
-    panel.querySelectorAll('.speech-balloon').forEach(bubble => {
-      bubble.removeAttribute('data-tail');
-      if (bubble.dataset.x === undefined || !artRect.width || !artRect.height) return;
-      const edge = pairedBelow ? 'below' : bubble.dataset.edge;
-      const targetX = artRect.left + Number(bubble.dataset.x) * artRect.width;
-      const targetY = artRect.top + Number(bubble.dataset.y) * artRect.height;
-      const box = bubble.getBoundingClientRect();
-      const priorShift = parseFloat(bubble.style.getPropertyValue('--rail-shift')) || 0;
-      const unshiftedTop = box.top - priorShift;
-      const top = side && box.height <= artRect.height
-        ? Math.max(artRect.top, Math.min(artRect.bottom - box.height, targetY - box.height / 2))
-        : unshiftedTop;
-      bubble.style.setProperty('--rail-shift', top - unshiftedTop + 'px');
-      const edgeInset = 21;
-      const previousX = parseFloat(bubble.style.getPropertyValue('--bubble-shift-x')) || 0;
-      const unshiftedLeft = box.left - previousX;
-      let left = unshiftedLeft;
-      // The top bubble has its own row, so align its tail without moving other replies.
-      if (!side && edge === 'above' && box.width < artRect.width) {
-        const minLeft = targetX - box.width + edgeInset + 1;
-        const maxLeft = targetX - edgeInset - 1;
-        const aligned = Math.max(minLeft, Math.min(maxLeft, unshiftedLeft));
-        left = Math.max(artRect.left, Math.min(artRect.right - box.width, aligned));
-      }
-      bubble.style.setProperty('--bubble-shift-x', left - unshiftedLeft + 'px');
-      const axis = side ? targetY - top : targetX - left;
-      const extent = side ? box.height : box.width;
-      // A short tail is only shown if its projection points at the speaker.
-      const nearSide = !side || (side === 'left' ? Number(bubble.dataset.x) < .32 : Number(bubble.dataset.x) > .68);
-      if (nearSide && axis >= edgeInset && axis <= extent - edgeInset) {
-        bubble.style.setProperty('--tail-position', axis + 'px');
-        bubble.dataset.tail = side || edge;
-      }
-    });
   }
   function renderBlock(block, t) {
     const text = translated(block.text);

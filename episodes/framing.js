@@ -2,19 +2,20 @@
 const questMobileWidths = [480, 800];
 window.questFrames = {
   'episodes/01/art/01-1.webp': {width: 1049, height: 1499, widths: questMobileWidths, layout: 'portrait', coverFocus: '50% 64%'},
-  'episodes/01/art/07-1.webp': {width: 1190, height: 1322, widths: questMobileWidths, layout: 'portrait'},
+  'episodes/01/art/07-1.webp': {width: 1190, height: 1322, widths: questMobileWidths, layout: 'portrait', dialogueSpace: 0.25},
   'episodes/01/art/08-1.webp': {width: 1250, height: 521, widths: questMobileWidths, layout: 'panorama'},
   'episodes/01/art/08-2.webp': {width: 1250, height: 521, widths: questMobileWidths, layout: 'panorama'},
-  'episodes/01/art/09-1.webp': {width: 1250, height: 1081, widths: questMobileWidths, layout: 'landscape'},
-  'episodes/01/art/10-1.webp': {width: 1250, height: 1112, widths: questMobileWidths, layout: 'landscape'},
-  'episodes/01/art/11-1.webp': {width: 1145, height: 1283, widths: questMobileWidths, layout: 'portrait'},
+  'episodes/01/art/09-1.webp': {width: 1250, height: 1081, widths: questMobileWidths, layout: 'landscape', dialogueSpace: 0.3},
+  'episodes/01/art/10-1.webp': {width: 1250, height: 1112, widths: questMobileWidths, layout: 'landscape', dialogueSpace: 0.22},
+  'episodes/01/art/11-1.webp': {width: 1145, height: 1283, widths: questMobileWidths, layout: 'portrait', dialogueSpace: 0.28},
   'episodes/01/art/12-1.webp': {width: 1250, height: 1214, widths: questMobileWidths, layout: 'multi-panel'},
-  'episodes/01/art/13-1.webp': {width: 1049, height: 1059, widths: questMobileWidths, layout: 'portrait'},
-  'episodes/01/art/14-1.webp': {width: 1145, height: 1342, widths: questMobileWidths, layout: 'portrait'},
+  'episodes/01/art/13-1.webp': {width: 1049, height: 1059, widths: questMobileWidths, layout: 'portrait', dialogueSpace: 0.3},
+  'episodes/01/art/14-1.webp': {width: 1145, height: 1342, widths: questMobileWidths, layout: 'portrait', dialogueSpace: 0.31},
   'episodes/01/art/15-1.webp': {
     width: 1086, height: 294, widths: questMobileWidths, layout: 'panorama',
-    mobile: {src: 'episodes/01/art/15-1-mobile.webp', width: 1000, height: 800}
+    reader: 'episodes/01/art/15-1-mobile.webp'
   },
+  'episodes/01/art/15-1-mobile.webp': {width: 1000, height: 800, layout: 'landscape'},
   'episodes/01/art/15-2.webp': {width: 1086, height: 294, widths: questMobileWidths, layout: 'panorama'},
   'episodes/01/art/15-3.webp': {width: 1086, height: 294, widths: questMobileWidths, layout: 'panorama'},
   'episodes/01/art/15-4.webp': {width: 1086, height: 294, widths: questMobileWidths, layout: 'panorama'},
