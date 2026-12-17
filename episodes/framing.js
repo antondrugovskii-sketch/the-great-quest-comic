@@ -2,7 +2,7 @@
 const questMobileWidths = [480, 800];
 window.questFrames = {
   'episodes/01/art/01-1.webp': {width: 1049, height: 1499, widths: questMobileWidths, layout: 'portrait', coverFocus: '50% 64%'},
-  'episodes/01/art/07-1.webp': {width: 1190, height: 1322, widths: questMobileWidths, layout: 'portrait', dialogueSpace: 0.25, dialogueSide: {edge: 'left', x: 0.50, y: 0.39}},
+  'episodes/01/art/07-1.webp': {width: 1190, height: 1322, widths: questMobileWidths, layout: 'portrait', dialogueSpace: 0.25, dialogueSide: {edge: 'left'}},
   'episodes/01/art/08-1.webp': {width: 1250, height: 521, widths: questMobileWidths, layout: 'panorama', dialogueSide: {edge: 'below'}},
   'episodes/01/art/08-2.webp': {width: 1250, height: 521, widths: questMobileWidths, layout: 'panorama', dialogueSide: {edge: 'below'}, copyAspect: 2},
   'episodes/01/art/09-1.webp': {width: 1250, height: 1081, widths: questMobileWidths, layout: 'landscape', dialogueSpace: 0.3, dialogueSide: {edge: 'both', anchors: [{edge: 'left', x: 0.18, y: 0.54}, {edge: 'right', x: 0.865, y: 0.52}]}},

@@ -607,7 +607,10 @@
     if (lead.childElementCount) body.prepend(lead);
     if (content !== body && content.childElementCount) body.append(content);
     if (contextFrame) body.append(contextFrame);
-    if (dialogue && content.childElementCount) body.dataset.dialogueCopy = '';
+    if (dialogue && content.childElementCount) {
+      if (dialogue.dataset.sideLayout === 'left') dialogue.querySelector('.bubble-group').append(content);
+      else body.dataset.dialogueCopy = '';
+    }
     const sceneArt = body.querySelector(':scope > .art');
     if (sceneArt) {
       body.style.setProperty('--art-ratio', sceneArt.style.getPropertyValue('--art-ratio'));

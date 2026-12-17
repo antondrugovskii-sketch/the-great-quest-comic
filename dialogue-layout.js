@@ -4,7 +4,7 @@
     if (!image?.naturalWidth) return;
     const group = panel.querySelector('.bubble-group');
     const outer = panel.getBoundingClientRect();
-    const balloons = [...group.children];
+    const balloons = [...group.querySelectorAll(':scope > .speech-balloon')];
     const layout = getComputedStyle(panel);
     const side = layout.getPropertyValue('--speech-on-side').trim() === 'yes';
     const fillWidth = layout.getPropertyValue('--speech-fill-width').trim() === 'yes';
