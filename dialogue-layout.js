@@ -40,7 +40,7 @@
       const margin = directBalloons.size ? 12 : 28;
       if (group.offsetHeight + margin > clear) delete panel.dataset.overlay;
     }
-    panel.style.setProperty('--balloons-height', (side || panel.hasAttribute('data-overlay') ? 0 : group.offsetHeight) + 'px');
+    panel.style.setProperty('--balloons-height', (panel.hasAttribute('data-overlay') ? 0 : group.offsetHeight) + 'px');
     const {width, height, left, top} = fit();
     const tails = panel.querySelector('.dialogue-tails');
     tails.replaceChildren();
