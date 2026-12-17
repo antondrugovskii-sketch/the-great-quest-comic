@@ -429,14 +429,14 @@
       numeral.setAttribute('aria-hidden', 'true');
       const name = release ? translated(release.title) : planned[number - 1];
       const body = el('div', 'episode-info');
-      const title = el('h2', '', name || t.untitledEpisode(number));
+      const captionTitle = el('h2', '', name || t.untitledEpisode(number));
       if (release) {
         const caption = el('div', 'release-heading');
-        caption.append(numeral, title);
+        caption.append(numeral, captionTitle);
         body.append(caption);
         item.append(body);
       } else {
-        body.append(title);
+        body.append(captionTitle);
         item.append(numeral, body);
       }
       if (release) {
@@ -445,9 +445,23 @@
         const lastPart = Number(saved('last-part:' + release.id)) || 1;
         const enter = (page, part = 1) => current({id:release.id,seriesId:null,mode:'flow',page,part});
         const cover = release.cover;
-        if (cover) item.prepend(artwork(cover.src, translated(cover.alt) || '', 'release-cover'));
-        const description = translated(release.description);
-        if (description) body.append(el('p', 'release-description', description));
+        if (cover) {
+          const coverLink = goLink('', 'index.html' + route(release.id, state.lang, last || 1, 'flow', last ? lastPart : 1), 'release-cover-link');
+          coverLink.setAttribute('aria-label', (last ? t.resume : t.start) + ' · ' + captionTitle.textContent);
+          coverLink.append(artwork(cover.src, translated(cover.alt) || '', 'release-cover'));
+          coverLink.addEventListener('click', event => {
+            if (event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+            event.preventDefault();
+            enter(last || null, last ? lastPart : 1);
+          });
+          item.prepend(coverLink);
+        }
+        const description = translated(release.summary || release.description);
+        if (description) {
+          const descriptionBlock = el('p', 'release-description', description);
+          descriptionBlock.classList.toggle('release-description--summary', !!release.summary);
+          body.append(descriptionBlock);
+        }
         if (last) {
           load(release.id).then(data => {
             const pages = data.readingOrder || data.pageOrder || data.pages.map((_, index) => index + 1);

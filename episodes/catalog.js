@@ -51,7 +51,7 @@ window.questCatalog = [
         },
         cover: {src: 'episodes/01/art/01-1.webp', alt: {ru: 'Друзья у витрины с сокровищами', en: 'Friends at a shop window full of treasure'}},
         printSize: [1232, 1772],
-        printRevision: 5,
+        printRevision: 6,
         downloads: {ru: 'The-Great-Quest-RU.pdf', en: 'The-Great-Quest-EN.pdf'}
       },
       {
@@ -60,6 +60,10 @@ window.questCatalog = [
         "title": {
           "ru": "Бог в нашем районе",
           "en": "God in Our Neighborhood"
+        },
+        "summary": {
+          "ru": "Миша учится говорить правду и ищет ответ на вопрос, как узнать Бога.",
+          "en": "Misha learns to speak the truth and wonders how to get to know God."
         },
         "description": {
           "ru": "На скейт-площадке Миша пытается предупредить того, кто не может его понять. Позже, в школе, ему самому предстоит сказать то, что страшно произнести. За один день у друзей возникает вопрос. Как узнать Бога, если Он кажется далёким? История, отрывки из Евангелия и шаг на неделю для самостоятельного чтения и разговора с друзьями, семьёй или группой.",
@@ -76,7 +80,7 @@ window.questCatalog = [
           1232,
           1772
         ],
-        "printRevision": 4,
+        "printRevision": 5,
         "downloads": {
           "ru": "The-Great-Quest-02-RU.pdf",
           "en": "The-Great-Quest-02-EN.pdf"
@@ -135,6 +139,10 @@ window.questCatalog = [
     "ru": "Ученики в мегаполисе",
     "en": "Disciples in the City"
   },
+  "summary": {
+    "ru": "Когда ребята смеются над одноклассником, Миша решает, как за него постоять.",
+    "en": "When the others mock a classmate, Misha must decide how to stand up for him."
+  },
   "description": {
     "ru": "У скейт-площадки Миша замечает подростка, который держится в стороне. На следующий день в столовой ему придётся решить, как отреагировать, когда остальные начнут над ним смеяться. История о том, как выглядит ученичество в обычный день, с отрывками из Библии, вопросом для разговора и шагом на неделю.",
     "en": "At the skatepark, Misha notices a teen keeping to himself. At lunch the next day, Misha has to decide what to do when others start laughing at him. A story about following Jesus in everyday life, with Bible readings, a question to talk about, and a step for the week."
@@ -143,7 +151,7 @@ window.questCatalog = [
     1232,
     1772
   ],
-  "printRevision": 1,
+  "printRevision": 2,
   "downloads": {
     "ru": "The-Great-Quest-03-RU.pdf",
     "en": "The-Great-Quest-03-EN.pdf"
@@ -175,11 +183,15 @@ window.questCatalog = [
     "ru": "Друзья идут на встречу, где собирались вместе читать Библию, но телефон перестаёт загружать карту. Пока они ищут дорогу, выясняется, что и в разговоре легко принять первую догадку за правду. История о том, как проверять услышанное по Писанию и выбирать следующий шаг.",
     "en": "The friends are on their way to read the Bible together when their phone stops loading the map. As they look for the right way, they discover how easy it is to take a first guess for the truth. A story about checking what we hear against Scripture and choosing what to do next."
   },
+  "summary": {
+    "ru": "У друзей пропадает карта, и они учатся проверять свои догадки по Писанию.",
+    "en": "The friends lose their map and learn to check their assumptions against Scripture."
+  },
   "printSize": [
     1232,
     1772
   ],
-  "printRevision": 1,
+  "printRevision": 2,
   "downloads": {
     "ru": "The-Great-Quest-04-RU.pdf",
     "en": "The-Great-Quest-04-EN.pdf"
@@ -207,6 +219,10 @@ window.questCatalog = [
     "ru": "Сигнал потерян",
     "en": "Signal Lost"
   },
+  "summary": {
+    "ru": "Общий школьный макет подписан одним именем. Друзьям предстоит поговорить начистоту.",
+    "en": "Their school project bears just one name. The friends need to talk honestly."
+  },
   "description": {
     "ru": "На школьной выставке общий макет неожиданно оказывается подписан именем одного человека. Пока друзья выясняют, что произошло, им становится ясно, почему после ошибки так тянет спрятаться. История о честности, ответственности и надежде, которую даёт Иисус.",
     "en": "At the school exhibition, a model four friends built together is listed under just one name. As they work out what happened, they discover why hiding can feel easier than admitting what we’ve done. A story about honesty, responsibility, and the hope Jesus gives."
@@ -215,7 +231,7 @@ window.questCatalog = [
     1232,
     1772
   ],
-  "printRevision": 1,
+  "printRevision": 2,
   "downloads": {
     "ru": "The-Great-Quest-05-RU.pdf",
     "en": "The-Great-Quest-05-EN.pdf"
