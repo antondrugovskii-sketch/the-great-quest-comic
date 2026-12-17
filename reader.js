@@ -155,7 +155,7 @@
     if (window.questEpisodes?.[id]) return Promise.resolve(window.questEpisodes[id]);
     if (!scripts.has(id)) {
       const script = el('script');
-      script.src = 'episodes/' + id + '/episode.js?v=26';
+      script.src = 'episodes/' + id + '/episode.js?v=27';
       scripts.set(id, new Promise((resolve, reject) => {
         script.onload = () => window.questEpisodes?.[id] ? resolve(window.questEpisodes[id]) : reject();
         script.onerror = reject;
@@ -665,7 +665,6 @@
         bubble.dataset.y = y;
         if (Number.isFinite(line.tailBendX) && line.tailBendX >= 0 && line.tailBendX <= 1) {
           bubble.dataset.tailBendX = line.tailBendX;
-          bubble.querySelector('.block-label')?.classList.add('visually-hidden');
         }
       }
       group.append(bubble);

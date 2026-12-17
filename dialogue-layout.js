@@ -4,6 +4,15 @@
     if (!image?.naturalWidth) return;
     const group = panel.querySelector('.bubble-group');
     const outer = panel.getBoundingClientRect();
+    const balloons = [...group.children];
+    // A direct tail from the first balloon could cut through the second in a stack.
+    const stacked = balloons.length > 1 && getComputedStyle(group).gridTemplateColumns.split(' ').length === 1;
+    const directBalloons = new Set(balloons.filter((bubble, index) =>
+      bubble.hasAttribute('data-tail-bend-x') && !(stacked && index < balloons.length - 1)
+    ));
+    for (const bubble of balloons) {
+      bubble.querySelector('.block-label')?.classList.toggle('visually-hidden', directBalloons.has(bubble));
+    }
     const fit = () => {
       const box = image.getBoundingClientRect();
       // Project onto the visible artwork inside the image element's contain box.
@@ -23,37 +32,40 @@
       panel.style.setProperty('--bubble-top', full.top + 8 + 'px');
       panel.style.setProperty('--bubble-width', bubbleWidth + 'px');
       const clear = full.height * Number(panel.dataset.clearTop);
-      const margin = group.querySelector('[data-tail-bend-x]') ? 12 : 28;
+      const margin = directBalloons.size ? 12 : 28;
       if (group.offsetHeight + margin > clear) delete panel.dataset.overlay;
     }
     panel.style.setProperty('--balloons-height', (panel.hasAttribute('data-overlay') ? 0 : group.offsetHeight) + 'px');
     const {width, height, left, top} = fit();
     const tails = panel.querySelector('.dialogue-tails');
     tails.replaceChildren();
-    panel.querySelectorAll('.speech-balloon[data-x]').forEach(bubble => {
+    for (const bubble of balloons) {
+      if (!bubble.hasAttribute('data-x')) continue;
       const rect = bubble.getBoundingClientRect();
       const targetX = left + width * Number(bubble.dataset.x);
       const targetY = top + height * Number(bubble.dataset.y);
-      const bendX = bubble.dataset.tailBendX;
+      const bendX = directBalloons.has(bubble) ? bubble.dataset.tailBendX : undefined;
       const baseX = bendX === undefined ? targetX : left + width * Number(bendX);
       const x = Math.max(rect.left - outer.left + 16, Math.min(baseX, rect.right - outer.left - 16));
       const y = rect.bottom - outer.top - 1;
       const dx = targetX - x;
       const dy = targetY - y;
       const length = Math.hypot(dx, dy) || 1;
-      const reach = Math.min(19, Math.max(7, panel.hasAttribute('data-overlay') ? targetY - y : top - y));
+      const maxReach = stacked && bubble.nextElementSibling ? 12 : 19;
+      const reach = Math.min(maxReach, Math.max(7, panel.hasAttribute('data-overlay') ? targetY - y : top - y));
       const tipX = x + dx * reach / length;
       const tipY = y + dy * reach / length;
       const tail = document.createElementNS('http://www.w3.org/2000/svg', 'path');
       if (bendX !== undefined && dy > 10) {
         const bendY = y + dy * .7;
-        tail.setAttribute('d', `M ${x - 8} ${y} C ${x - 8} ${bendY} ${targetX - 16} ${targetY - 19} ${targetX} ${targetY} C ${targetX - 7} ${targetY - 22} ${x + 8} ${bendY} ${x + 8} ${y}`);
+        const approachX = targetX - Math.sign(dx) * 12;
+        tail.setAttribute('d', `M ${x - 8} ${y} C ${x - 8} ${bendY} ${approachX - 4} ${targetY - 19} ${targetX} ${targetY} C ${approachX + 4} ${targetY - 22} ${x + 8} ${bendY} ${x + 8} ${y}`);
       } else {
         tail.setAttribute('d', `M ${x - 7} ${y} L ${tipX} ${tipY} L ${x + 7} ${y}`);
       }
       tails.append(tail);
       bubble.dataset.tail = 'above';
-    });
+    }
   }
   function observeDialoguePanel(panel) {
     const image = panel.querySelector('img');
