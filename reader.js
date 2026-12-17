@@ -16,6 +16,7 @@
   let size = 100;
   let prefetch;
   let stopSpeechLayout;
+  let stopPrintLayout;
   const save = (key, value) => {
     try { localStorage.setItem('great-quest:' + key, value); } catch {}
   };
@@ -271,6 +272,8 @@
       renderShell(available);
       stopSpeechLayout?.();
       stopSpeechLayout = undefined;
+      stopPrintLayout?.();
+      stopPrintLayout = undefined;
       if (episode) {
         render();
         requestAnimationFrame(prefetchNext);
@@ -527,6 +530,29 @@
     }
     article.append(el('h2', 'series-list-title', t.episodes), list);
   }
+  function observePrintFit(frame, image, heading, tools) {
+    const dock = $('dock');
+    const viewport = window.visualViewport;
+    const fit = () => {
+      if (!image.naturalHeight || (viewport && viewport.scale !== 1)) return;
+      const bottom = dock.offsetHeight ? dock.getBoundingClientRect().top : window.innerHeight;
+      const room = Math.min(bottom, viewport?.height ?? bottom) - frame.getBoundingClientRect().top - scrollY - 8;
+      const width = Math.floor(Math.max(128, room) * image.naturalWidth / image.naturalHeight);
+      frame.style.setProperty('--measured-print-width', width + 'px');
+    };
+    const observer = new ResizeObserver(fit);
+    for (const element of [heading, tools, dock, $('readerTools'), document.querySelector('.masthead')]) observer.observe(element);
+    image.addEventListener('load', fit);
+    window.addEventListener('resize', fit);
+    viewport?.addEventListener('resize', fit);
+    fit();
+    return () => {
+      observer.disconnect();
+      image.removeEventListener('load', fit);
+      window.removeEventListener('resize', fit);
+      viewport?.removeEventListener('resize', fit);
+    };
+  }
   function render() {
     const t = ui();
     const page = episode.pages[state.page - 1];
@@ -598,6 +624,7 @@
       frame.append(image);
       adjust(0);
       article.replaceChildren(heading, tools, frame);
+      stopPrintLayout = observePrintFit(frame, image, heading, tools);
       return;
     }
     const first = page.blocks[0];
