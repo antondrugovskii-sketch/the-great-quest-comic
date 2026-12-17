@@ -150,11 +150,27 @@
     const list = el('div', 'library-grid');
     for (const series of catalog) {
       const section = el('section', 'library-series');
+      if (series.cover) {
+        const image = el('img', 'series-art');
+        image.src = series.cover.src;
+        image.alt = translated(series.cover.alt) || '';
+        image.decoding = 'async';
+        section.append(image);
+      }
+      section.classList.toggle('library-series--upcoming', !series.episodes.length);
       const header = el('header', 'series-head');
-      header.append(el('h2', '', translated(series.title)), el('p', 'series-count', t.count(series.count)));
+      header.append(el('p', 'series-count', t.count(series.count)), el('h2', '', translated(series.title)));
       if (series.description) header.append(el('p', 'series-description', translated(series.description)));
       section.append(header);
-      if (!series.episodes.length) section.append(el('p', 'series-coming', t.coming));
+      if (!series.episodes.length) {
+        const body = el('div', 'release-body upcoming-body');
+        if (series.upcoming) {
+          body.append(el('p', 'eyebrow', t.episode(series.upcoming.number, series.count)),
+            el('h3', '', translated(series.upcoming.title)));
+        }
+        body.append(el('p', 'series-coming', t.coming));
+        section.append(body);
+      }
       for (const release of series.episodes) {
         const card = el('div', 'release-card');
         if (release.cover) {
