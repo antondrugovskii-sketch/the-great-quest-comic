@@ -218,11 +218,20 @@ window.questEpisodes["04"] = {
       },
       "blocks": [
         {
+          "id": "E04-C01",
+          "type": "art",
+          "src": "art/E04-C01.webp",
+          "alt": {
+            "ru": "Иллюстрация с обложки выпуска.",
+            "en": "The episode’s cover illustration."
+          }
+        },
+        {
           "id": "E04-F04-synopsis",
           "type": "caption",
           "text": {
-            "ru": "Друзья идут на встречу, где собирались вместе читать Библию, но телефон перестаёт загружать карту. Пока они ищут дорогу, выясняется, что и в разговоре легко принять первую догадку за правду. История о том, как проверять услышанное по Писанию и выбирать следующий шаг.",
-            "en": "The friends are on their way to read the Bible together when their phone stops loading the map. As they look for the right way, they discover how easy it is to take a first guess for the truth. A story about checking what we hear against Scripture and choosing what to do next."
+            "ru": "По дороге на встречу у друзей перестаёт работать карта на телефоне. Пока они ищут дорогу, им предстоит разобраться, как проверить то, что они слышат.",
+            "en": "On their way to meet up, the friends lose access to the map on their phone. As they look for the right way, they ask how to check what they hear."
           }
         },
         {

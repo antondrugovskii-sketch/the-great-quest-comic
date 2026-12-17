@@ -173,7 +173,7 @@
     if (window.questEpisodes?.[id]) return Promise.resolve(window.questEpisodes[id]);
     if (!scripts.has(id)) {
       const script = el('script');
-      script.src = 'episodes/' + id + '/episode.js?v=' + (id === '01' ? '29' : '28');
+      script.src = 'episodes/' + id + '/episode.js?v=' + (id === '01' ? '29' : '30');
       scripts.set(id, new Promise((resolve, reject) => {
         script.onload = () => window.questEpisodes?.[id] ? resolve(window.questEpisodes[id]) : reject();
         script.onerror = reject;
@@ -664,12 +664,13 @@
     const lead = el('div', 'scene-lead');
     const firstBlock = cuts[state.part - 2] ?? 0;
     const blocks = blocksForPart(state.page, state.part);
+    const artBlocks = blocks.filter(block => block.type === 'art');
     let content = body;
     let ownArt;
     let dialogue;
     let contextFrame;
-    if (screens > 1 || blocks.some(block => block.type === 'speech')) {
-      ownArt = blocks.find(block => block.type === 'art');
+    if (artBlocks.length <= 1 && (artBlocks.length === 1 || screens > 1 || blocks.some(block => block.type === 'speech'))) {
+      ownArt = artBlocks[0];
       const visual = ownArt || page.blocks.slice(0, firstBlock).findLast(block => block.type === 'art') ||
         page.blocks.find(block => block.type === 'art');
       const lines = blocks.filter(block => block.type === 'speech');
@@ -689,7 +690,7 @@
       if (block === ownArt || (dialogue && block.type === 'speech')) return;
       const node = renderBlock(block, t);
       const beforeArt = (index < visualIndex && ['place', 'caption'].includes(block.type)) ||
-        (ownArt && isIntroduction && block.type === 'caption');
+        (ownArt && isIntroduction && state.id === '01' && block.type === 'caption');
       if (node) (beforeArt ? lead : content).append(node);
     });
     if (lead.childElementCount) body.prepend(lead);
@@ -710,6 +711,7 @@
           body.style.setProperty('--copy-aspect', copyAspect);
         }
       } else if (lead.childElementCount) body.dataset.split = 'lead';
+      else if (ownArt) body.dataset.artOnly = '';
       if (ownArt && blocks.some(block => block.type === 'example')) {
         const vignette = el('div', 'scene-vignette');
         setSceneBackdrop(vignette, sceneArt.querySelector('img'));
@@ -748,6 +750,10 @@
     const framing = frames[asset(visual.src)];
     if (framing?.dialogueSpace) panel.dataset.clearTop = framing.dialogueSpace;
     if (framing?.dialogueSide) panel.dataset.sideLayout = framing.dialogueSide.edge || 'right';
+    if (framing?.dialogueSide?.edge === 'right' && state.id !== '01' && lines.length === 1) {
+      panel.dataset.artPriority = '';
+      panel.style.setProperty('--art-ratio', frame.style.getPropertyValue('--art-ratio') || 1);
+    }
     if (lines.length === 1 && framing?.dialogueMobile) {
       panel.dataset.mobileBalloon = framing.dialogueMobile.join(',');
       if (framing.dialogueDesktop) panel.dataset.desktopBalloon = framing.dialogueDesktop.join(',');

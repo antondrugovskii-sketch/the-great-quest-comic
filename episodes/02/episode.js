@@ -215,10 +215,19 @@ window.questEpisodes["02"] = {
       },
       "blocks": [
         {
+          "id": "E02-C01",
+          "type": "art",
+          "src": "art/E02-C01.webp",
+          "alt": {
+            "ru": "Иллюстрация с обложки выпуска.",
+            "en": "The episode’s cover illustration."
+          }
+        },
+        {
           "type": "caption",
           "text": {
-            "ru": "На скейт-площадке Миша пытается предупредить того, кто не может его понять. Позже, в школе, ему самому предстоит сказать то, что страшно произнести. За один день у друзей возникает вопрос. Как узнать Бога, если Он кажется далёким? История, отрывки из Евангелия и шаг на неделю для самостоятельного чтения и разговора с друзьями, семьёй или группой.",
-            "en": "At the skatepark, Misha tries to warn someone who can’t understand him. Later, at school, he has to say something he’s afraid to admit. Over the course of one day, the friends begin to wonder how they can get to know God when He seems far away. Includes Gospel readings and a step for the week, whether you’re reading on your own or talking with friends, family, or a group."
+            "ru": "На скейт-площадке Миша пытается предупредить об опасности. Позже ему самому придётся сказать то, что страшно произнести. Как узнать Бога, если Он кажется далёким?",
+            "en": "At the skatepark, Misha tries to warn someone about danger. Later he has to say something he’s afraid to admit. How can you get to know God when He seems far away?"
           }
         },
         {

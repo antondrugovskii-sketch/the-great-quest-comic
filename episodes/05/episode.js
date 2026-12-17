@@ -60,7 +60,7 @@ window.questEpisodes["05"] = {
       2
     ],
     "11": [
-      1
+      2
     ],
     "12": [
       2,
@@ -233,11 +233,20 @@ window.questEpisodes["05"] = {
       },
       "blocks": [
         {
+          "id": "E05-C01",
+          "type": "art",
+          "src": "art/E05-C01.webp",
+          "alt": {
+            "ru": "Иллюстрация с обложки выпуска.",
+            "en": "The episode’s cover illustration."
+          }
+        },
+        {
           "id": "E05-F04-synopsis",
           "type": "caption",
           "text": {
-            "ru": "На школьной выставке общий макет неожиданно оказывается подписан именем одного человека. Пока друзья выясняют, что произошло, им становится ясно, почему после ошибки так тянет спрятаться. История о честности, ответственности и надежде, которую даёт Иисус.",
-            "en": "At the school exhibition, a model four friends built together is listed under just one name. As they work out what happened, they discover why hiding can feel easier than admitting what we’ve done. A story about honesty, responsibility, and the hope Jesus gives."
+            "ru": "На школьной выставке общий макет подписан именем одного человека. Друзьям предстоит поговорить о случившемся и решить, как исправить ошибку.",
+            "en": "At the school exhibition, a model four friends made together is listed under one name. They have to talk about what happened and decide how to put it right."
           }
         },
         {
@@ -578,6 +587,15 @@ window.questEpisodes["05"] = {
         "en": "en/11.webp"
       },
       "blocks": [
+        {
+          "id": "E05-P05-03-art",
+          "type": "art",
+          "src": "art/E05-P05-03-art.webp",
+          "alt": {
+            "ru": "Друзья у остановки читают из раскрытой Библии.",
+            "en": "The friends read from an open Bible at the bus stop."
+          }
+        },
         {
           "id": "E05-P05-03",
           "type": "scripture",

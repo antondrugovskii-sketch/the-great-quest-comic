@@ -222,11 +222,20 @@ window.questEpisodes["03"] = {
       },
       "blocks": [
         {
+          "id": "E03-C01",
+          "type": "art",
+          "src": "art/E03-C01.webp",
+          "alt": {
+            "ru": "Иллюстрация с обложки выпуска.",
+            "en": "The episode’s cover illustration."
+          }
+        },
+        {
           "id": "E03-F04-synopsis",
           "type": "caption",
           "text": {
-            "ru": "У скейт-площадки Миша замечает подростка, который держится в стороне. На следующий день в столовой ему придётся решить, как отреагировать, когда остальные начнут над ним смеяться. История о том, как выглядит ученичество в обычный день, с отрывками из Библии, вопросом для разговора и шагом на неделю.",
-            "en": "At the skatepark, Misha notices a teen keeping to himself. At lunch the next day, Misha has to decide what to do when others start laughing at him. A story about following Jesus in everyday life, with Bible readings, a question to talk about, and a step for the week."
+            "ru": "Миша замечает у скейт-площадки подростка, который держится в стороне. На следующий день в столовой ему предстоит решить, что делать, когда над этим парнем начнут смеяться.",
+            "en": "At the skatepark, Misha notices a teen keeping to himself. At lunch the next day, he has to decide what to do when others start laughing at the boy."
           }
         },
         {
