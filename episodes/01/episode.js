@@ -263,7 +263,7 @@ window.questEpisodes["01"] = {
             "en": "Misha, zoning out again? Looking for something important, or just scrolling because you’re bored?"
           },
           "speaker": "friend",
-          "anchor": {"x": 0.55, "y": 0.4}
+          "anchor": {"x": 0.55, "y": 0.43}
         },
         {
           "type": "question",
@@ -299,7 +299,7 @@ window.questEpisodes["01"] = {
             "en": "Are we just random pixels? Does anyone care about us?"
           },
           "speaker": "misha",
-          "anchor": {"x": 0.44, "y": 0.16}
+          "anchor": {"x": 0.45, "y": 0.19}
         },
         {
           "type": "art",
@@ -316,7 +316,7 @@ window.questEpisodes["01"] = {
             "en": "Are we here for a reason? What does the Bible say?"
           },
           "speaker": "friend",
-          "anchor": {"x": 0.74, "y": 0.42}
+          "anchor": {"x": 0.74, "y": 0.51}
         },
         {
           "type": "speech",
@@ -325,7 +325,7 @@ window.questEpisodes["01"] = {
             "en": "So God chose this time for me to be alive, so I could seek Him?"
           },
           "speaker": "misha",
-          "anchor": {"x": 0.25, "y": 0.34}
+          "anchor": {"x": 0.28, "y": 0.43}
         },
         {
           "type": "scripture",
@@ -372,7 +372,7 @@ window.questEpisodes["01"] = {
             "en": "Have you been seeking Him with all your heart? Remember how you trained for that esports tournament: every day, without giving up?"
           },
           "speaker": "friend",
-          "anchor": {"x": 0.18, "y": 0.49}
+          "anchor": {"x": 0.22, "y": 0.54}
         },
         {
           "type": "speech",
@@ -381,7 +381,7 @@ window.questEpisodes["01"] = {
             "en": "I trained every day. But I only sought God now and then…"
           },
           "speaker": "misha",
-          "anchor": {"x": 0.8, "y": 0.46}
+          "anchor": {"x": 0.8, "y": 0.51}
         },
         {
           "type": "scripture",
@@ -435,7 +435,7 @@ window.questEpisodes["01"] = {
             "en": "See? You asked for help — and received it. If you want to find God, start talking to Him. That is prayer."
           },
           "speaker": "friend",
-          "anchor": {"x": 0.13, "y": 0.45}
+          "anchor": {"x": 0.14, "y": 0.48}
         },
         {
           "type": "scripture",
@@ -496,7 +496,7 @@ window.questEpisodes["01"] = {
             "en": "I want to find out for myself: read the Bible and check what it says."
           },
           "speaker": "misha",
-          "anchor": {"x": 0.42, "y": 0.6}
+          "anchor": {"x": 0.43, "y": 0.64}
         },
         {
           "type": "speech",
@@ -505,7 +505,7 @@ window.questEpisodes["01"] = {
             "en": "Remember the Bereans? Why did they check what they heard against the Scriptures every day?"
           },
           "speaker": "friend",
-          "anchor": {"x": 0.76, "y": 0.61}
+          "anchor": {"x": 0.73, "y": 0.65}
         },
         {
           "type": "scripture",
@@ -552,7 +552,7 @@ window.questEpisodes["01"] = {
             "en": "If we don’t just follow the crowd, how do we know which way is right?"
           },
           "speaker": "friend",
-          "anchor": {"x": 0.76, "y": 0.74},
+          "anchor": {"x": 0.74, "y": 0.71},
           "below": true
         },
         {
@@ -614,7 +614,7 @@ window.questEpisodes["01"] = {
             "en": "How great would a treasure have to be for me to give up everything for it with joy?"
           },
           "speaker": "misha",
-          "anchor": {"x": 0.39, "y": 0.59}
+          "anchor": {"x": 0.35, "y": 0.65}
         },
         {
           "type": "speech",
@@ -623,7 +623,7 @@ window.questEpisodes["01"] = {
             "en": "What have you given up your time or sleep for? What matters most to you?"
           },
           "speaker": "friend",
-          "anchor": {"x": 0.59, "y": 0.51}
+          "anchor": {"x": 0.62, "y": 0.53}
         },
         {
           "type": "scripture",
@@ -681,7 +681,7 @@ window.questEpisodes["01"] = {
             "ru": "Подруга в жёлтом шарфе",
             "en": "Friend in the yellow scarf"
           },
-          "anchor": {"x": 0.41, "y": 0.62},
+          "anchor": {"x": 0.42, "y": 0.64},
           "below": true
         },
         {

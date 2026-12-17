@@ -283,6 +283,18 @@ dialog::backdrop { background: #121b2caa; }
 .release-progress { accent-color: #8a661c; height: .5rem; width: min(7rem, 65%); }
 
 @media (min-width: 42rem) {
+  .dialogue-panel[data-paired] {
+    --paired-below: 1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+  .dialogue-panel[data-paired][data-layout=portrait] {
+    max-inline-size: 44rem;
+    justify-self: center;
+  }
+  .dialogue-panel[data-paired] > .dialogue-art { grid-area: 1 / 1 / 2 / -1; }
+  .dialogue-panel[data-paired] > .speech-balloon { grid-area: 2 / 1; inline-size: 100%; }
+  .dialogue-panel[data-paired] > .bubble-group { grid-area: 2 / 2; inline-size: 100%; }
   .library-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cover { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
   .bubble-group:has(> :nth-child(2)):not(:has(> :nth-child(3))) { grid-template-columns: 1fr 1fr; }

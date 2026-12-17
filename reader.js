@@ -112,7 +112,7 @@
     if (window.questEpisodes?.[id]) return Promise.resolve(window.questEpisodes[id]);
     if (!scripts.has(id)) {
       const script = el('script');
-      script.src = 'episodes/' + id + '/episode.js?v=20';
+      script.src = 'episodes/' + id + '/episode.js?v=23';
       scripts.set(id, new Promise((resolve, reject) => {
         script.onload = () => window.questEpisodes?.[id] ? resolve(window.questEpisodes[id]) : reject();
         script.onerror = reject;
@@ -582,8 +582,11 @@
     const frame = art(visual.src, translated(visual.alt));
     frame.classList.add('dialogue-art');
     panel.dataset.layout = frame.dataset.layout;
-    const allBelow = lines.every(line => line.below) ||
-      (lines.length === 2 && lines[0].anchor?.x < lines[1].anchor?.x);
+    const allBelow = lines.every(line => line.below);
+    if (!allBelow && lines.length === 2 &&
+        lines[1].anchor?.x - lines[0].anchor?.x >= .20) {
+      panel.dataset.paired = '';
+    }
     const group = el('div', 'bubble-group');
     panel.append(frame, group);
     lines.forEach((line, index) => {
@@ -601,8 +604,8 @@
         bubble.dataset.edge = 'below';
         group.append(bubble);
       }
-      if (lines.length === 1 && panel.dataset.layout === 'portrait' && anchor &&
-          (anchor.x > .55 || anchor.x < .45)) {
+      if (lines.length === 1 && !line.below && panel.dataset.layout === 'portrait' && anchor &&
+          (anchor.x > .68 || anchor.x < .32)) {
         panel.dataset.rail = anchor.x > .55 ? 'right' : 'left';
       }
     });
@@ -613,10 +616,13 @@
     const image = panel?.querySelector('img');
     if (!image) return;
     const artRect = image.getBoundingClientRect();
-    const side = getComputedStyle(panel).getPropertyValue('--rail-active').trim() && panel.dataset.rail;
+    const layout = getComputedStyle(panel);
+    const side = layout.getPropertyValue('--rail-active').trim() && panel.dataset.rail;
+    const pairedBelow = layout.getPropertyValue('--paired-below').trim() === '1';
     panel.querySelectorAll('.speech-balloon').forEach(bubble => {
       bubble.removeAttribute('data-tail');
       if (bubble.dataset.x === undefined || !artRect.width || !artRect.height) return;
+      const edge = pairedBelow ? 'below' : bubble.dataset.edge;
       const targetX = artRect.left + Number(bubble.dataset.x) * artRect.width;
       const targetY = artRect.top + Number(bubble.dataset.y) * artRect.height;
       const box = bubble.getBoundingClientRect();
@@ -631,7 +637,7 @@
       const unshiftedLeft = box.left - previousX;
       let left = unshiftedLeft;
       // The top bubble has its own row, so align its tail without moving other replies.
-      if (!side && bubble.dataset.edge === 'above' && box.width < artRect.width) {
+      if (!side && edge === 'above' && box.width < artRect.width) {
         const minLeft = targetX - box.width + edgeInset + 1;
         const maxLeft = targetX - edgeInset - 1;
         const aligned = Math.max(minLeft, Math.min(maxLeft, unshiftedLeft));
@@ -644,7 +650,7 @@
       const nearSide = !side || (side === 'left' ? Number(bubble.dataset.x) < .32 : Number(bubble.dataset.x) > .68);
       if (nearSide && axis >= edgeInset && axis <= extent - edgeInset) {
         bubble.style.setProperty('--tail-position', axis + 'px');
-        bubble.dataset.tail = side || bubble.dataset.edge;
+        bubble.dataset.tail = side || edge;
       }
     });
   }
