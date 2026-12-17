@@ -9,7 +9,7 @@ window.questCatalog = [
         summary: 'В 11 эпизодах Миша и друзья разбираются в основах христианства. Они задают вопросы, читают Библию и пробуют применить прочитанное в обычных ситуациях. Названия выпусков собраны ниже.',
         credits: [
           'Антон Друговский — автор идеи. Костас Константину — технический директор. Анастасия Павленко — редактор первого выпуска.',
-          '© 2026 Антон Друговский и Костас Константину. Первое издание, 2026.',
+          '© 2026 LUMEN Christian Comics Studio. Первое издание, 2026.',
           'В русском издании цитаты из Писания приведены по Синодальному переводу.'
         ]
       },
@@ -17,7 +17,7 @@ window.questCatalog = [
         summary: 'Over 11 episodes, Misha and his friends explore the foundations of Christianity. They ask questions, read the Bible, and try putting what they learn into practice. The episode list is below.',
         credits: [
           'Anton Drugovsky — original concept. Costas Constantinou — technical director. Anastasia Pavlenko — editor of the first episode.',
-          '© 2026 Anton Drugovsky and Costas Constantinou. First edition, 2026.',
+          '© 2026 LUMEN Christian Comics Studio. First edition, 2026.',
           'Scripture quotations in the English edition are from the Berean Standard Bible (BSB).'
         ]
       }

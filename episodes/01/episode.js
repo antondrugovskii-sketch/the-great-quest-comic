@@ -141,14 +141,14 @@ window.questEpisodes["01"] = {
           "type": "imprint",
           "text": {
             "ru": [
-              "© 2026 Антон Друговский (автор идеи) и Костас Константину (технический директор).",
+              "© 2026 LUMEN Christian Comics Studio.",
               "Редактор — Анастасия Павленко.",
               "Все права защищены. Воспроизведение и распространение книги полностью или частично допускаются с предварительного письменного разрешения правообладателей, за исключением случаев, предусмотренных законом.",
               "Цитаты из Священного Писания приводятся по Синодальному переводу, находящемуся в общественном достоянии.",
               "Первое издание, 2026"
             ],
             "en": [
-              "© 2026 Anton Drugovsky (original concept) and Costas Constantinou (technical director).",
+              "© 2026 LUMEN Christian Comics Studio.",
               "Edited by Anastasia Pavlenko.",
               "All rights reserved. This book may be reproduced or distributed, in whole or in part, only with the prior written permission of the copyright holders, except as permitted by law.",
               "Scripture quotations are from the Berean Standard Bible (BSB), which is in the public domain.",

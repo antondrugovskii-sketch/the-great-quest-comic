@@ -149,15 +149,30 @@
     frame.append(visual);
     return frame;
   }
+  function readerArtSource(src) {
+    const source = asset(src);
+    return frames[source]?.reader ?? source;
+  }
+  function setSceneBackdrop(panel, image) {
+    const setBackdrop = () => {
+      if (!image.naturalWidth) return;
+      const root = new URL('.', document.baseURI);
+      const picture = new URL(image.currentSrc);
+      const path = picture.origin === root.origin && picture.pathname.startsWith(root.pathname)
+        ? picture.pathname.slice(root.pathname.length) + picture.search : picture.href;
+      panel.style.setProperty('--scene-art', `url(${JSON.stringify(path)})`);
+    };
+    image.addEventListener('load', setBackdrop);
+    if (image.complete) setBackdrop();
+  }
   function art(block, repeated = false) {
-    const source = asset(block.src);
-    return artwork(frames[source]?.reader ?? source, translated(block.alt), repeated ? 'art scene-context' : 'art', block.inset);
+    return artwork(readerArtSource(block.src), translated(block.alt), repeated ? 'art scene-context' : 'art', block.inset);
   }
   function load(id) {
     if (window.questEpisodes?.[id]) return Promise.resolve(window.questEpisodes[id]);
     if (!scripts.has(id)) {
       const script = el('script');
-      script.src = 'episodes/' + id + '/episode.js?v=28';
+      script.src = 'episodes/' + id + '/episode.js?v=' + (id === '01' ? '29' : '28');
       scripts.set(id, new Promise((resolve, reject) => {
         script.onload = () => window.questEpisodes?.[id] ? resolve(window.questEpisodes[id]) : reject();
         script.onerror = reject;
@@ -201,7 +216,7 @@
     const visuals = page.blocks.slice(first, cuts[next.part - 1]);
     const visual = visuals.find(block => block.src) ||
       page.blocks.slice(0, first).findLast(block => block.src) || page.blocks.find(block => block.src);
-    const src = state.mode === 'original' ? printURL(page) : visual && asset(visual.src);
+    const src = state.mode === 'original' ? printURL(page) : visual && readerArtSource(visual.src);
     if (src && prefetch?.getAttribute('src') !== src) {
       prefetch = new Image();
       prefetch.fetchPriority = 'low';
@@ -656,7 +671,7 @@
       } else if (lead.childElementCount) body.dataset.split = 'lead';
       if (ownArt && blocks.some(block => block.type === 'example')) {
         const vignette = el('div', 'scene-vignette');
-        vignette.style.setProperty('--scene-art', `url("${sceneArt.querySelector('img').src}")`);
+        setSceneBackdrop(vignette, sceneArt.querySelector('img'));
         vignette.append(sceneArt, content);
         body.append(vignette);
         delete body.dataset.split;
@@ -696,7 +711,7 @@
       panel.dataset.mobileBalloon = framing.dialogueMobile.join(',');
       if (framing.dialogueDesktop) panel.dataset.desktopBalloon = framing.dialogueDesktop.join(',');
     }
-    panel.style.setProperty('--scene-art', `url("${frame.querySelector('img').src}")`);
+    setSceneBackdrop(panel, frame.querySelector('img'));
     if (lines.length === 2 && lines[0].anchor?.x > lines[1].anchor?.x) panel.dataset.sequence = 'cross';
     const group = el('div', 'bubble-group');
     const tails = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
