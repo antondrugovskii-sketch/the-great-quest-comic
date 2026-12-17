@@ -3,30 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#1e293f">
+<meta name="theme-color" content="#FCF9F2">
 <meta name="description" content="Библиотека комиксов на русском и английском.">
-<link rel="manifest" href="manifest.webmanifest?v=3">
-<link rel="icon" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest?v=4">
+<link rel="icon" href="brand/lumen-icon-192.png">
+<link rel="apple-touch-icon" href="brand/lumen-icon-192.png">
 <link rel="stylesheet" href="fonts/inter.css">
-<link rel="stylesheet" href="style.css?v=26">
-<title>Комиксы</title>
-<script defer src="episodes/catalog.js?v=20"></script>
+<link rel="stylesheet" href="style.css?v=27">
+<script src="theme.js?v=1"></script>
+<title>LUMEN · Комиксы</title>
+<script defer src="episodes/catalog.js?v=27"></script>
 <script defer src="episodes/framing.js?v=24"></script>
-<script defer src="locales.js?v=25"></script>
-<script defer src="reader.js?v=26"></script>
+<script defer src="locales.js?v=27"></script>
+<script defer src="reader.js?v=27"></script>
 </head>
 <body>
 <a class="skip" href="#page" id="skip">К чтению</a>
 <header class="masthead">
   <div class="mast-inner">
-    <button class="wordmark" id="home"><img src="icons/icon-192.png" alt="" width="32" height="32"><span id="brand">Все комиксы</span></button>
+    <button class="wordmark" id="home">
+      <img class="logo-light" src="brand/LUMEN-logo-light.png" alt="" width="84" height="56">
+      <img class="logo-dark" src="brand/LUMEN-logo-dark.png" alt="" width="84" height="56">
+    </button>
     <button id="seriesBack" type="button" hidden></button>
     <span id="readerTitle" hidden></span>
     <label class="languages" for="languages">
       <span class="language-icon" aria-hidden="true">🌐</span>
       <select id="languages" aria-label="Язык"></select>
     </label>
+    <button class="theme-button" id="themeToggle" type="button" aria-label="Тёмная тема"><span aria-hidden="true">☾</span></button>
     <button class="settings-button" id="settingsOpen" aria-haspopup="dialog" hidden>Aa</button>
   </div>
 </header>
@@ -56,6 +61,7 @@
 <dialog id="settings" aria-labelledby="settingsTitle">
   <div class="dialog-head"><h2 id="settingsTitle"></h2><button id="settingsClose">×</button></div>
   <fieldset><legend id="textSizeLabel"></legend><div class="size-choices" id="textSizes"></div></fieldset>
+  <div class="theme-choice"><label id="themeLabel" for="themeChoice">Тема</label><select id="themeChoice"></select></div>
   <button id="focusToggle"></button>
 </dialog>
 <dialog class="viewer" id="viewer" aria-labelledby="viewerTitle">

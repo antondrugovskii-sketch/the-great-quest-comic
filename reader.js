@@ -287,9 +287,9 @@
     const t = ui();
     document.documentElement.lang = state.lang;
     document.documentElement.dir = t.direction;
-    $('brand').textContent = t.home;
     $('skip').textContent = t.skip;
-    $('home').setAttribute('aria-label', t.home);
+    $('home').setAttribute('aria-label', 'LUMEN · ' + t.home);
+    window.lumenTheme.localize(t);
     $('languages').setAttribute('aria-label', t.language);
     $('languages').replaceChildren(...available.map(lang => {
       const option = el('option', '', locale[lang].label);
@@ -330,7 +330,7 @@
   }
   function renderLibrary() {
     const t = ui();
-    document.title = t.library;
+    document.title = t.library + ' · LUMEN';
     const list = el('div', 'library-grid');
     for (const series of catalog) {
       const section = el('section', 'library-series');

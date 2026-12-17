@@ -1,0 +1,50 @@
+(() => {
+  const key = 'lumen:theme';
+  const system = matchMedia('(prefers-color-scheme: dark)');
+  const root = document.documentElement;
+  let preference = 'system';
+  let labels;
+  try {
+    const value = localStorage.getItem(key);
+    if (value === 'light' || value === 'dark') preference = value;
+  } catch {}
+
+  function apply() {
+    const theme = preference === 'system' ? (system.matches ? 'dark' : 'light') : preference;
+    root.dataset.theme = theme;
+    document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#040D1B' : '#FCF9F2';
+    const button = document.getElementById('themeToggle');
+    const choice = document.getElementById('themeChoice');
+    if (button && choice && labels) {
+      const target = theme === 'dark' ? labels.themeLight : labels.themeDark;
+      button.querySelector('span').textContent = theme === 'dark' ? '☀' : '☾';
+      button.setAttribute('aria-label', target);
+      button.title = target;
+      choice.value = preference;
+    }
+  }
+  function choose(value) {
+    preference = value;
+    try {
+      if (value === 'system') localStorage.removeItem(key);
+      else localStorage.setItem(key, value);
+    } catch {}
+    apply();
+  }
+  window.lumenTheme = {
+    localize(t) {
+      labels = t;
+      document.getElementById('themeLabel').textContent = t.theme;
+      document.getElementById('themeChoice').replaceChildren(
+        new Option(t.themeSystem, 'system'), new Option(t.themeLight, 'light'), new Option(t.themeDark, 'dark')
+      );
+      apply();
+    },
+  };
+  apply();
+  system.addEventListener('change', apply);
+  document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('themeToggle').addEventListener('click', () => choose(root.dataset.theme === 'dark' ? 'light' : 'dark'));
+    document.getElementById('themeChoice').addEventListener('change', event => choose(event.target.value));
+  });
+})();
