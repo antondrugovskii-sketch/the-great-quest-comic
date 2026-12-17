@@ -610,9 +610,9 @@ dialog::backdrop { background: var(--backdrop); }
   color: var(--text-secondary);
   font-size: .9375rem;
   line-height: 1.4;
+  min-block-size: 2lh;
   margin-block: var(--s2);
 }
-.episode-info:has(> .release-description-details[open]) > .release-description,
 .release-description-details[open] .release-description-more,
 .release-description-details:not([open]) .release-description-less { display: none; }
 .release-description-toggle {
@@ -630,6 +630,30 @@ dialog::backdrop { background: var(--backdrop); }
 .release-description-full { color: var(--text-secondary); font-size: .9375rem; line-height: 1.5; margin: 0 0 var(--s2); }
 .release-footer { margin-block-start: auto; padding-block-start: var(--s2); }
 .release-footer .release-meter { min-block-size: 1.35rem; }
+@supports (grid-template-rows: subgrid) {
+  @media (width >= 42rem) {
+    .episode-entry--available {
+      display: grid;
+      grid-row: span 5;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: subgrid;
+      row-gap: 0;
+    }
+    .episode-entry--available .release-cover-link { grid-row: 1; }
+    .episode-entry--available .episode-info {
+      display: grid;
+      grid-row: 2 / span 4;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: subgrid;
+      row-gap: 0;
+    }
+    .episode-entry--available .release-heading { grid-row: 1; align-self: start; }
+    .episode-entry--available .release-description { grid-row: 2; align-self: start; }
+    .episode-entry--available .release-description-details { grid-row: 3; align-self: start; }
+    .episode-entry--available .release-footer { grid-row: 4; margin-block-start: 0; }
+  }
+}
+
 @media (width < 42rem) { .release-footer .release-meter:empty { display: none; } }
 .release-actions {
   display: flex;

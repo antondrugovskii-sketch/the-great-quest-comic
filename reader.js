@@ -441,6 +441,7 @@
       }
       if (release) {
         const actions = el('div', 'release-actions');
+        actions.translate = false;
         const last = Number(saved('last:' + release.id));
         const lastPart = Number(saved('last-part:' + release.id)) || 1;
         const enter = (page, part = 1) => current({id:release.id,seriesId:null,mode:'flow',page,part});
