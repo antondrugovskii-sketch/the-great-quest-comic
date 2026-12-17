@@ -193,7 +193,10 @@ const episodeTwoSpeech = {
     dialogueMobile: [.055, .026, .86, .28, .219, .451]
   },
   'P08-02': {dialogueSide: {edge: 'left', x: .159, y: .292}},
-  'P09-01': {dialogueMobile: [.075, .024, .85, .22, .421, .283]},
+  'P09-01': {
+    dialogueDesktop: [.10, .055, .69, .205, .421, .283],
+    dialogueMobile: [.075, .024, .85, .22, .421, .283]
+  },
   'P09-02': {dialogueSide: {edge: 'left', x: .185, y: .325}},
   'P10-01': {
     dialogueSide: {edge: 'right', x: .662, y: .432},

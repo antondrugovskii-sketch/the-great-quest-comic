@@ -662,6 +662,7 @@
     if (framing?.dialogueSide) panel.dataset.sideLayout = framing.dialogueSide.edge || 'right';
     if (lines.length === 1 && framing?.dialogueMobile) {
       panel.dataset.mobileBalloon = framing.dialogueMobile.join(',');
+      if (framing.dialogueDesktop) panel.dataset.desktopBalloon = framing.dialogueDesktop.join(',');
     }
     panel.style.setProperty('--scene-art', `url("${frame.querySelector('img').src}")`);
     if (lines.length === 2 && lines[0].anchor?.x > lines[1].anchor?.x) panel.dataset.sequence = 'cross';

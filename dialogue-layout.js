@@ -1,9 +1,9 @@
 (() => {
-  function mobileTail(panel, group, bubble, art, outer, tails) {
+  function overlayTail(panel, group, bubble, art, outer, tails) {
     // Coordinates describe clear artwork, not the surrounding stage. Fall
     // back to the signed balloon when a translation or font size cannot fit.
-    const [slotX, slotY, slotWidth, slotHeight, tipX, tipY] =
-      panel.dataset.mobileBalloon.split(',').map(Number);
+    const slot = panel.hasAttribute('data-desktop-overlay') ? panel.dataset.desktopBalloon : panel.dataset.mobileBalloon;
+    const [slotX, slotY, slotWidth, slotHeight, tipX, tipY] = slot.split(',').map(Number);
     panel.style.setProperty('--mobile-bubble-left', art.left + art.width * slotX + 'px');
     panel.style.setProperty('--mobile-bubble-top', art.top + art.height * slotY + 'px');
     panel.style.setProperty('--mobile-bubble-width', art.width * slotWidth + 'px');
@@ -25,6 +25,7 @@
     const midY = (baseY + y) / 2;
     tail.setAttribute('d', `M ${baseX - 6} ${baseY} Q ${baseX - 6} ${midY} ${x} ${y} Q ${baseX + 6} ${midY} ${baseX + 6} ${baseY}`);
     tails.append(tail);
+    return true;
   }
 
   function positionTails(panel) {
@@ -37,6 +38,7 @@
     const side = layout.getPropertyValue('--speech-on-side').trim() === 'yes';
     const fillWidth = layout.getPropertyValue('--speech-fill-width').trim() === 'yes';
     if (!fillWidth) delete panel.dataset.mobileOverlay;
+    if (!side) delete panel.dataset.desktopOverlay;
     // A direct tail from the first balloon could cut through the second in a stack.
     const stacked = balloons.length > 1 && getComputedStyle(group).gridTemplateColumns.split(' ').length === 1;
     const directBalloons = new Set(balloons.filter((bubble, index) =>
@@ -91,9 +93,14 @@
     }
     const tails = panel.querySelector('.dialogue-tails');
     tails.replaceChildren();
+    if (side && panel.hasAttribute('data-desktop-balloon') && balloons.length === 1) {
+      panel.dataset.desktopOverlay = '';
+      if (overlayTail(panel, group, balloons[0], fit(), outer, tails)) return;
+      delete panel.dataset.desktopOverlay;
+    }
     if (fillWidth) {
       if (panel.hasAttribute('data-mobile-balloon') && balloons.length === 1) {
-        mobileTail(panel, group, balloons[0], fit(), outer, tails);
+        overlayTail(panel, group, balloons[0], fit(), outer, tails);
       }
       return;
     }

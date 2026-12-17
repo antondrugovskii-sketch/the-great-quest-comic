@@ -76,7 +76,7 @@ window.questCatalog = [
           1232,
           1772
         ],
-        "printRevision": 2,
+        "printRevision": 3,
         "downloads": {
           "ru": "The-Great-Quest-02-RU.pdf",
           "en": "The-Great-Quest-02-EN.pdf"
