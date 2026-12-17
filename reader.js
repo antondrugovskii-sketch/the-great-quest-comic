@@ -611,8 +611,14 @@
     const sceneArt = body.querySelector(':scope > .art');
     if (sceneArt) {
       body.style.setProperty('--art-ratio', sceneArt.style.getPropertyValue('--art-ratio'));
-      if (content !== body && content.childElementCount) body.dataset.split = 'copy';
-      else if (lead.childElementCount) body.dataset.split = 'lead';
+      if (content !== body && content.childElementCount) {
+        body.dataset.split = 'copy';
+        const copyAspect = frames[sceneArt.querySelector('img').getAttribute('src')]?.copyAspect;
+        if (copyAspect && content.querySelector('.verse')) {
+          body.dataset.copyCrop = '';
+          body.style.setProperty('--copy-aspect', copyAspect);
+        }
+      } else if (lead.childElementCount) body.dataset.split = 'lead';
       if (ownArt && blocks.some(block => block.type === 'example')) {
         const vignette = el('div', 'scene-vignette');
         vignette.style.setProperty('--scene-art', `url("${sceneArt.querySelector('img').src}")`);
@@ -650,7 +656,7 @@
     frame.classList.add('dialogue-art');
     const framing = frames[asset(visual.src)];
     if (framing?.dialogueSpace) panel.dataset.clearTop = framing.dialogueSpace;
-    if (framing?.dialogueSide) panel.dataset.sideLayout = '';
+    if (framing?.dialogueSide) panel.dataset.sideLayout = framing.dialogueSide.edge || 'right';
     panel.style.setProperty('--scene-art', `url("${frame.querySelector('img').src}")`);
     if (lines.length === 2 && lines[0].anchor?.x > lines[1].anchor?.x) panel.dataset.sequence = 'cross';
     const group = el('div', 'bubble-group');
@@ -668,10 +674,15 @@
           bubble.dataset.tailBendX = line.tailBendX;
         }
       }
-      const sideAnchor = framing?.dialogueSide;
-      if (sideAnchor && index === (sideAnchor.line ?? 0)) {
-        bubble.dataset.sideX = sideAnchor.x;
-        bubble.dataset.sideY = sideAnchor.y;
+      const sideLayout = framing?.dialogueSide;
+      const sideAnchor = sideLayout?.anchors?.[index] ??
+        (sideLayout && index === (sideLayout.line ?? 0) ? sideLayout : undefined);
+      if (sideAnchor) {
+        bubble.dataset.sideEdge = sideAnchor.edge || 'right';
+        if (Number.isFinite(sideAnchor.x) && Number.isFinite(sideAnchor.y)) {
+          bubble.dataset.sideX = sideAnchor.x;
+          bubble.dataset.sideY = sideAnchor.y;
+        }
       }
       group.append(bubble);
     }

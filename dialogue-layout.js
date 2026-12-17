@@ -52,7 +52,7 @@
       const targetY = top + height * Number(side ? bubble.dataset.sideY : bubble.dataset.y);
       const tail = document.createElementNS('http://www.w3.org/2000/svg', 'path');
       if (side) {
-        const x = rect.left - outer.left + 1;
+        const x = bubble.dataset.sideEdge === 'left' ? rect.right - outer.left - 1 : rect.left - outer.left + 1;
         const y = Math.max(rect.top - outer.top + 18, Math.min(targetY, rect.bottom - outer.top - 18));
         const bendX = (x + targetX) / 2;
         tail.setAttribute('d', `M ${x} ${y - 7} Q ${bendX} ${y - 7} ${targetX} ${targetY} Q ${bendX} ${y + 7} ${x} ${y + 7}`);
