@@ -6,7 +6,7 @@
   --brand-blue: #5394AD;
   --midnight: #040D1B;
   --background: #FCF9F2;
-  --map-ink: #53432F18;
+  --map-opacity: .065;
   --surface: #FFFFFF;
   --header: var(--background);
   --footer: var(--brand-navy);
@@ -57,7 +57,8 @@
 [data-theme="dark"] {
   color-scheme: dark;
   --background: var(--midnight);
-  --map-ink: #A7B4C422;
+  --map-opacity: .11;
+  --map-filter: invert(1);
   --surface: #101E30;
   --footer: var(--midnight);
   --border: #29384B;
@@ -73,9 +74,9 @@ html { background: var(--background); color: var(--text-primary); }
 body { margin: 0; min-block-size: 100svh; font-size: 1rem; line-height: 1.5; overflow-wrap: anywhere; isolation: isolate; }
 body::before {
   content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  background: var(--map-ink);
-  -webkit-mask: url("brand/street-map.webp") center top / max(840px, 100vw) auto repeat-y;
-  mask: url("brand/street-map.webp") center top / max(840px, 100vw) auto repeat-y;
+  background: url("brand/street-map.webp") center top / max(840px, 100vw) auto repeat-y;
+  opacity: var(--map-opacity);
+  filter: var(--map-filter, none);
 }
 @media print, (forced-colors: active) {
   body::before { display: none; }
