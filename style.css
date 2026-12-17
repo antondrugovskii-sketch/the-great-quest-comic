@@ -231,7 +231,7 @@ body:not(.reading) #seriesBack { order: initial; color: var(--link); }
   line-height: 1.2; font-weight: 650;
 }
 .art-inset li::marker { color: var(--brand-navy); }
-.art img { border-radius: 0; }
+
 .art-expand {
   display: grid; place-items: center; margin-inline-start: auto; flex: none;
   background: transparent; color: var(--text-primary); border: 1px solid var(--control-border);
@@ -288,39 +288,43 @@ body:not(.reading) #seriesBack { order: initial; color: var(--link); }
     grid-template-rows: auto auto;
   }
   .dialogue-panel[data-side-layout] > .dialogue-art { grid-row: 1; }
+  .dialogue-panel[data-side-layout] > :is(.dialogue-art, .bubble-group) {
+    max-inline-size: 38rem;
+    justify-self: center;
+  }
   .dialogue-panel[data-side-layout] :is(.art-visual, picture, img) { block-size: auto; }
 }
 @media (min-width: 52rem) and (min-aspect-ratio: 4/3) {
   .dialogue-panel[data-side-layout]:where(:not([data-side-layout="below"])) {
     --speech-on-side: yes;
+    --scene-art-width: min(62%, calc(var(--beat-height) * var(--art-ratio)));
+    block-size: auto;
     padding-block: 0;
-    grid-template-columns: minmax(0, min(63%, var(--beat-height))) minmax(0, 1fr);
-    grid-template-rows: minmax(0, 1fr);
-    gap: clamp(20px, 3vw, 42px);
+    grid-template-columns: minmax(0, var(--scene-art-width)) fit-content(25rem);
+    grid-template-rows: auto;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(14px, 2vw, 24px);
   }
-  .dialogue-panel[data-side-layout]:where(:not([data-side-layout="below"])) > .dialogue-art { grid-area: 1 / 1; }
+  .dialogue-panel[data-side-layout]:where(:not([data-side-layout="below"])) > .dialogue-art {
+    grid-area: 1 / 1;
+    block-size: var(--beat-height);
+    justify-self: center;
+  }
   .dialogue-panel[data-side-layout]:where(:not([data-side-layout="below"])) > .bubble-group {
-    grid-area: 1 / 2; grid-template-columns: minmax(0, 1fr); align-self: center; position: relative; inset-block-start: min(4rem, 8vh);
+    grid-area: 1 / 2;
+    grid-template-columns: minmax(0, 1fr);
+    min-inline-size: 0;
   }
   .dialogue-panel[data-side-layout] .speech-balloon { justify-self: start; }
-  .dialogue-panel[data-art-priority]:not([data-desktop-overlay]) {
-    grid-template-columns: minmax(0, 1.95fr) minmax(15rem, 1fr);
-  }
-  .dialogue-panel[data-side-layout="right"]:has(.speech-balloon:nth-child(2)) {
-    block-size: max(var(--beat-height), calc(var(--balloons-height, 0px) + 2rem));
-  }
-  .dialogue-panel[data-side-layout="right"] > .bubble-group:has(.speech-balloon:nth-child(2)) {
-    inset-block-start: 0;
-  }
   .dialogue-panel[data-side-layout="left"] {
-    grid-template-columns: minmax(0, 1fr) minmax(0, min(63%, calc(var(--beat-height) * 1.12)));
+    grid-template-columns: fit-content(25rem) minmax(0, var(--scene-art-width));
   }
   .dialogue-panel[data-side-layout="left"] > .dialogue-art { grid-area: 1 / 2; }
-  .dialogue-panel[data-side-layout="left"] > .bubble-group { grid-area: 1 / 1; inset-block-start: 0; }
+  .dialogue-panel[data-side-layout="left"] > .bubble-group { grid-area: 1 / 1; }
   .dialogue-panel[data-side-layout="left"] .speech-balloon { justify-self: end; }
   .dialogue-panel[data-side-layout="both"] {
-    block-size: max(var(--beat-height), calc(var(--balloons-height, 0px) + 2rem));
-    grid-template-columns: minmax(0, 1fr) minmax(0, min(54%, calc(var(--beat-height) * 1.16))) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, min(54%, calc(var(--beat-height) * var(--art-ratio)))) minmax(0, 1fr);
     gap: clamp(12px, 1.7vw, 24px);
   }
   .dialogue-panel[data-side-layout="both"] > .dialogue-art { grid-area: 1 / 2; }
@@ -359,13 +363,13 @@ body:not(.reading) #seriesBack { order: initial; color: var(--link); }
 .caption { color: var(--text-primary); }
 .takeaway { font-weight: 710; color: var(--text-primary); padding-block: var(--s3); border-block: 1px solid var(--border); }
 .verse {
-  padding: var(--s4);
+  padding: clamp(.75rem, 1.4vw, 1rem);
   border: 1px solid var(--verse-border);
   border-inline-start: 4px solid var(--verse-accent);
   border-radius: var(--radius);
   background: var(--verse-surface);
   font-size: calc(var(--type-body) * var(--text-scale));
-  line-height: 1.55;
+  line-height: 1.48;
 }
 .verse blockquote { font-family: Georgia, "Times New Roman", serif; }
 .verse :is(.block-label, cite) { color: var(--verse-meta); }
@@ -511,10 +515,6 @@ dialog::backdrop { background: var(--backdrop); }
   .print-fit .print-controls { margin: 0; }
   .page-blocks { --beat-height: max(10rem, calc(100svh - 13rem - var(--bottom))); }
   .page-blocks:has(> .scene-lead) { --beat-height: max(9rem, calc(100svh - 15rem - var(--bottom))); }
-  .dialogue-panel[data-side-layout]:not([data-side-layout="below"]) {
-    block-size: max(var(--beat-height), calc(var(--balloons-height, 0px) + 1rem));
-  }
-  .dialogue-panel[data-side-layout]:not([data-side-layout="below"]) > .bubble-group { inset-block-start: 0; }
   .page-blocks[data-split]:not(:has(.dialogue-panel)) {
     grid-template-columns: minmax(0, .85fr) minmax(0, 1fr);
     align-items: center;
@@ -526,6 +526,7 @@ dialog::backdrop { background: var(--backdrop); }
   .page-blocks[data-split] > .art { grid-area: art; }
   .page-blocks[data-split] > .scene-copy { grid-area: copy; }
   .page-blocks[data-split] > .scene-lead { grid-area: lead; }
+  .page-blocks[data-long-quote] > :is(.art, .scene-copy) { align-self: start; }
   .page-blocks[data-split] > .art img { max-block-size: var(--beat-height); object-fit: contain; }
   .reading:not(.focus-reading) .reader:has(.page-blocks) { padding-block-end: calc(52px + var(--bottom)); }
 }
@@ -751,28 +752,35 @@ dialog::backdrop { background: var(--backdrop); }
   body:not(.reading) .mast-inner { gap: var(--s4); }
 }
 @media (36rem < width < 64rem) and (orientation: portrait) {
-  .page-blocks > .art:has(picture) { max-inline-size: 38rem; }
+  .page-blocks > .art:is(:has(picture), [data-layout="landscape"]) { max-inline-size: 38rem; }
 }
 @media (min-width: 64rem) {
   .reading:not(.focus-reading) .reader:has(.page-blocks) { padding-block-end: calc(60px + var(--bottom)); }
   .page-blocks { row-gap: var(--s3); }
   .page-blocks, .cover, .dialogue-panel { --art-fit: max(14rem, calc((100svh - 16rem) * var(--art-ratio, 1))); }
   .page-blocks > .art, .cover-art { max-inline-size: min(100%, 42rem, var(--art-fit)); }
-  .page-blocks:has(.dialogue-panel[data-art-priority]) { container-type: inline-size; }
-  .page-blocks:not(:has(> .scene-lead)) .dialogue-panel[data-art-priority] {
-    --beat-height: clamp(20rem, 64cqw / var(--art-ratio), 100svh - 14.75rem - var(--bottom));
-  }
   .page-blocks[data-art-only] > .art {
     max-inline-size: min(100%, 50rem, max(14rem, (100svh - 14.5rem) * var(--art-ratio, 1)));
   }
   .cover > .cover-art { max-inline-size: min(100%, 24rem, var(--art-fit)); }
+  .page-blocks[data-dialogue-copy] {
+    grid-template-columns: minmax(0, 2.1fr) minmax(15rem, 1fr); align-items: start;
+  }
+  .page-blocks[data-dialogue-copy] > .scene-lead { grid-column: 1 / -1; }
+  .page-blocks[data-dialogue-copy] > .scene-copy { align-self: center; }
+  .library-grid { max-inline-size: 62rem; margin-inline: auto; }
+  .library-title { max-inline-size: 62rem; margin-inline: auto; }
+}
+@media (min-width: 52rem) and (min-aspect-ratio: 4/3) and (height > 34rem) {
   .page-blocks[data-split] {
-    grid-template-columns: minmax(0, min(56%, 42rem, var(--art-fit))) minmax(0, 49ch);
+    --split-art-fit: calc(var(--beat-height) * var(--art-ratio, 1));
+    grid-template-columns: minmax(0, min(54%, 42rem, var(--split-art-fit))) minmax(0, 33rem);
     align-items: center;
     justify-content: center;
     column-gap: clamp(1.5rem, 3vw, 2.5rem);
   }
   .page-blocks[data-split] > .art { grid-area: art; justify-self: start; }
+  .page-blocks[data-long-quote] > :is(.art, .scene-copy) { align-self: start; }
   .page-blocks[data-copy-crop] { min-block-size: 0; }
   .page-blocks[data-copy-crop] > .art img {
     aspect-ratio: var(--copy-aspect);
@@ -784,14 +792,7 @@ dialog::backdrop { background: var(--backdrop); }
   .page-blocks[data-split=copy]:not(:has(.scene-lead)) { grid-template-areas: 'art copy'; }
   .page-blocks[data-split=lead] { grid-template-areas: 'art lead'; }
   .page-blocks[data-split] > :is(.scene-copy, .scene-lead) { inline-size: 100%; }
-  .page-blocks[data-split] > .scene-copy, .page-blocks[data-split=lead] > .scene-lead { max-inline-size: 49ch; justify-self: start; }
-  .page-blocks[data-dialogue-copy] {
-    grid-template-columns: minmax(0, 2.1fr) minmax(15rem, 1fr); align-items: start;
-  }
-  .page-blocks[data-dialogue-copy] > .scene-lead { grid-column: 1 / -1; }
-  .page-blocks[data-dialogue-copy] > .scene-copy { align-self: center; }
-  .library-grid { max-inline-size: 62rem; margin-inline: auto; }
-  .library-title { max-inline-size: 62rem; margin-inline: auto; }
+  .page-blocks[data-split] > .scene-copy, .page-blocks[data-split=lead] > .scene-lead { max-inline-size: 33rem; justify-self: start; }
 }
 @media (width < 42rem) {
   .reading:not(.focus-reading) .mast-inner { min-block-size: 48px; padding-block: 0; }
@@ -819,12 +820,12 @@ dialog::backdrop { background: var(--backdrop); }
   .chapter-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
 }
 
-/* The second issue uses the page's map behind its full, clean artwork. */
-.dialogue-panel:has(img:is([src^="episodes/02/"],[src^="episodes/03/"],[src^="episodes/04/"],[src^="episodes/05/"])) {
+/* A side-by-side or stacked scene uses the page map behind its artwork. */
+.dialogue-panel[data-side-layout] {
   background: transparent;
   padding-inline: 0;
 }
-.dialogue-panel:has(img:is([src^="episodes/02/"],[src^="episodes/03/"],[src^="episodes/04/"],[src^="episodes/05/"]))::before {
+.dialogue-panel[data-side-layout]::before {
   content: none;
 }
 .dialogue-panel[data-mobile-overlay] > .bubble-group {
@@ -838,11 +839,8 @@ dialog::backdrop { background: var(--backdrop); }
   max-inline-size: none;
 }
 @media (min-width: 52rem) and (min-aspect-ratio: 4/3) {
-  .dialogue-panel[data-side-layout]:not([data-desktop-overlay]):has(img:is([src^="episodes/02/"],[src^="episodes/03/"],[src^="episodes/04/"],[src^="episodes/05/"])) > .bubble-group {
-    inset-block-start: 0;
-  }
   .dialogue-panel[data-side-layout][data-desktop-overlay] {
-    grid-template-columns: minmax(0, min(63%, var(--beat-height)));
+    grid-template-columns: minmax(0, var(--scene-art-width));
     justify-content: center;
   }
   .dialogue-panel[data-side-layout][data-desktop-overlay] > .bubble-group {
@@ -853,7 +851,7 @@ dialog::backdrop { background: var(--backdrop); }
   }
 }
 @media (42rem <= width < 64rem) and (orientation: portrait) {
-  .dialogue-panel:has(img:is([src^="episodes/02/"],[src^="episodes/03/"],[src^="episodes/04/"],[src^="episodes/05/"])) img {
+  .dialogue-panel[data-side-layout] img {
     max-block-size: clamp(20rem, 100svh - 21rem, 45rem);
   }
 }

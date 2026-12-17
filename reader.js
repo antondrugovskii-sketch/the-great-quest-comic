@@ -725,6 +725,8 @@
       body.style.setProperty('--art-ratio', sceneArt.style.getPropertyValue('--art-ratio'));
       if (content !== body && content.childElementCount) {
         body.dataset.split = 'copy';
+        const quote = content.querySelector('.verse blockquote');
+        if (quote?.textContent.length > 360) body.dataset.longQuote = '';
         const copyAspect = frames[sceneArt.querySelector('img').getAttribute('src')]?.copyAspect;
         if (copyAspect && content.querySelector('.verse')) {
           body.dataset.copyCrop = '';
@@ -770,10 +772,8 @@
     const framing = frames[asset(visual.src)];
     if (framing?.dialogueSpace) panel.dataset.clearTop = framing.dialogueSpace;
     if (framing?.dialogueSide) panel.dataset.sideLayout = framing.dialogueSide.edge || 'right';
-    if (framing?.dialogueSide?.edge === 'right' && state.id !== '01' && lines.length === 1) {
-      panel.dataset.artPriority = '';
-      panel.style.setProperty('--art-ratio', frame.style.getPropertyValue('--art-ratio') || 1);
-    }
+    else if (!framing?.dialogueSpace && lines.every(line => !line.anchor)) panel.dataset.sideLayout = 'below';
+    panel.style.setProperty('--art-ratio', frame.style.getPropertyValue('--art-ratio') || 1);
     if (lines.length === 1 && framing?.dialogueMobile) {
       panel.dataset.mobileBalloon = framing.dialogueMobile.join(',');
       if (framing.dialogueDesktop) panel.dataset.desktopBalloon = framing.dialogueDesktop.join(',');

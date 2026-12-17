@@ -585,7 +585,7 @@ Object.assign(window.questFrames, {
     "height": 1254,
     "layout": "landscape",
     "dialogueSide": {
-      "edge": "right"
+      "edge": "left", "x": 0.061, "y": 0.257, "safeEntry": true
     }
   },
   "episodes/05/art/E05-P05-01.webp": {
@@ -601,7 +601,7 @@ Object.assign(window.questFrames, {
     "height": 1254,
     "layout": "landscape",
     "dialogueSide": {
-      "edge": "right"
+      "edge": "right", "x": 0.9, "y": 0.386, "safeEntry": true
     }
   },
   "episodes/05/art/E05-P05-04.webp": {
