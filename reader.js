@@ -9,6 +9,13 @@
   ));
   const article = $('page');
   const dialog = $('menu');
+  const settings = $('settings');
+  const viewer = $('viewer');
+  const controls = ['masthead', 'readerTools', 'dock'];
+  let focusedReading = false;
+  let size = 100;
+  let prefetch;
+  const speechLayout = new ResizeObserver(() => positionTails());
   const save = (key, value) => {
     try { localStorage.setItem('great-quest:' + key, value); } catch {}
   };
@@ -32,22 +39,53 @@
   }
   function action(text, handler, className = 'action') {
     const button = el('button', className, text);
+    button.type = 'button';
     button.addEventListener('click', handler);
     return button;
   }
+  function imageElement(src, alt, format = {}, className = '') {
+    const image = el('img', className);
+    if (format.width && format.height) {
+      image.width = format.width;
+      image.height = format.height;
+    }
+    image.alt = alt;
+    image.decoding = 'async';
+    image.src = src;
+    return image;
+  }
+  function handleImageError(container, image) {
+    const source = image.getAttribute('src');
+    image.addEventListener('error', () => {
+      image.hidden = true;
+      const notice = el('div', 'image-error');
+      notice.setAttribute('role', 'status');
+      notice.append(el('p', '', ui().imageError), action(ui().retry, () => {
+        notice.remove();
+        image.hidden = false;
+        image.src = source + (source.includes('?') ? '&' : '?') + 'retry=' + Date.now();
+      }, 'action secondary'));
+      container.append(notice);
+    });
+  }
+  function openImage(image) {
+    const t = ui();
+    const enlarged = imageElement(image.currentSrc || image.src, image.alt, image);
+    $('viewerTitle').textContent = image.alt || t.fullImage;
+    $('viewerImage').replaceChildren(enlarged);
+    handleImageError($('viewerImage'), enlarged);
+    viewer.showModal();
+    if (document.fullscreenEnabled) viewer.requestFullscreen?.().catch(() => {});
+  }
   function artwork(src, alt, className) {
+    const format = frames[src] || {};
     const frame = el('figure', 'comic-frame ' + className);
-    const format = frames[src];
-    if (format?.contain) {
-      frame.classList.add('comic-frame--contained');
-      frame.style.setProperty('--frame-tone', format.tone);
-      frame.style.setProperty('--frame-image', 'url("' + src + '")');
-    } else if (format) frame.style.setProperty('--frame-focus', format.focus + '%');
-    const img = el('img');
-    img.src = src;
-    img.alt = alt;
-    img.decoding = 'async';
-    frame.append(img);
+    frame.dataset.layout = format.layout || 'landscape';
+    const img = imageElement(src, alt, format);
+    const visual = el('div', 'art-visual');
+    handleImageError(visual, img);
+    visual.append(img);
+    frame.append(visual);
     return frame;
   }
   function art(src, alt, repeated = false) {
@@ -57,7 +95,7 @@
     if (window.questEpisodes?.[id]) return Promise.resolve(window.questEpisodes[id]);
     if (!scripts.has(id)) {
       const script = el('script');
-      script.src = 'episodes/' + id + '/episode.js?v=15';
+      script.src = 'episodes/' + id + '/episode.js?v=20';
       scripts.set(id, new Promise((resolve, reject) => {
         script.onload = () => window.questEpisodes?.[id] ? resolve(window.questEpisodes[id]) : reject();
         script.onerror = reject;
@@ -73,10 +111,40 @@
   const episodePath = (id, file) => 'episodes/' + id + '/' + file;
   const route = (id, lang, page, mode = 'flow', part = 1) =>
     id ? '#' + [id, lang, page, mode === 'original' ? 'original' : 'read'].join('/') +
-      (mode === 'flow' && part > 1 ? '/' + part : '') : '#library/' + lang;
+      (part > 1 ? '/' + part : '') : '#library/' + lang;
   const seriesRoute = (id, lang) => '#series/' + id + '/' + lang;
-  const cutsFor = (page) => (state.mode === 'flow' && episode?.readingCuts?.[page]) || [];
-  const partCount = (page) => cutsFor(page).length + 1;
+  const cutsFor = (page, data = episode) => data?.readingCuts?.[page] || [];
+  const partCount = (page, data = episode) => cutsFor(page, data).length + 1;
+  const scenesIn = (pages, data = episode) => pages.reduce((total, page) => total + partCount(page, data), 0);
+  function adjacent(offset) {
+    const part = state.part + offset;
+    if (state.mode === 'flow' && part >= 1 && part <= partCount(state.page)) {
+      return {page: state.page, part};
+    }
+    const index = order.indexOf(state.page);
+    const page = order[index + offset];
+    if (page) return {page, part: state.mode === 'flow' && offset < 0 ? partCount(page) : 1};
+  }
+  function prefetchNext() {
+    const next = adjacent(1);
+    if (!next) return;
+    const page = episode.pages[next.page - 1];
+    const cuts = cutsFor(next.page);
+    const first = cuts[next.part - 2] ?? 0;
+    const visuals = page.blocks.slice(first, cuts[next.part - 1]);
+    const visual = visuals.find(block => block.src) ||
+      page.blocks.slice(0, first).findLast(block => block.src) || page.blocks.find(block => block.src);
+    const src = state.mode === 'original' ? printURL(page) : visual && asset(visual.src);
+    if (src && prefetch?.getAttribute('src') !== src) {
+      prefetch = new Image();
+      prefetch.fetchPriority = 'low';
+      prefetch.src = src;
+    }
+  }
+  function printURL(page) {
+    const revision = releases.get(state.id).printRevision;
+    return asset(translated(page.original)) + (revision ? '?v=' + revision : '');
+  }
   function goLink(text, href, className) {
     const link = el('a', className, text);
     link.href = href;
@@ -118,7 +186,11 @@
       order = state.mode === 'flow' ? episode?.readingOrder : undefined;
       order ??= episode?.pageOrder ?? episode?.pages.map((_, index) => index + 1) ?? [];
       renderShell(available);
-      if (episode) render();
+      speechLayout.disconnect();
+      if (episode) {
+        render();
+        requestAnimationFrame(prefetchNext);
+      }
       else if (state.seriesId) renderSeries(seriesById.get(state.seriesId));
       else renderLibrary();
       article.setAttribute('aria-busy', 'false');
@@ -131,8 +203,8 @@
       if (episode) {
         save('mode', state.mode);
         const lastKey = 'last:' + state.id;
-        if (order.indexOf(state.page) >= order.indexOf(episode.firstStory) &&
-            (state.mode === 'flow' || Number(saved(lastKey)) !== state.page)) {
+        const reading = episode.readingOrder || order;
+        if (reading.includes(state.page) && reading.indexOf(state.page) >= reading.indexOf(episode.firstStory)) {
           save(lastKey, state.page);
           save('last-part:' + state.id, state.part);
         }
@@ -180,16 +252,32 @@
       return option;
     }));
     $('languages').value = state.lang;
+    $('languages').classList.toggle('short-language', !!episode);
+    if (episode) [...$('languages').options].forEach(option => {
+      option.label = locale[option.value].short;
+    });
+    $('settingsOpen').setAttribute('aria-label', t.settings);
+    $('settingsTitle').textContent = t.settings;
+    $('textSizeLabel').textContent = t.textSize;
+    $('showControls').textContent = t.showControls;
+    $('focusToggle').textContent = t.hideControls;
+    for (const id of ['settingsClose', 'viewerClose']) $(id).setAttribute('aria-label', t.closeDialog);
+    $('readerTitle').hidden = !episode;
+    $('readerTitle').textContent = episode ? translated(episode.series) : '';
+    document.body.classList.toggle('reading', !!episode);
+    if (!episode) focusedReading = false;
+    applyFocusMode();
     $('readerTools').hidden = !episode;
     $('dock').hidden = !episode;
     document.body.classList.toggle('print-fit', !!episode && state.mode === 'original');
     article.classList.toggle('swipe-reader', !!episode && state.mode === 'flow');
-    if (!episode) article.classList.remove('scene-reader');
+    if (!episode) $('sceneStatus').textContent = '';
     const back = $('seriesBack');
     back.hidden = !episode && !state.seriesId;
     if (episode || state.seriesId) {
       const backLabel = episode ? t.seriesEpisodes : t.allSeries;
-      back.textContent = '← ' + backLabel;
+      back.textContent = episode ? '←' : '← ' + backLabel;
+      back.title = backLabel;
       back.setAttribute('aria-label', backLabel);
     }
     article.classList.toggle('library', !episode);
@@ -247,8 +335,28 @@
         const last = Number(saved('last:' + release.id));
         const lastPart = Number(saved('last-part:' + release.id)) || 1;
         const enter = (page, part = 1) => current({id:release.id,seriesId:null,mode:'flow',page,part});
-        actions.append(action(t.start, () => enter(null), 'action quest-button'));
-        if (last) actions.append(action(t.resume, () => enter(last,lastPart), 'action secondary quest-button'));
+        const cover = release.cover;
+        if (cover) item.prepend(artwork(cover.src, translated(cover.alt) || '', 'release-cover'));
+        const description = translated(release.description);
+        if (description) body.append(el('p', 'release-description', description));
+        if (last) {
+          load(release.id).then(data => {
+            const pages = data.readingOrder || data.pageOrder || data.pages.map((_, index) => index + 1);
+            const index = pages.indexOf(last);
+            if (index < 0 || !body.isConnected) return;
+            const progress = el('progress', 'release-progress');
+            progress.max = scenesIn(pages, data);
+            progress.value = scenesIn(pages.slice(0, index), data) + Math.min(lastPart, partCount(last, data));
+            progress.setAttribute('aria-label', t.readProgress);
+            const status = el('span', '', Math.round(progress.value / progress.max * 100) + '%');
+            status.setAttribute('aria-hidden', 'true');
+            const meter = el('div', 'release-meter');
+            meter.append(progress, status);
+            body.insertBefore(meter, actions);
+          }).catch(() => {});
+          actions.append(action(t.resume, () => enter(last, lastPart), 'action quest-button'));
+          actions.append(action(t.start, () => enter(null), 'action secondary quest-button'));
+        } else actions.append(action(t.start, () => enter(null), 'action quest-button'));
         const pdf = download(release, t.download);
         if (pdf) actions.append(pdf);
         body.append(actions);
@@ -297,55 +405,70 @@
     const release = releases.get(state.id);
     const epLabel = t.episode(release.number, release.series.count);
     const title = translated(page.title);
-    const cuts = cutsFor(state.page);
+    const cuts = state.mode === 'flow' ? cutsFor(state.page) : [];
     const screens = cuts.length + 1;
     const screenLabel = screens > 1 ? t.readingPart(state.part, screens) : '';
-    const menuTitle = state.mode === 'original' ? t.contents : t.pages;
-    const positionLabel = position ? position + ' / ' + order.length :
+    const flow = state.mode === 'flow';
+    const progress = flow ? scenesIn(order.slice(0, Math.max(0, position - 1))) + state.part : position;
+    const total = flow ? scenesIn(order) : order.length;
+    const menuTitle = t.contents;
+    const positionLabel = position ? progress + ' / ' + total :
       page.blocks[0]?.type === 'cover' ? t.coverPage : t.openerPage;
     document.title = translated(episode.series) + ' — ' + title;
     for (const [id, text] of Object.entries({contents: menuTitle, flow: t.flow, original: t.original, prevText: t.prev, nextText: t.next,
       position: positionLabel, menuTitle})) $(id).textContent = text;
     for (const [id, text] of Object.entries({modes: t.mode, dock: t.pages,
-      position: [position ? t.page + ' ' + positionLabel : positionLabel, screenLabel, menuTitle].filter(Boolean).join(' · '),
+      position: [position ? (flow ? t.scene : t.page) + ' ' + positionLabel : positionLabel, screenLabel, menuTitle].filter(Boolean).join(' · '),
       close: t.close})) $(id).setAttribute('aria-label', text);
     for (const mode of ['flow','original']) $(mode).setAttribute('aria-pressed', mode === state.mode);
-    $('prev').disabled = position <= 1 && state.part === 1;
-    $('next').disabled = position === order.length && state.part === screens;
+    $('prev').disabled = !adjacent(-1);
+    $('next').disabled = !adjacent(1);
     const heading = el('header', 'chapter-head');
     const line = el('div', 'chapter-kicker');
-    line.append(el('p', 'eyebrow', epLabel));
     if (screenLabel) line.append(el('p', 'screen-position', screenLabel));
-    heading.append(line, el('h1', '', title));
-    article.classList.toggle('scene-reader', screens > 1);
+    if (flow && state.part > 1) heading.classList.add('chapter-head--continued');
+    heading.append(el('h1', '', title), line);
+    $('sceneStatus').textContent = [title, screenLabel, positionLabel].filter(Boolean).join(' · ');
     $('original').title = t.originalHelp;
-    if (state.mode === 'original') {
+    if (!flow) {
       const frame = el('div', 'print-scroll');
-      const image = el('img', 'print-image');
-      image.alt = t.page + ' ' + position + ' · ' + title;
-      const printSrc = asset(translated(page.original));
-      image.src = release.printRevision ? printSrc + '?v=' + release.printRevision : printSrc;
-      const tools = el('div', 'print-controls');
-      const zoom = action(t.zoom, () => {
-        const active = frame.classList.toggle('zoomed');
-        frame.tabIndex = active ? 0 : -1;
-        zoom.textContent = active ? t.fit : t.zoom;
-        zoom.setAttribute('aria-expanded', active);
-        if (!active) frame.scrollTo(0, 0);
-      }, '');
-      zoom.setAttribute('aria-expanded', 'false');
-      zoom.setAttribute('aria-controls', 'printPage');
+      const [width, height] = release.printSize || [];
+      const image = imageElement(printURL(page), t.page + ' ' + position + ' · ' + title,
+        {width, height}, 'print-image');
+      handleImageError(frame, image);
       frame.id = 'printPage';
+      frame.setAttribute('role', 'region');
       frame.setAttribute('aria-label', image.alt);
+      const tools = el('div', 'print-controls');
+      let zoom = 0;
+      const scales = [1, 1.35, 1.75, 2.25, 3];
+      const adjust = (level) => {
+        zoom = Math.max(0, Math.min(scales.length - 1, level));
+        frame.classList.toggle('zoomed', zoom > 0);
+        frame.style.setProperty('--print-zoom', scales[zoom]);
+        frame.tabIndex = zoom ? 0 : -1;
+        smaller.disabled = zoom === 0;
+        larger.disabled = zoom === scales.length - 1;
+        if (!zoom) frame.scrollTo(0, 0);
+      };
+      const smaller = action('−', () => adjust(zoom - 1), 'tool');
+      const larger = action('+', () => adjust(zoom + 1), 'tool');
+      const reset = action(t.fit, () => adjust(0), 'tool print-fit-button');
+      const expand = action('↗', () => openImage(image), 'tool');
+      for (const [button, label] of [[smaller, t.zoomOut], [larger, t.zoom], [expand, t.fullImage]]) {
+        button.setAttribute('aria-label', label);
+        button.title = label;
+      }
       const explanation = el('details', 'print-explanation');
       explanation.append(el('summary', '', t.originalAbout), el('p', 'format-help', t.originalHelp));
+      tools.append(smaller, larger, reset, expand, explanation);
       const pdf = download(release, t.download);
       if (pdf) {
         pdf.setAttribute('aria-label', t.downloadOriginal);
         tools.append(pdf);
       }
-      tools.append(zoom, explanation);
       frame.append(image);
+      adjust(0);
       article.replaceChildren(heading, tools, frame);
       return;
     }
@@ -353,7 +476,7 @@
     if (first?.type === 'cover') {
       const cover = el('section', 'cover');
       const image = artwork(asset(first.src), '', 'cover-art');
-      image.firstElementChild.fetchPriority = 'high';
+      image.querySelector('img').fetchPriority = 'high';
       const headline = el('div', 'cover-copy');
       headline.append(el('p', 'eyebrow', epLabel), el('h1', '', title), el('p', '', translated(first.text)));
       const buttons = el('div', 'cover-actions');
@@ -375,6 +498,7 @@
       return;
     }
     const body = el('div', 'page-blocks');
+    const lead = el('div', 'scene-lead');
     const firstBlock = cuts[state.part - 2] ?? 0;
     const afterLast = cuts[state.part - 1] ?? page.blocks.length;
     const blocks = page.blocks.slice(firstBlock, afterLast);
@@ -382,7 +506,8 @@
     let ownArt;
     let frameCaption;
     let dialogue;
-    if (screens > 1) {
+    let contextFrame;
+    if (screens > 1 || blocks.some(block => block.type === 'speech')) {
       ownArt = blocks.find(block => block.type === 'art');
       const visual = ownArt || page.blocks.slice(0, firstBlock).findLast(block => block.type === 'art') ||
         page.blocks.find(block => block.type === 'art');
@@ -402,39 +527,96 @@
             frame.append(caption);
           }
         }
-        body.append(frame);
+        if (ownArt) body.append(frame);
+        else contextFrame = frame;
       }
       content = el('div', 'scene-copy');
     }
-    for (const block of blocks) {
-      if (block === ownArt || block === frameCaption || (dialogue && block.type === 'speech')) continue;
+    const visualIndex = ownArt ? blocks.indexOf(ownArt) : -1;
+    blocks.forEach((block, index) => {
+      if (block === ownArt || block === frameCaption || (dialogue && block.type === 'speech')) return;
       const node = renderBlock(block, t);
-      if (node) content.append(node);
-    }
+      if (node) (index < visualIndex && ['place', 'caption'].includes(block.type) ? lead : content).append(node);
+    });
+    if (lead.childElementCount) body.prepend(lead);
     if (content !== body && content.childElementCount) body.append(content);
+    if (contextFrame) body.append(contextFrame);
+    const image = body.querySelector('img');
+    if (image) {
+      const expand = action('↗', () => openImage(image), 'art-expand');
+      expand.setAttribute('aria-label', t.fullImage);
+      expand.title = t.fullImage;
+      heading.append(expand);
+    }
     article.replaceChildren(heading, body);
+    if (dialogue) {
+      const visual = dialogue.querySelector('img');
+      speechLayout.observe(visual);
+      dialogue.querySelectorAll('.speech-balloon').forEach(bubble => speechLayout.observe(bubble));
+      positionTails();
+    }
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      body.animate?.([{opacity: .7}, {opacity: 1}], {duration: 150});
+    }
   }
   function dialoguePanel(visual, lines, t) {
     const panel = el('div', 'dialogue-panel');
-    panel.classList.toggle('dialogue-panel--solo', lines.length === 1);
     const frame = art(visual.src, translated(visual.alt));
     frame.classList.add('dialogue-art');
-    const containedRatio = frames[asset(visual.src)]?.contain;
-    const artFraction = containedRatio ? Math.min(1, containedRatio * .75) : 1;
-    const leftmost = Math.min(...lines.map(line => line.anchor ?? .5));
-    panel.append(frame);
+    panel.dataset.layout = frame.dataset.layout;
+    const allBelow = lines.every(line => line.below) ||
+      (lines.length === 2 && lines[0].anchor?.x < lines[1].anchor?.x);
+    const group = el('div', 'bubble-group');
+    panel.append(frame, group);
     lines.forEach((line, index) => {
-      const anchor = line.anchor ?? .5;
       const bubble = renderBlock(line, t);
       bubble.classList.add('speech-balloon');
-      const position = (1 - artFraction) / 2 + anchor * artFraction;
-      bubble.style.setProperty('--speaker-x', (position * 100).toFixed(2) + '%');
-      bubble.dataset.edge = line.below || index > 0 ? 'below' : 'above';
-      bubble.dataset.side = (lines.length === 1 ? anchor < .5 : anchor === leftmost) ? 'left' : 'right';
-      if (bubble.dataset.edge === 'above') panel.insertBefore(bubble, frame);
-      else panel.append(bubble);
+      const anchor = line.anchor;
+      if (anchor && [anchor.x, anchor.y].every(value => Number.isFinite(value) && value >= 0 && value <= 1)) {
+        bubble.dataset.x = anchor.x;
+        bubble.dataset.y = anchor.y;
+      }
+      if (!allBelow && index === 0) {
+        bubble.dataset.edge = 'above';
+        panel.prepend(bubble);
+      } else {
+        bubble.dataset.edge = 'below';
+        group.append(bubble);
+      }
+      if (lines.length === 1 && panel.dataset.layout === 'portrait' && anchor &&
+          (anchor.x > .55 || anchor.x < .45)) {
+        panel.dataset.rail = anchor.x > .55 ? 'right' : 'left';
+      }
     });
     return panel;
+  }
+  function positionTails() {
+    const panel = article.querySelector('.dialogue-panel');
+    const image = panel?.querySelector('img');
+    if (!image) return;
+    const artRect = image.getBoundingClientRect();
+    const side = getComputedStyle(panel).getPropertyValue('--rail-active').trim() && panel.dataset.rail;
+    panel.querySelectorAll('.speech-balloon').forEach(bubble => {
+      bubble.removeAttribute('data-tail');
+      if (bubble.dataset.x === undefined || !artRect.width || !artRect.height) return;
+      const targetX = artRect.left + Number(bubble.dataset.x) * artRect.width;
+      const targetY = artRect.top + Number(bubble.dataset.y) * artRect.height;
+      const box = bubble.getBoundingClientRect();
+      const priorShift = parseFloat(bubble.style.getPropertyValue('--rail-shift')) || 0;
+      const unshiftedTop = box.top - priorShift;
+      const top = side && box.height <= artRect.height
+        ? Math.max(artRect.top, Math.min(artRect.bottom - box.height, targetY - box.height / 2))
+        : unshiftedTop;
+      bubble.style.setProperty('--rail-shift', top - unshiftedTop + 'px');
+      const axis = side ? targetY - top : targetX - box.left;
+      const extent = side ? box.height : box.width;
+      // A short tail is only shown if its projection points at the speaker.
+      const nearSide = !side || (side === 'left' ? Number(bubble.dataset.x) < .32 : Number(bubble.dataset.x) > .68);
+      if (nearSide && axis >= 21 && axis <= extent - 21) {
+        bubble.style.setProperty('--tail-position', axis + 'px');
+        bubble.dataset.tail = side || bubble.dataset.edge;
+      }
+    });
   }
   function renderBlock(block, t) {
     const text = translated(block.text);
@@ -450,7 +632,8 @@
         return el('p', 'panel ' + block.type, text);
       case 'speech': {
         const box = el('blockquote', 'speech');
-        if (block.speaker) box.append(el('span', 'block-label', t[block.speaker] || translated(block.speaker)));
+        const speaker = translated(block.speakerLabel) || t[block.speaker] || translated(block.speaker);
+        if (speaker) box.append(el('span', 'block-label', speaker));
         box.append(el('p', '', text));
         return box;
       }
@@ -511,16 +694,24 @@
     const t = ui();
     const menu = $('menuItems');
     menu.replaceChildren();
-    menu.append(el('h3', '', t.pages));
+
     order.forEach((page, i) => {
       const item = episode.pages[page - 1];
-      const jump = action('', () => {
-        dialog.close();
-        current({page});
-      }, 'jump');
-      jump.append(el('span', '', i + 1), document.createTextNode(translated(item.title)));
-      if (state.page === page) jump.setAttribute('aria-current', 'page');
-      menu.append(jump);
+      const count = state.mode === 'flow' ? partCount(page) : 1;
+      for (let part = 1; part <= count; part++) {
+        const jump = action('', () => {
+          dialog.close();
+          current({page, part});
+        }, 'jump');
+        const index = state.mode === 'flow' ? scenesIn(order.slice(0, i)) + part : i + 1;
+        const label = el('span', 'jump-label', translated(item.title));
+        if (count > 1) label.append(el('small', '', t.readingPart(part, count)));
+        jump.append(el('span', 'jump-number', index), label);
+        if (state.page === page && (state.mode === 'original' || state.part === part)) {
+          jump.setAttribute('aria-current', 'location');
+        }
+        menu.append(jump);
+      }
     });
     dialog.showModal();
     menu.querySelector('[aria-current]')?.scrollIntoView({block:'nearest'});
@@ -538,23 +729,60 @@
   $('contents').addEventListener('click', openMenu);
   $('position').addEventListener('click', openMenu);
   $('close').addEventListener('click', () => dialog.close());
-  $('flow').addEventListener('click', () => current({mode:'flow'}));
-  $('original').addEventListener('click', () => current({mode:'original'}));
+  $('flow').addEventListener('click', () => { if (state.mode !== 'flow') current({mode:'flow'}); });
+  $('original').addEventListener('click', () => { if (state.mode !== 'original') current({mode:'original'}); });
   function turn(offset) {
-    const part = state.part + offset;
-    if (part >= 1 && part <= partCount(state.page)) {
-      current({part});
-      return;
-    }
-    const page = order[order.indexOf(state.page) + offset];
-    if (page) current({page, part:offset < 0 ? partCount(page) : 1});
+    const target = adjacent(offset);
+    if (target) current(target);
   }
+  function applyFocusMode() {
+    document.body.classList.toggle('focus-reading', focusedReading);
+    for (const selector of controls) {
+      const control = $(selector) || document.querySelector('.' + selector);
+      control.inert = focusedReading;
+    }
+    $('settingsOpen').hidden = !episode;
+    $('showControls').hidden = !focusedReading;
+  }
+  function showControls() {
+    focusedReading = false;
+    applyFocusMode();
+    $('settingsOpen').focus();
+  }
+  function setTextSize(value) {
+    size = value;
+    document.documentElement.style.setProperty('--text-scale', value / 100);
+    save('text-size', value);
+    $('textSizes').querySelectorAll('button').forEach(button => {
+      button.setAttribute('aria-pressed', Number(button.dataset.size) === size);
+    });
+  }
+  for (const value of [100, 112, 125, 150]) {
+    const button = action(value + '%', () => setTextSize(value), 'tool');
+    button.dataset.size = value;
+    $('textSizes').append(button);
+  }
+  setTextSize([100, 112, 125, 150].includes(Number(saved('text-size'))) ? Number(saved('text-size')) : 100);
+  $('settingsOpen').addEventListener('click', () => settings.showModal());
+  $('settingsClose').addEventListener('click', () => settings.close());
+  $('focusToggle').addEventListener('click', () => {
+    settings.close();
+    focusedReading = true;
+    applyFocusMode();
+    $('showControls').focus({preventScroll: true});
+  });
+  $('showControls').addEventListener('click', showControls);
+  $('viewerClose').addEventListener('click', () => viewer.close());
+  viewer.addEventListener('close', () => {
+    if (document.fullscreenElement === viewer) document.exitFullscreen?.().catch(() => {});
+    $('viewerImage').replaceChildren();
+  });
   $('prev').addEventListener('click', () => turn(-1));
   $('next').addEventListener('click', () => turn(1));
   let swipe;
   document.addEventListener('pointerdown', (event) => {
     swipe = null;
-    if (!episode || state.mode !== 'flow' || dialog.open || !event.isPrimary || event.pointerType !== 'touch' ||
+    if (!episode || document.querySelector('dialog[open]') || event.target.closest('.zoomed') || !event.isPrimary || event.pointerType !== 'touch' ||
         event.target.closest('.masthead, #readerTools, #dock, a, button, textarea, input, select, [contenteditable]')) return;
     swipe = {id:event.pointerId, x:event.clientX, y:event.clientY};
   });
@@ -564,17 +792,25 @@
     const dx = event.clientX - swipe.x;
     const dy = event.clientY - swipe.y;
     swipe = null;
-    if (Math.abs(dx) >= 52 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+    if (!getSelection()?.toString() && Math.abs(dx) >= 55 && Math.abs(dx) > Math.abs(dy) * 1.5) {
       const forward = ui().direction === 'rtl' ? dx > 0 : dx < 0;
       turn(forward ? 1 : -1);
     }
   });
   document.addEventListener('keydown', (event) => {
-    if (!episode || dialog.open || event.altKey || event.metaKey || event.ctrlKey ||
-        event.target.closest('textarea, input, select, [contenteditable], .print-scroll.zoomed')) return;
-    if (event.key === 'ArrowLeft') turn(-1);
-    if (event.key === 'ArrowRight') turn(1);
+    if (!episode || document.querySelector('dialog[open]') || event.altKey || event.metaKey || event.ctrlKey ||
+        event.shiftKey || event.target.closest('textarea, input, select, [contenteditable], .print-scroll.zoomed')) return;
+    if (event.key === 'Escape' && focusedReading) showControls();
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      turn((event.key === 'ArrowRight') === (ui().direction !== 'rtl') ? 1 : -1);
+    }
   });
+  window.visualViewport?.addEventListener('resize', () => {
+    const typing = document.activeElement?.tagName === 'TEXTAREA';
+    document.body.classList.toggle('keyboard-open', typing && innerHeight - visualViewport.height > 100);
+  });
+  window.addEventListener('focusout', () => document.body.classList.remove('keyboard-open'));
   window.addEventListener('hashchange', () => {
     const next = fromURL();
     if (Object.keys(state).some(key => state[key] !== next[key])) select(next, {write:false,moveFocus:true});

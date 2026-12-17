@@ -45,6 +45,12 @@ window.questCatalog = [
         id: '01',
         number: 1,
         title: {ru: 'Квест: в поисках великого сокровища', en: 'Quest: In Search of the Great Treasure'},
+        description: {
+          ru: 'Миша и его друзья ищут сокровище и задаются вопросом, что для них по-настоящему ценно.',
+          en: 'Misha and his friends search for treasure and ask what truly matters to them.'
+        },
+        cover: {src: 'episodes/01/art/01-1.webp', alt: {ru: 'Друзья у витрины с сокровищами', en: 'Friends at a shop window full of treasure'}},
+        printSize: [1232, 1772],
         printRevision: 2,
         downloads: {ru: 'The-Great-Quest-RU.pdf', en: 'The-Great-Quest-EN.pdf'}
       }

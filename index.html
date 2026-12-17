@@ -5,37 +5,42 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1e293f">
 <meta name="description" content="Библиотека комиксов на русском и английском.">
-<link rel="manifest" href="manifest.webmanifest?v=2">
+<link rel="manifest" href="manifest.webmanifest?v=3">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<link rel="stylesheet" href="style.css?v=15">
+<link rel="stylesheet" href="fonts/inter.css">
+<link rel="stylesheet" href="style.css?v=20">
 <title>Комиксы</title>
-<script defer src="episodes/catalog.js?v=12"></script>
-<script defer src="episodes/framing.js?v=15"></script>
-<script defer src="locales.js?v=12"></script>
-<script defer src="reader.js?v=15"></script>
+<script defer src="episodes/catalog.js?v=20"></script>
+<script defer src="episodes/framing.js?v=20"></script>
+<script defer src="locales.js?v=20"></script>
+<script defer src="reader.js?v=20"></script>
 </head>
 <body>
 <a class="skip" href="#page" id="skip">К чтению</a>
 <header class="masthead">
   <div class="mast-inner">
     <button class="wordmark" id="home"><img src="icons/icon-192.png" alt="" width="32" height="32"><span id="brand">Все комиксы</span></button>
+    <button id="seriesBack" type="button" hidden></button>
+    <span id="readerTitle" hidden></span>
     <div class="languages">
       <span class="language-icon" aria-hidden="true">🌐</span>
       <select id="languages" aria-label="Язык"></select>
     </div>
+    <button class="settings-button" id="settingsOpen" aria-haspopup="dialog" hidden>Aa</button>
   </div>
 </header>
+<button id="showControls" class="show-controls" hidden></button>
 <main class="reader">
-  <button class="library-back" id="seriesBack" type="button" hidden></button>
   <div class="tools" id="readerTools" hidden>
     <button id="contents" aria-haspopup="dialog">Содержание</button>
     <div class="modes" id="modes" role="group" aria-label="Режим чтения">
       <button id="flow">Читать</button><button id="original">Оригинал</button>
     </div>
   </div>
-  <article id="page" tabindex="-1" aria-live="polite" aria-busy="true"></article>
+  <article id="page" tabindex="-1" aria-busy="true"></article>
   <noscript>Включите JavaScript, чтобы читать комикс. Enable JavaScript to read the comic.</noscript>
+  <span id="sceneStatus" class="visually-hidden" role="status"></span>
 </main>
 <nav class="dock" id="dock" hidden aria-label="Страницы">
   <div class="dock-inner">
@@ -47,6 +52,15 @@
 <dialog id="menu" aria-labelledby="menuTitle">
   <div class="dialog-head"><h2 id="menuTitle">Содержание</h2><button id="close" autofocus>×</button></div>
   <div id="menuItems"></div>
+</dialog>
+<dialog id="settings" aria-labelledby="settingsTitle">
+  <div class="dialog-head"><h2 id="settingsTitle"></h2><button id="settingsClose">×</button></div>
+  <fieldset><legend id="textSizeLabel"></legend><div class="size-choices" id="textSizes"></div></fieldset>
+  <button id="focusToggle"></button>
+</dialog>
+<dialog class="viewer" id="viewer" aria-labelledby="viewerTitle">
+  <div class="dialog-head"><h2 id="viewerTitle"></h2><button id="viewerClose">×</button></div>
+  <div class="viewer-image" id="viewerImage"></div>
 </dialog>
 </body>
 </html>

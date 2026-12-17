@@ -17,6 +17,10 @@ window.questLocales = {
     zoom: 'Увеличить', fit: 'Вписать страницу', verse: 'Слова из Библии', question: 'Вопрос для обсуждения',
     notes: 'Заметки сохраняются в этом браузере.', notesLabel: 'Твои заметки',
     misha: 'Миша', friend: 'Подруга',
+    settings: 'Настройки чтения', closeDialog: 'Закрыть', textSize: 'Размер текста',
+    hideControls: 'Скрыть панели', showControls: 'Показать панели', fullImage: 'Открыть изображение целиком',
+    imageError: 'Изображение не загрузилось.', retry: 'Повторить', zoomOut: 'Уменьшить',
+    scene: 'Сцена', readProgress: 'Прогресс чтения',
     loadError: 'Не удалось открыть выпуск. Попробуй обновить страницу.'
   },
   en: {
@@ -37,6 +41,10 @@ window.questLocales = {
     zoom: 'Zoom in', fit: 'Fit page', verse: 'Words from the Bible', question: 'Let’s talk',
     notes: 'Notes are saved in this browser.', notesLabel: 'Your notes',
     misha: 'Misha', friend: 'Friend',
+    settings: 'Reading settings', closeDialog: 'Close', textSize: 'Text size',
+    hideControls: 'Hide controls', showControls: 'Show controls', fullImage: 'View full image',
+    imageError: 'The image couldn’t load.', retry: 'Retry', zoomOut: 'Zoom out',
+    scene: 'Scene', readProgress: 'Reading progress',
     loadError: 'Could not open the episode. Try refreshing the page.'
   }
 };
