@@ -84,7 +84,11 @@ window.questCatalog = [
         practice: 'Help them think of one phrase for a difficult conversation: a way to show they heard the other person, disagree calmly, or admit a mistake. Later, ask where that phrase might come in handy.'
       }
     },
-    cover: {src: 'series/the-house-that-listens.webp', alt: {ru: 'Обложка с дверью школьной библиотеки', en: 'Cover featuring the school library door'}},
+    cover: {
+      src: 'series/the-house-that-listens.webp',
+      localizedSrc: {en: 'series/the-house-that-listens-en.webp'},
+      alt: {ru: 'Обложка с дверью школьной библиотеки', en: 'The House That Listens, Episode I. Cover featuring a school library door.'}
+    },
     planned: {
       ru: ['Жизнь и смерть во власти языка'],
       en: ['Life and Death Are in the Power of the Tongue']

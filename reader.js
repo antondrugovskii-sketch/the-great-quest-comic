@@ -335,7 +335,7 @@
     for (const series of catalog) {
       const section = el('section', 'library-series');
       if (series.cover) {
-        section.append(artwork(series.cover.src, translated(series.cover.alt) || '', 'series-art'));
+        section.append(artwork(series.cover.localizedSrc?.[state.lang] ?? series.cover.src, translated(series.cover.alt) || '', 'series-art'));
       }
       const header = el('header', 'series-head');
       header.append(el('p', 'series-count', t.count(series.count)), el('h2', '', translated(series.title)));
@@ -359,7 +359,7 @@
     text.append(el('p', 'eyebrow', t.count(series.count)), el('h1', '', title));
     if (series.description) text.append(el('p', 'series-description', translated(series.description)));
     if (series.cover) {
-      heading.append(artwork(series.cover.src, translated(series.cover.alt) || '', 'series-thumbnail'));
+      heading.append(artwork(series.cover.localizedSrc?.[state.lang] ?? series.cover.src, translated(series.cover.alt) || '', 'series-thumbnail'));
     }
     heading.append(text);
     const entries = new Map(series.episodes.map(release => [release.number, release]));
