@@ -161,3 +161,39 @@ window.questCatalog = [
   series.planned.ru[3] = "Навигатор. Слово Бога в большом городе";
   series.planned.en[3] = "Finding Our Way: God’s Word in the City";
 }
+
+{
+  const series = window.questCatalog.find(item => item.id === "discipleship");
+  series.episodes.push({
+  "id": "04",
+  "number": 4,
+  "title": {
+    "ru": "Навигатор. Слово Бога в большом городе",
+    "en": "Finding Our Way: God’s Word in the City"
+  },
+  "description": {
+    "ru": "Друзья идут на встречу, где собирались вместе читать Библию, но телефон перестаёт загружать карту. Пока они ищут дорогу, выясняется, что и в разговоре легко принять первую догадку за правду. История о том, как проверять услышанное по Писанию и выбирать следующий шаг.",
+    "en": "The friends are on their way to read the Bible together when their phone stops loading the map. As they look for the right way, they discover how easy it is to take a first guess for the truth. A story about checking what we hear against Scripture and choosing what to do next."
+  },
+  "printSize": [
+    1232,
+    1772
+  ],
+  "printRevision": 1,
+  "downloads": {
+    "ru": "The-Great-Quest-04-RU.pdf",
+    "en": "The-Great-Quest-04-EN.pdf"
+  },
+  "cover": {
+    "src": "episodes/04/art/E04-C01.webp",
+    "alt": {
+      "ru": "Четверо друзей у перекрёстка, подруга держит бумажную карту.",
+      "en": "Four friends at an intersection, one holding a paper map."
+    }
+  }
+});
+  series.planned.ru[3] = "Навигатор. Слово Бога в большом городе";
+  series.planned.en[3] = "Finding Our Way: God’s Word in the City";
+  series.planned.ru[4] = "Сигнал потерян";
+  series.planned.en[4] = "Signal Lost";
+}
