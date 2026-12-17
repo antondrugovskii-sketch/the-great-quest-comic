@@ -197,3 +197,39 @@ window.questCatalog = [
   series.planned.ru[4] = "Сигнал потерян";
   series.planned.en[4] = "Signal Lost";
 }
+
+{
+  const series = window.questCatalog.find(item => item.id === "discipleship");
+  series.episodes.push({
+  "id": "05",
+  "number": 5,
+  "title": {
+    "ru": "Сигнал потерян",
+    "en": "Signal Lost"
+  },
+  "description": {
+    "ru": "На школьной выставке общий макет неожиданно оказывается подписан именем одного человека. Пока друзья выясняют, что произошло, им становится ясно, почему после ошибки так тянет спрятаться. История о честности, ответственности и надежде, которую даёт Иисус.",
+    "en": "At the school exhibition, a model four friends built together is listed under just one name. As they work out what happened, they discover why hiding can feel easier than admitting what we’ve done. A story about honesty, responsibility, and the hope Jesus gives."
+  },
+  "printSize": [
+    1232,
+    1772
+  ],
+  "printRevision": 1,
+  "downloads": {
+    "ru": "The-Great-Quest-05-RU.pdf",
+    "en": "The-Great-Quest-05-EN.pdf"
+  },
+  "cover": {
+    "src": "episodes/05/art/E05-C01.webp",
+    "alt": {
+      "ru": "Четверо друзей у выставочного макета.",
+      "en": "Four friends stand by their model at the school exhibition."
+    }
+  }
+});
+  series.planned.ru[4] = "Сигнал потерян";
+  series.planned.en[4] = "Signal Lost";
+  series.planned.ru[5] = "Цена любви: история одного предательства";
+  series.planned.en[5] = "The Cost of Love: A Story of Betrayal";
+}
