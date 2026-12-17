@@ -51,7 +51,7 @@ window.questCatalog = [
         },
         cover: {src: 'episodes/01/art/01-1.webp', alt: {ru: 'Друзья у витрины с сокровищами', en: 'Friends at a shop window full of treasure'}},
         printSize: [1232, 1772],
-        printRevision: 6,
+        printRevision: 7,
         downloads: {ru: 'The-Great-Quest-RU.pdf', en: 'The-Great-Quest-EN.pdf'}
       },
       {
@@ -80,7 +80,7 @@ window.questCatalog = [
           1232,
           1772
         ],
-        "printRevision": 5,
+        "printRevision": 6,
         "downloads": {
           "ru": "The-Great-Quest-02-RU.pdf",
           "en": "The-Great-Quest-02-EN.pdf"
@@ -151,7 +151,7 @@ window.questCatalog = [
     1232,
     1772
   ],
-  "printRevision": 2,
+  "printRevision": 3,
   "downloads": {
     "ru": "The-Great-Quest-03-RU.pdf",
     "en": "The-Great-Quest-03-EN.pdf"
@@ -191,7 +191,7 @@ window.questCatalog = [
     1232,
     1772
   ],
-  "printRevision": 2,
+  "printRevision": 3,
   "downloads": {
     "ru": "The-Great-Quest-04-RU.pdf",
     "en": "The-Great-Quest-04-EN.pdf"
@@ -231,7 +231,7 @@ window.questCatalog = [
     1232,
     1772
   ],
-  "printRevision": 2,
+  "printRevision": 3,
   "downloads": {
     "ru": "The-Great-Quest-05-RU.pdf",
     "en": "The-Great-Quest-05-EN.pdf"
