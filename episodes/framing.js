@@ -11,7 +11,10 @@ window.questFrames = {
   'episodes/01/art/12-1.webp': {width: 1250, height: 1214, widths: questMobileWidths, layout: 'multi-panel'},
   'episodes/01/art/13-1.webp': {width: 1049, height: 1059, widths: questMobileWidths, layout: 'portrait'},
   'episodes/01/art/14-1.webp': {width: 1145, height: 1342, widths: questMobileWidths, layout: 'portrait'},
-  'episodes/01/art/15-1.webp': {width: 1086, height: 294, widths: questMobileWidths, layout: 'panorama'},
+  'episodes/01/art/15-1.webp': {
+    width: 1086, height: 294, widths: questMobileWidths, layout: 'panorama',
+    mobile: {src: 'episodes/01/art/15-1-mobile.webp', width: 1000, height: 800}
+  },
   'episodes/01/art/15-2.webp': {width: 1086, height: 294, widths: questMobileWidths, layout: 'panorama'},
   'episodes/01/art/15-3.webp': {width: 1086, height: 294, widths: questMobileWidths, layout: 'panorama'},
   'episodes/01/art/15-4.webp': {width: 1086, height: 294, widths: questMobileWidths, layout: 'panorama'},

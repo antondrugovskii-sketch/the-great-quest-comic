@@ -63,6 +63,11 @@
   function handleImageError(container, image) {
     const source = image.getAttribute('src');
     image.addEventListener('error', () => {
+      const alternate = image.parentElement.querySelector('source');
+      if (alternate && image.currentSrc === new URL(alternate.srcset, document.baseURI).href) {
+        alternate.remove();
+        return;
+      }
       if (image.srcset) {
         image.removeAttribute('srcset');
         return;
@@ -80,9 +85,14 @@
   }
   function openImage(image) {
     const t = ui();
-    const enlarged = imageElement(image.src, image.alt, {width: Number(image.getAttribute('width')), height: Number(image.getAttribute('height'))});
+    const alternate = image.parentElement.querySelector('source');
+    const mobile = alternate && image.currentSrc === new URL(alternate.srcset, document.baseURI).href;
+    const format = mobile ? alternate : image;
+    const enlarged = imageElement(mobile ? image.currentSrc : image.src, image.alt, {
+      width: Number(format.getAttribute('width')), height: Number(format.getAttribute('height'))
+    });
     const visual = el('div', 'art-visual');
-    const inset = image.parentElement.querySelector('.art-inset');
+    const inset = image.closest('.art-visual')?.querySelector('.art-inset');
     visual.append(enlarged);
     if (inset) {
       visual.style.setProperty('--image-ratio', enlarged.width / enlarged.height);
@@ -111,7 +121,18 @@
     const visual = el('div', 'art-visual');
     if (format.coverFocus && className === 'series-art') img.style.objectPosition = format.coverFocus;
     handleImageError(visual, img);
-    visual.append(img);
+    if (format.mobile) {
+      const picture = el('picture');
+      const alternate = el('source');
+      alternate.media = '(max-width: 36rem)';
+      alternate.srcset = format.mobile.src;
+      alternate.width = format.mobile.width;
+      alternate.height = format.mobile.height;
+      picture.append(alternate, img);
+      visual.append(picture);
+    } else {
+      visual.append(img);
+    }
     if (inset) {
       const panel = el('div', 'art-inset');
       const [left, top, width, height] = inset.bounds;
