@@ -51,7 +51,7 @@ window.questCatalog = [
         },
         cover: {src: 'episodes/01/art/01-1.webp', alt: {ru: 'Друзья у витрины с сокровищами', en: 'Friends at a shop window full of treasure'}},
         printSize: [1232, 1772],
-        printRevision: 4,
+        printRevision: 5,
         downloads: {ru: 'The-Great-Quest-RU.pdf', en: 'The-Great-Quest-EN.pdf'}
       }
     ]
