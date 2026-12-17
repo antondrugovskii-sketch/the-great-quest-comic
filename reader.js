@@ -47,7 +47,7 @@
     if (window.questEpisodes?.[id]) return Promise.resolve(window.questEpisodes[id]);
     if (!scripts.has(id)) {
       const script = el('script');
-      script.src = 'episodes/' + id + '/episode.js?v=13';
+      script.src = 'episodes/' + id + '/episode.js?v=14';
       scripts.set(id, new Promise((resolve, reject) => {
         script.onload = () => window.questEpisodes?.[id] ? resolve(window.questEpisodes[id]) : reject();
         script.onerror = reject;
@@ -378,20 +378,48 @@
     const blocks = page.blocks.slice(firstBlock, afterLast);
     let content = body;
     let ownArt;
+    let dialogue;
     if (screens > 1) {
       ownArt = blocks.find(block => block.type === 'art');
       const visual = ownArt || page.blocks.slice(0, firstBlock).findLast(block => block.type === 'art') ||
         page.blocks.find(block => block.type === 'art');
-      if (visual) body.append(art(visual.src, translated(visual.alt), !ownArt));
+      const lines = blocks.filter(block => block.type === 'speech');
+      if (visual && lines.length) {
+        dialogue = dialoguePanel(visual, lines, t);
+        body.append(dialogue);
+      } else if (visual) body.append(art(visual.src, translated(visual.alt), !ownArt));
       content = el('div', 'scene-copy');
     }
     for (const block of blocks) {
-      if (block === ownArt) continue;
+      if (block === ownArt || (dialogue && block.type === 'speech')) continue;
       const node = renderBlock(block, t);
       if (node) content.append(node);
     }
     if (content !== body && content.childElementCount) body.append(content);
     article.replaceChildren(heading, body);
+  }
+  function dialoguePanel(visual, lines, t) {
+    const panel = el('div', 'dialogue-panel');
+    panel.classList.toggle('dialogue-panel--solo', lines.length === 1);
+    const frame = art(visual.src, translated(visual.alt));
+    frame.classList.add('dialogue-art');
+    if (visual.dialogueFrame) {
+      frame.style.setProperty('--dialogue-ratio', visual.dialogueFrame.ratio);
+      frame.style.setProperty('--dialogue-focus', visual.dialogueFrame.focus + '%');
+    }
+    const leftmost = Math.min(...lines.map(line => line.anchor ?? .5));
+    panel.append(frame);
+    lines.forEach((line, index) => {
+      const anchor = line.anchor ?? .5;
+      const bubble = renderBlock(line, t);
+      bubble.classList.add('speech-balloon');
+      bubble.style.setProperty('--speaker-x', Math.round(anchor * 100) + '%');
+      bubble.dataset.edge = line.below || index > 0 ? 'below' : 'above';
+      bubble.dataset.side = (lines.length === 1 ? anchor < .5 : anchor === leftmost) ? 'left' : 'right';
+      if (bubble.dataset.edge === 'above') panel.insertBefore(bubble, frame);
+      else panel.append(bubble);
+    });
+    return panel;
   }
   function renderBlock(block, t) {
     const text = translated(block.text);

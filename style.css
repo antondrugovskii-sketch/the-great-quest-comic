@@ -527,3 +527,66 @@ body:has(.swipe-reader) { touch-action: pan-y pinch-zoom; }
   .scene-reader .scene-context img { max-height: min(22svh, 175px); }
   .scene-reader .scene-copy > :is(.panel, .speech, .verse, .example) { padding: .7rem .85rem; }
 }
+
+/* Dialogue and illustration share a panel. The bubble tails stay in
+   the gutter so translated text cannot cover the artwork. */
+.scene-reader .page-blocks:has(> .dialogue-panel) { display: block; }
+.scene-reader .dialogue-panel + .scene-copy { margin-top: .65rem; }
+.dialogue-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  min-width: 0;
+}
+.scene-reader .dialogue-panel .dialogue-art {
+  width: 100%;
+  margin: 0;
+}
+.scene-reader .dialogue-art img {
+  width: 100%;
+  max-height: none;
+  aspect-ratio: var(--dialogue-ratio, 1.35);
+  object-fit: cover;
+  object-position: center var(--dialogue-focus, 55%);
+}
+.scene-reader .dialogue-panel .speech-balloon {
+  position: relative;
+  margin: 0;
+  padding: .7rem .9rem;
+  border: 2px solid var(--navy);
+  border-radius: 21px;
+  background: var(--paper);
+  font-size: 1.15rem;
+  line-height: 1.45;
+}
+.speech-balloon::after {
+  content: '';
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  left: clamp(21px, var(--speaker-x), calc(100% - 21px));
+  transform: translateX(-50%) rotate(45deg);
+  border: 2px solid var(--navy);
+  background: var(--paper);
+}
+.speech-balloon[data-edge="above"]::after { bottom: -9px; border-width: 0 2px 2px 0; }
+.speech-balloon[data-edge="below"]::after { top: -9px; border-width: 2px 0 0 2px; }
+@media (min-width: 800px) {
+  .dialogue-panel {
+    display: grid;
+    grid-template-columns: minmax(0,.88fr) minmax(0,1.6fr) minmax(0,.88fr);
+    align-items: center;
+  }
+  .dialogue-panel--solo:has([data-side="left"]) { grid-template-columns: minmax(0,1fr) minmax(0,1.65fr); }
+  .dialogue-panel--solo:has([data-side="right"]) { grid-template-columns: minmax(0,1.65fr) minmax(0,1fr); }
+  .dialogue-panel .dialogue-art { grid-row: 1; grid-column: 2; }
+  .dialogue-panel--solo:has([data-side="right"]) .dialogue-art { grid-column: 1; }
+  .dialogue-panel .speech-balloon { grid-row: 1; }
+  .dialogue-panel .speech-balloon[data-side="left"] { grid-column: 1; }
+  .dialogue-panel .speech-balloon[data-side="right"] { grid-column: -2; }
+  .dialogue-panel:not(.dialogue-panel--solo) .speech-balloon[data-edge="above"] { align-self: start; }
+  .dialogue-panel:not(.dialogue-panel--solo) .speech-balloon[data-edge="below"] { align-self: end; }
+  .dialogue-panel .speech-balloon::after { top: 50%; bottom: auto; transform: translateY(-50%) rotate(45deg); }
+  .dialogue-panel .speech-balloon[data-side="left"]::after { left: auto; right: -9px; border-width: 2px 2px 0 0; }
+  .dialogue-panel .speech-balloon[data-side="right"]::after { left: -9px; border-width: 0 0 2px 2px; }
+}

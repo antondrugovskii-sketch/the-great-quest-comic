@@ -254,6 +254,10 @@ window.questEpisodes["01"] = {
           "alt": {
             "ru": "Миша и друзья в осеннем парке.",
             "en": "Misha and his friends in an autumn park."
+          },
+          "dialogueFrame": {
+            "ratio": 1.34,
+            "focus": 50
           }
         },
         {
@@ -262,7 +266,8 @@ window.questEpisodes["01"] = {
             "ru": "Миш, ты опять завис? Ищешь что-то важное или просто листаешь от скуки?",
             "en": "Misha, zoning out again? Looking for something important, or just scrolling because you’re bored?"
           },
-          "speaker": "friend"
+          "speaker": "friend",
+          "anchor": 0.55
         },
         {
           "type": "question",
@@ -289,6 +294,10 @@ window.questEpisodes["01"] = {
           "alt": {
             "ru": "Друзья на набережной.",
             "en": "Friends on the riverside."
+          },
+          "dialogueFrame": {
+            "ratio": 2.399,
+            "focus": 50
           }
         },
         {
@@ -297,7 +306,8 @@ window.questEpisodes["01"] = {
             "ru": "Иногда мы словно случайные пиксели. Кому до нас есть дело?",
             "en": "Are we just random pixels? Does anyone care about us?"
           },
-          "speaker": "misha"
+          "speaker": "misha",
+          "anchor": 0.44
         },
         {
           "type": "art",
@@ -305,6 +315,10 @@ window.questEpisodes["01"] = {
           "alt": {
             "ru": "Миша и подруга разговаривают, двое друзей слушают.",
             "en": "Misha and his friend talk while the other two listen."
+          },
+          "dialogueFrame": {
+            "ratio": 2.399,
+            "focus": 50
           }
         },
         {
@@ -313,7 +327,8 @@ window.questEpisodes["01"] = {
             "ru": "Мы здесь не случайно? Что говорит Библия?",
             "en": "Are we here for a reason? What does the Bible say?"
           },
-          "speaker": "friend"
+          "speaker": "friend",
+          "anchor": 0.74
         },
         {
           "type": "speech",
@@ -321,7 +336,8 @@ window.questEpisodes["01"] = {
             "ru": "Получается, Бог выбрал время моей жизни, чтобы я искал Его?",
             "en": "So God chose this time for me to be alive, so I could seek Him?"
           },
-          "speaker": "misha"
+          "speaker": "misha",
+          "anchor": 0.25
         },
         {
           "type": "scripture",
@@ -359,6 +375,10 @@ window.questEpisodes["01"] = {
           "alt": {
             "ru": "Миша и подруга разговаривают на кухне.",
             "en": "Misha and his friend talk in the kitchen."
+          },
+          "dialogueFrame": {
+            "ratio": 1.34,
+            "focus": 56
           }
         },
         {
@@ -367,7 +387,8 @@ window.questEpisodes["01"] = {
             "ru": "А ты искал Его всем сердцем? Помнишь, как готовился к кибертурниру: каждый день, не сдаваясь?",
             "en": "Have you been seeking Him with all your heart? Remember how you trained for that esports tournament: every day, without giving up?"
           },
-          "speaker": "friend"
+          "speaker": "friend",
+          "anchor": 0.18
         },
         {
           "type": "speech",
@@ -375,7 +396,8 @@ window.questEpisodes["01"] = {
             "ru": "Я готовился каждый день. А Бога искал лишь время от времени…",
             "en": "I trained every day. But I only sought God now and then…"
           },
-          "speaker": "misha"
+          "speaker": "misha",
+          "anchor": 0.8
         },
         {
           "type": "scripture",
@@ -420,6 +442,10 @@ window.questEpisodes["01"] = {
           "alt": {
             "ru": "Продавец помогает Мише достать товар с высокой полки.",
             "en": "A clerk helps Misha reach an item on a high shelf."
+          },
+          "dialogueFrame": {
+            "ratio": 1.34,
+            "focus": 44
           }
         },
         {
@@ -428,7 +454,8 @@ window.questEpisodes["01"] = {
             "ru": "Смотри, ты попросил помощи — и получил её. Если хочешь найти Бога, нужно начать с Ним разговаривать. Это и есть молитва.",
             "en": "See? You asked for help — and received it. If you want to find God, start talking to Him. That is prayer."
           },
-          "speaker": "friend"
+          "speaker": "friend",
+          "anchor": 0.13
         },
         {
           "type": "scripture",
@@ -480,6 +507,10 @@ window.questEpisodes["01"] = {
           "alt": {
             "ru": "Друзья рассматривают открытую Библию в классе.",
             "en": "The friends look at an open Bible in a classroom."
+          },
+          "dialogueFrame": {
+            "ratio": 1.34,
+            "focus": 67
           }
         },
         {
@@ -488,7 +519,8 @@ window.questEpisodes["01"] = {
             "ru": "Хочу разобраться сам: читать Библию и проверять, что в ней сказано.",
             "en": "I want to find out for myself: read the Bible and check what it says."
           },
-          "speaker": "misha"
+          "speaker": "misha",
+          "anchor": 0.42
         },
         {
           "type": "speech",
@@ -496,7 +528,8 @@ window.questEpisodes["01"] = {
             "ru": "А помнишь верийцев? Почему они каждый день проверяли услышанное по Писанию?",
             "en": "Remember the Bereans? Why did they check what they heard against the Scriptures every day?"
           },
-          "speaker": "friend"
+          "speaker": "friend",
+          "anchor": 0.76
         },
         {
           "type": "scripture",
@@ -534,6 +567,10 @@ window.questEpisodes["01"] = {
           "alt": {
             "ru": "Два кадра в метро, где друзья замечают разные пути.",
             "en": "Two subway panels show the friends noticing different routes."
+          },
+          "dialogueFrame": {
+            "ratio": 1.22,
+            "focus": 82
           }
         },
         {
@@ -542,7 +579,9 @@ window.questEpisodes["01"] = {
             "ru": "А если не идти за толпой, как понять, какой путь верный?",
             "en": "If we don’t just follow the crowd, how do we know which way is right?"
           },
-          "speaker": "friend"
+          "speaker": "friend",
+          "anchor": 0.76,
+          "below": true
         },
         {
           "type": "scripture",
@@ -594,6 +633,10 @@ window.questEpisodes["01"] = {
           "alt": {
             "ru": "Четверо друзей остановились у витрины с золотым сундуком.",
             "en": "Four friends stop at a shop window with a golden chest."
+          },
+          "dialogueFrame": {
+            "ratio": 1.34,
+            "focus": 66
           }
         },
         {
@@ -602,7 +645,8 @@ window.questEpisodes["01"] = {
             "ru": "Каким должно быть сокровище, чтобы я с радостью отдал всё ради него?",
             "en": "How great would a treasure have to be for me to give up everything for it with joy?"
           },
-          "speaker": "misha"
+          "speaker": "misha",
+          "anchor": 0.39
         },
         {
           "type": "speech",
@@ -610,7 +654,8 @@ window.questEpisodes["01"] = {
             "ru": "Ради чего ты уже жертвовал временем или сном? А что для тебя по-настоящему ценно?",
             "en": "What have you given up your time or sleep for? What matters most to you?"
           },
-          "speaker": "friend"
+          "speaker": "friend",
+          "anchor": 0.63
         },
         {
           "type": "scripture",
@@ -655,6 +700,10 @@ window.questEpisodes["01"] = {
           "alt": {
             "ru": "Четверо друзей беседуют в автобусе.",
             "en": "Four friends talk on a bus."
+          },
+          "dialogueFrame": {
+            "ratio": 1.34,
+            "focus": 69
           }
         },
         {
@@ -663,7 +712,8 @@ window.questEpisodes["01"] = {
             "ru": "Как думаешь, где найти друзей, с которыми можно читать Библию и задавать вопросы?",
             "en": "Where do you think we could find friends to read the Bible with and ask questions together?"
           },
-          "speaker": "friend"
+          "speaker": "friend",
+          "anchor": 0.38
         },
         {
           "type": "list",
