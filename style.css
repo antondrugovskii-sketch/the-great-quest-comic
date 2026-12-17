@@ -287,13 +287,13 @@ dialog::backdrop { background: #111c32ba; }
   .episode-entry .series-coming { padding-inline: .45rem; font-size: .76rem; }
 }
 
-.mentor-guide {
+:is(.mentor-guide,.series-about) {
   margin: 0 0 1.15rem;
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--paper);
 }
-.mentor-guide summary {
+:is(.mentor-guide,.series-about) summary {
   min-height: 48px;
   padding: .69rem .95rem;
   border-radius: 8px;
@@ -301,9 +301,9 @@ dialog::backdrop { background: #111c32ba; }
   font-weight: 800;
   cursor: pointer;
 }
-.mentor-guide summary::marker { color: var(--subtle); }
-.mentor-guide summary:hover { text-decoration: underline; text-underline-offset: .18em; }
-.mentor-guide[open] summary {
+:is(.mentor-guide,.series-about) summary::marker { color: var(--subtle); }
+:is(.mentor-guide,.series-about) summary:hover { text-decoration: underline; text-underline-offset: .18em; }
+:is(.mentor-guide,.series-about)[open] summary {
   background: var(--gold);
   border-radius: 7px 7px 0 0;
 }
@@ -470,4 +470,13 @@ body:has(.swipe-reader) { touch-action: pan-y pinch-zoom; }
   .reader:has(.scene-reader) { padding-bottom: calc(3.75rem + env(safe-area-inset-bottom)); }
   .scene-reader .page-blocks { line-height: 1.45; }
   .scene-reader .page-blocks:has(.panel, .speech) .art img { max-height: min(29svh, 360px); }
+}
+
+.series-credits { margin-top: .85rem; padding-top: .75rem; border-top: 1px solid var(--line); }
+.series-credits h2, .series-list-title { font-size: 1.1rem; margin-bottom: .4rem; }
+.series-credits p + p { margin-top: .5rem; }
+.series-list-title { margin-top: 1.1rem; }
+.release-actions .action:hover, .cover-actions .action:hover, .opener .action:hover {
+  text-decoration: none;
+  box-shadow: inset 0 0 0 2px currentColor;
 }

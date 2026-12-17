@@ -4,6 +4,24 @@ window.questCatalog = [
     title: {ru: 'Основы ученичества', en: 'Foundations of Discipleship'},
     cover: {src: 'episodes/01/art/01-1.webp', alt: {ru: 'Четверо друзей у витрины с сокровищами', en: 'Four friends at a shop window full of treasure'}},
     count: 11,
+    about: {
+      ru: {
+        summary: 'В 11 эпизодах Миша и друзья разбираются в основах христианства. Они задают вопросы, читают Библию и пробуют применить прочитанное в обычных ситуациях. Названия выпусков собраны ниже.',
+        credits: [
+          'Антон Друговский — автор идеи. Костас Константину — технический директор. Анастасия Павленко — редактор первого выпуска.',
+          '© 2026 Антон Друговский и Костас Константину. Первое издание, 2026.',
+          'В русском издании цитаты из Писания приведены по Синодальному переводу.'
+        ]
+      },
+      en: {
+        summary: 'Over 11 episodes, Misha and his friends explore the foundations of Christianity. They ask questions, read the Bible, and try putting what they learn into practice. The episode list is below.',
+        credits: [
+          'Anton Drugovsky — original concept. Costas Constantinou — technical director. Anastasia Pavlenko — editor of the first episode.',
+          '© 2026 Anton Drugovsky and Costas Constantinou. First edition, 2026.',
+          'Scripture quotations in the English edition are from the Berean Standard Bible (BSB).'
+        ]
+      }
+    },
     mentorGuide: {
       ru: {
         intro: 'Комикс даёт повод поговорить о вере и решениях, которые подросток принимает каждый день. Предложите прочитать один выпуск вместе с вами или самостоятельно.',
@@ -36,6 +54,16 @@ window.questCatalog = [
     id: 'the-house-that-listens',
     title: {ru: 'Дом, который слышит', en: 'The House That Listens'},
     description: {ru: 'О характере Иисуса', en: 'About the character of Jesus'},
+    about: {
+      ru: {
+        summary: 'Восьмисерийный комикс о характере Иисуса и культуре речи. Через знакомые подросткам ситуации серия помогает обсудить, как слушать, говорить честно и поддерживать друг друга.',
+        credits: ['Проект команды Комикс Черч.']
+      },
+      en: {
+        summary: 'An eight-episode comic about Jesus’ character and how we speak to one another. Familiar situations give teens a way to talk about listening, speaking honestly and supporting each other.',
+        credits: ['A project by the Comic Church team.']
+      }
+    },
     mentorGuide: {
       ru: {
         intro: 'Эта серия помогает говорить о характере Иисуса через ситуации, знакомые подростку. Выберите один эпизод и обсудите одну сцену, на которой подросток захочет остановиться.',

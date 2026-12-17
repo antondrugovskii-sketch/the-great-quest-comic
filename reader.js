@@ -16,7 +16,7 @@
   };
   const state = {id: null, seriesId: null, lang: 'ru', mode: 'flow', page: 1, part: 1};
   const scripts = new Map();
-  const openedMentorGuides = new Set();
+  const openSeriesPanels = new Map();
   let episode;
   let order = [];
   let selection = 0;
@@ -47,7 +47,7 @@
     if (window.questEpisodes?.[id]) return Promise.resolve(window.questEpisodes[id]);
     if (!scripts.has(id)) {
       const script = el('script');
-      script.src = 'episodes/' + id + '/episode.js?v=11';
+      script.src = 'episodes/' + id + '/episode.js?v=12';
       scripts.set(id, new Promise((resolve, reject) => {
         script.onload = () => window.questEpisodes?.[id] ? resolve(window.questEpisodes[id]) : reject();
         script.onerror = reject;
@@ -82,21 +82,28 @@
   }
   async function select(next, {write = true, moveFocus = false} = {}) {
     const request = ++selection;
-    const guide = article.querySelector('.mentor-guide');
-    if (state.seriesId && guide) {
-      if (guide.open) openedMentorGuides.add(state.seriesId);
-      else openedMentorGuides.delete(state.seriesId);
-    }
+    if (state.seriesId) openSeriesPanels.set(state.seriesId,
+      [...article.querySelectorAll('details[data-series-panel][open]')].map(panel => panel.dataset.seriesPanel));
     if (next.id && (!episode || next.id !== episode.id)) article.setAttribute('aria-busy', 'true');
     try {
       const loaded = next.id ? await load(next.id) : null;
       if (request !== selection) return;
-      episode = loaded;
+      const page = loaded ? Math.max(1, Math.min(loaded.pages.length, Number(next.page ?? loaded.firstStory) || 1)) : 1;
+      const entryType = loaded?.pages[page - 1]?.blocks[0]?.type;
+      const seriesRedirect = next.mode === 'flow' && loaded?.readingOrder &&
+        !loaded.readingOrder.includes(page) && !['cover', 'opener'].includes(entryType);
+      episode = seriesRedirect ? null : loaded;
+      if (seriesRedirect) {
+        const seriesId = releases.get(next.id).series.id;
+        next = {...next, id:null, seriesId};
+        if (entryType === 'imprint') openSeriesPanels.set(seriesId,
+          [...(openSeriesPanels.get(seriesId) || []), 'about']);
+      }
       const available = Object.keys(locale).filter(lang =>
         !episode || episode.pages.every(p => p.title[lang] && p.original[lang])
       );
       const lang = available.includes(next.lang) ? next.lang : available[0];
-      Object.assign(state, next, {lang, page: episode ? Math.max(1, Math.min(episode.pages.length, Number(next.page) || 1)) : 1});
+      Object.assign(state, next, {lang, page: episode ? page : 1});
       state.part = Math.max(1, Math.min(partCount(state.page), Number(next.part) || 1));
       order = state.mode === 'flow' ? episode?.readingOrder : undefined;
       order ??= episode?.pageOrder ?? episode?.pages.map((_, index) => index + 1) ?? [];
@@ -105,9 +112,9 @@
       else if (state.seriesId) renderSeries(seriesById.get(state.seriesId));
       else renderLibrary();
       article.setAttribute('aria-busy', 'false');
-      if (write) {
+      if (write || seriesRedirect) {
         const hash = state.seriesId ? seriesRoute(state.seriesId, state.lang) : route(state.id, state.lang, state.page, state.mode, state.part);
-        if (!moveFocus && history.replaceState) history.replaceState(null, '', hash);
+        if (!moveFocus || seriesRedirect) history.replaceState(null, '', hash);
         else location.hash = hash;
       }
       save('lang', state.lang);
@@ -131,7 +138,7 @@
     }
   }
   function current(patch, opts = {moveFocus: true}) {
-    const part = patch.part ?? (patch.page == null ? state.part : 1);
+    const part = patch.part ?? ('page' in patch ? 1 : state.part);
     return select({...state, ...patch, part}, opts);
   }
   function fromURL() {
@@ -237,18 +244,37 @@
         const actions = el('div', 'release-actions');
         const last = Number(saved('last:' + release.id));
         const lastPart = Number(saved('last-part:' + release.id)) || 1;
-        actions.append(goLink(last ? t.resume : t.flow, route(release.id, state.lang, last || 1, 'flow', lastPart), 'action read-link'));
+        const enter = (page, part = 1) => current({id:release.id,seriesId:null,mode:'flow',page,part});
+        actions.append(action(t.start, () => enter(null), 'action read-link'));
+        if (last) actions.append(action(t.resume, () => enter(last,lastPart), 'action secondary read-link'));
         const pdf = download(release, t.download);
         if (pdf) actions.append(pdf);
         body.append(actions);
       } else item.append(el('span', 'series-coming', t.coming));
       list.append(item);
     }
+    const panelState = openSeriesPanels.get(series.id) || [];
+    const about = translated(series.about);
     const guide = translated(series.mentorGuide);
     article.replaceChildren(heading);
+    if (about) {
+      const details = el('details', 'series-about');
+      details.dataset.seriesPanel = 'about';
+      details.open = panelState.includes('about');
+      const body = el('div', 'mentor-body');
+      body.append(el('p', '', about.summary));
+      if (about.credits?.length) {
+        const credits = el('div', 'series-credits');
+        credits.append(el('h2', '', t.editionCredits), ...about.credits.map(line => el('p', '', line)));
+        body.append(credits);
+      }
+      details.append(el('summary', '', t.aboutSeries), body);
+      article.append(details);
+    }
     if (guide) {
       const details = el('details', 'mentor-guide');
-      details.open = openedMentorGuides.has(series.id);
+      details.dataset.seriesPanel = 'mentor';
+      details.open = panelState.includes('mentor');
       const body = el('div', 'mentor-body');
       const steps = el('ol', 'mentor-steps');
       for (const [title, text] of [[t.mentorRead, guide.read], [t.mentorDiscuss, guide.discuss], [t.mentorPractice, guide.practice]]) {
@@ -260,7 +286,7 @@
       details.append(el('summary', '', t.mentors), body);
       article.append(details);
     }
-    article.append(list);
+    article.append(el('h2', 'series-list-title', t.episodes), list);
   }
   function render() {
     const t = ui();
@@ -272,14 +298,17 @@
     const cuts = cutsFor(state.page);
     const screens = cuts.length + 1;
     const screenLabel = screens > 1 ? t.readingPart(state.part, screens) : '';
+    const menuTitle = state.mode === 'original' ? t.contents : t.pages;
+    const positionLabel = position ? position + ' / ' + order.length :
+      page.blocks[0]?.type === 'cover' ? t.coverPage : t.openerPage;
     document.title = translated(episode.series) + ' — ' + title;
-    for (const [id, text] of Object.entries({contents: t.contents, flow: t.flow, original: t.original, prevText: t.prev, nextText: t.next,
-      position: position + ' / ' + order.length, menuTitle: t.contents})) $(id).textContent = text;
+    for (const [id, text] of Object.entries({contents: menuTitle, flow: t.flow, original: t.original, prevText: t.prev, nextText: t.next,
+      position: positionLabel, menuTitle})) $(id).textContent = text;
     for (const [id, text] of Object.entries({modes: t.mode, dock: t.pages,
-      position: [t.page + ' ' + position + ' / ' + order.length, screenLabel, t.contents].filter(Boolean).join(' · '),
+      position: [position ? t.page + ' ' + positionLabel : positionLabel, screenLabel, menuTitle].filter(Boolean).join(' · '),
       close: t.close})) $(id).setAttribute('aria-label', text);
     for (const mode of ['flow','original']) $(mode).setAttribute('aria-pressed', mode === state.mode);
-    $('prev').disabled = position === 1 && state.part === 1;
+    $('prev').disabled = position <= 1 && state.part === 1;
     $('next').disabled = position === order.length && state.part === screens;
     const heading = el('header', 'chapter-head');
     const line = el('div', 'chapter-kicker');
