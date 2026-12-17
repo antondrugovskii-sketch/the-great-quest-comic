@@ -1,7 +1,7 @@
 // Intrinsic sizes keep each original panel intact and reserve space during loading.
 const questMobileWidths = [480, 800];
 window.questFrames = {
-  'episodes/01/art/01-1.webp': {width: 1049, height: 1499, widths: questMobileWidths, layout: 'portrait'},
+  'episodes/01/art/01-1.webp': {width: 1049, height: 1499, widths: questMobileWidths, layout: 'portrait', coverFocus: '50% 64%'},
   'episodes/01/art/07-1.webp': {width: 1190, height: 1322, widths: questMobileWidths, layout: 'portrait'},
   'episodes/01/art/08-1.webp': {width: 1250, height: 521, widths: questMobileWidths, layout: 'panorama'},
   'episodes/01/art/08-2.webp': {width: 1250, height: 521, widths: questMobileWidths, layout: 'panorama'},

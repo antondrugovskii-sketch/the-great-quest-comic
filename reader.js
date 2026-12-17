@@ -81,38 +81,57 @@
   function openImage(image) {
     const t = ui();
     const enlarged = imageElement(image.src, image.alt, {width: Number(image.getAttribute('width')), height: Number(image.getAttribute('height'))});
+    const visual = el('div', 'art-visual');
+    const inset = image.parentElement.querySelector('.art-inset');
+    visual.append(enlarged);
+    if (inset) {
+      visual.style.setProperty('--image-ratio', enlarged.width / enlarged.height);
+      visual.style.setProperty('--image-width', enlarged.width + 'px');
+      visual.append(inset.cloneNode(true));
+    }
     $('viewerTitle').textContent = image.alt || t.fullImage;
-    $('viewerImage').replaceChildren(enlarged);
-    handleImageError($('viewerImage'), enlarged);
+    $('viewerImage').replaceChildren(visual);
+    handleImageError(visual, enlarged);
     viewer.showModal();
     if (document.fullscreenEnabled) viewer.requestFullscreen?.().catch(() => {});
   }
-  function artwork(src, alt, className) {
+  function artwork(src, alt, className, inset) {
     const format = frames[src] || {};
     const frame = el('figure', 'comic-frame ' + className);
     frame.dataset.layout = format.layout || 'landscape';
     const img = imageElement(src, alt, format);
     const thumbnailSizes = {
-      'series-art': format.layout === 'portrait' ? 'min(100vw, 300px)' : 'min(100vw, 450px)',
+      'series-art': '(min-width: 42rem) min(50vw, 564px), 100vw',
       'series-thumbnail': '140px',
       'release-cover': '120px',
       'cover-art': 'min(100vw, 384px)'
     };
     useResponsiveArt(img, src, format, thumbnailSizes[className]);
     const visual = el('div', 'art-visual');
+    if (format.coverFocus && className === 'series-art') img.style.objectPosition = format.coverFocus;
     handleImageError(visual, img);
     visual.append(img);
+    if (inset) {
+      const panel = el('div', 'art-inset');
+      const [left, top, width, height] = inset.bounds;
+      panel.style.inset = [top, 100 - left - width, 100 - top - height, left].map(value => value + '%').join(' ');
+      panel.setAttribute('aria-hidden', 'true');
+      const items = el('ul');
+      items.append(...translated(inset.items).map(item => el('li', '', item)));
+      panel.append(el('p', 'art-inset-heading', translated(inset.heading)), items);
+      visual.append(panel);
+    }
     frame.append(visual);
     return frame;
   }
-  function art(src, alt, repeated = false) {
-    return artwork(asset(src), alt, repeated ? 'art scene-context' : 'art');
+  function art(block, repeated = false) {
+    return artwork(asset(block.src), translated(block.alt), repeated ? 'art scene-context' : 'art', block.inset);
   }
   function load(id) {
     if (window.questEpisodes?.[id]) return Promise.resolve(window.questEpisodes[id]);
     if (!scripts.has(id)) {
       const script = el('script');
-      script.src = 'episodes/' + id + '/episode.js?v=23';
+      script.src = 'episodes/' + id + '/episode.js?v=24';
       scripts.set(id, new Promise((resolve, reject) => {
         script.onload = () => window.questEpisodes?.[id] ? resolve(window.questEpisodes[id]) : reject();
         script.onerror = reject;
@@ -309,7 +328,6 @@
       if (series.cover) {
         section.append(artwork(series.cover.src, translated(series.cover.alt) || '', 'series-art'));
       }
-      section.classList.toggle('library-series--upcoming', !series.episodes.length);
       const header = el('header', 'series-head');
       header.append(el('p', 'series-count', t.count(series.count)), el('h2', '', translated(series.title)));
       if (series.description) header.append(el('p', 'series-description', translated(series.description)));
@@ -534,7 +552,7 @@
         dialogue = dialoguePanel(visual, lines, t);
         body.append(dialogue);
       } else if (visual) {
-        const frame = art(visual.src, translated(visual.alt), !ownArt);
+        const frame = art(visual, !ownArt);
         if (frames[asset(visual.src)]?.withCaption) {
           frameCaption = blocks.find(block => block.type === 'example');
           if (frameCaption) {
@@ -579,7 +597,7 @@
   }
   function dialoguePanel(visual, lines, t) {
     const panel = el('div', 'dialogue-panel');
-    const frame = art(visual.src, translated(visual.alt));
+    const frame = art(visual);
     frame.classList.add('dialogue-art');
     panel.dataset.layout = frame.dataset.layout;
     const allBelow = lines.every(line => line.below);
@@ -658,7 +676,7 @@
     const text = translated(block.text);
     switch (block.type) {
       case 'art':
-        return art(block.src, translated(block.alt));
+        return art(block);
       case 'title':
         return el('p', 'panel', text);
       case 'place':

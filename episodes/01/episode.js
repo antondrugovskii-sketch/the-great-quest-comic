@@ -847,6 +847,14 @@ window.questEpisodes["01"] = {
           "alt": {
             "ru": "Смартфон с заданием на неделю.",
             "en": "A smartphone displays the weekly challenge."
+          },
+          "inset": {
+            "bounds": [35.2, 31, 29.6, 53],
+            "heading": {"ru": "Сегодня", "en": "Today"},
+            "items": {
+              "ru": ["Молись", "Читай Библию", "Найди друзей", "Действуй"],
+              "en": ["Pray", "Read the Bible", "Find friends", "Take action"]
+            }
           }
         },
         {
