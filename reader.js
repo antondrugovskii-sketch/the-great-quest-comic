@@ -2,6 +2,9 @@
   const $ = (id) => document.getElementById(id);
   const locale = window.questLocales;
   const catalog = window.questCatalog;
+  const releases = new Map(catalog.flatMap(series =>
+    series.episodes.map(release => [release.id, {...release, series}])
+  ));
   const article = $('page');
   const dialog = $('menu');
   const save = (key, value) => {
@@ -10,7 +13,7 @@
   const saved = (key) => {
     try { return localStorage.getItem('great-quest:' + key); } catch { return null; }
   };
-  const state = {id: catalog[0].id, lang: 'ru', mode: 'flow', page: 1};
+  const state = {id: null, lang: 'ru', mode: 'flow', page: 1};
   const scripts = new Map();
   let episode;
   let selection = 0;
@@ -54,24 +57,47 @@
     }
     return scripts.get(id);
   }
+  const episodePath = (id, file) => 'episodes/' + id + '/' + file;
+  const route = (id, lang, page, mode = 'flow') =>
+    id ? '#' + [id, lang, page, mode === 'original' ? 'original' : 'read'].join('/') : '#library/' + lang;
+  function goLink(text, href, className) {
+    const link = el('a', className, text);
+    link.href = href;
+    return link;
+  }
+  function download(release, text, className = 'download-link') {
+    const file = release?.downloads?.[state.lang];
+    if (!file) return null;
+    const link = goLink(text, episodePath(release.id, file), className);
+    link.download = file.split('/').pop();
+    return link;
+  }
   async function select(next, {write = true, moveFocus = false} = {}) {
     const request = ++selection;
-    if (!episode || next.id !== episode.id) article.setAttribute('aria-busy', 'true');
+    if (next.id && (!episode || next.id !== episode.id)) article.setAttribute('aria-busy', 'true');
     try {
-      const loaded = await load(next.id);
+      const loaded = next.id ? await load(next.id) : null;
       if (request !== selection) return;
       episode = loaded;
-      const available = Object.keys(locale).filter(lang => episode.pages.every(p => p.title[lang] && p.original[lang]));
+      const available = Object.keys(locale).filter(lang =>
+        !episode || episode.pages.every(p => p.title[lang] && p.original[lang])
+      );
       const lang = available.includes(next.lang) ? next.lang : available[0];
-      Object.assign(state, next, {lang, page: Math.max(1, Math.min(episode.pages.length, Number(next.page) || 1))});
-      render(available);
+      Object.assign(state, next, {lang, page: episode ? Math.max(1, Math.min(episode.pages.length, Number(next.page) || 1)) : 1});
+      renderShell(available);
+      if (episode) render();
+      else renderLibrary();
       article.setAttribute('aria-busy', 'false');
       if (write) {
-        location.hash = [state.id, state.lang, state.page, state.mode === 'original' ? 'original' : 'read'].join('/');
+        const hash = route(state.id, state.lang, state.page, state.mode);
+        if (!moveFocus && history.replaceState) history.replaceState(null, '', hash);
+        else location.hash = hash;
       }
       save('lang', state.lang);
-      save('mode', state.mode);
-      if (state.page >= episode.firstStory) save('last:' + state.id, state.page);
+      if (episode) {
+        save('mode', state.mode);
+        if (state.page >= episode.firstStory) save('last:' + state.id, state.page);
+      }
       if (moveFocus) {
         article.focus({preventScroll: true});
         window.scrollTo(0, 0);
@@ -87,27 +113,22 @@
   }
   function fromURL() {
     const [id, lang, page, mode] = location.hash.slice(1).split('/');
+    const storedLang = saved('lang');
     return {
-      id: catalog.some(entry => entry.id === id) ? id : catalog[0].id,
-      lang: locale[lang] ? lang : (locale[saved('lang')] ? saved('lang') : 'ru'),
-      mode: mode === 'original' || (!mode && saved('mode') === 'original') ? 'original' : 'flow',
+      id: releases.has(id) ? id : null,
+      lang: locale[lang] ? lang : (locale[storedLang] ? storedLang : 'ru'),
+      mode: mode === 'original' || (releases.has(id) && !mode && saved('mode') === 'original') ? 'original' : 'flow',
       page: /^\d+$/.test(page || '') ? Number(page) : 1
     };
   }
-  function render(available) {
+  function renderShell(available) {
     const t = ui();
-    const page = episode.pages[state.page - 1];
-    const epLabel = t.episode(episode.number, episode.total);
-    const title = translated(page.title);
     document.documentElement.lang = state.lang;
     document.documentElement.dir = t.direction;
-    document.title = translated(episode.series) + ' — ' + title;
-    for (const [id, text] of Object.entries({brand: translated(episode.series), skip: t.skip,
-      contents: t.contents, flow: t.flow, original: t.original, prevText: t.prev, nextText: t.next,
-      position: state.page + ' / ' + episode.pages.length, menuTitle: t.contents})) $(id).textContent = text;
-    for (const [id, text] of Object.entries({languages: t.language, modes: t.mode, dock: t.pages,
-      position: t.page + ' ' + state.page + ' / ' + episode.pages.length + ' · ' + t.contents,
-      close: t.close, home: t.home})) $(id).setAttribute('aria-label', text);
+    $('brand').textContent = t.home;
+    $('skip').textContent = t.skip;
+    $('home').setAttribute('aria-label', t.home);
+    $('languages').setAttribute('aria-label', t.language);
     $('languages').replaceChildren(...available.map(lang => {
       const option = el('option', '', locale[lang].label);
       option.value = lang;
@@ -115,6 +136,57 @@
       return option;
     }));
     $('languages').value = state.lang;
+    $('readerTools').hidden = !episode;
+    $('dock').hidden = !episode;
+    article.classList.toggle('library', !episode);
+  }
+  function renderLibrary() {
+    const t = ui();
+    document.title = t.library;
+    const list = el('div', 'library-grid');
+    for (const series of catalog) {
+      const section = el('section', 'library-series');
+      const header = el('header', 'series-head');
+      header.append(el('h2', '', translated(series.title)), el('p', 'series-count', t.count(series.count)));
+      if (series.description) header.append(el('p', 'series-description', translated(series.description)));
+      section.append(header);
+      if (!series.episodes.length) section.append(el('p', 'series-coming', t.coming));
+      for (const release of series.episodes) {
+        const card = el('div', 'release-card');
+        if (release.cover) {
+          const image = el('img');
+          image.src = episodePath(release.id, release.cover);
+          image.alt = '';
+          image.decoding = 'async';
+          card.append(image);
+        }
+        const body = el('div', 'release-body');
+        body.append(el('p', 'eyebrow', t.episode(release.number, series.count)), el('h3', '', translated(release.title)));
+        const actions = el('div', 'release-actions');
+        const last = Number(saved('last:' + release.id));
+        actions.append(goLink(last ? t.resume : t.flow, route(release.id, state.lang, last || 1), 'action read-link'));
+        const pdf = download(release, t.download);
+        if (pdf) actions.append(pdf);
+        body.append(actions);
+        card.append(body);
+        section.append(card);
+      }
+      list.append(section);
+    }
+    article.replaceChildren(el('h1', 'library-title', t.library), list);
+  }
+  function render() {
+    const t = ui();
+    const page = episode.pages[state.page - 1];
+    const release = releases.get(state.id);
+    const epLabel = t.episode(release.number, release.series.count);
+    const title = translated(page.title);
+    document.title = translated(episode.series) + ' — ' + title;
+    for (const [id, text] of Object.entries({contents: t.contents, flow: t.flow, original: t.original, prevText: t.prev, nextText: t.next,
+      position: state.page + ' / ' + episode.pages.length, menuTitle: t.contents})) $(id).textContent = text;
+    for (const [id, text] of Object.entries({modes: t.mode, dock: t.pages,
+      position: t.page + ' ' + state.page + ' / ' + episode.pages.length + ' · ' + t.contents,
+      close: t.close})) $(id).setAttribute('aria-label', text);
     for (const mode of ['flow','original']) $(mode).setAttribute('aria-pressed', mode === state.mode);
     $('prev').disabled = state.page === 1;
     $('next').disabled = state.page === episode.pages.length;
@@ -138,6 +210,8 @@
       zoom.setAttribute('aria-controls', 'printPage');
       frame.id = 'printPage';
       frame.setAttribute('aria-label', image.alt);
+      const pdf = download(release, t.downloadOriginal);
+      if (pdf) tools.append(pdf);
       tools.append(zoom);
       frame.append(image);
       article.replaceChildren(heading, el('p', 'format-help', t.originalHelp), tools, frame);
@@ -219,10 +293,10 @@
           const entry = el('li');
           if (block.type !== 'series') entry.textContent = item;
           else {
-            const release = catalog.find(e => Number(e.id) === index + 1);
+            const release = releases.get(state.id).series.episodes.find(e => e.number === index + 1);
             if (release) {
               const link = el('a', '', item);
-              link.href = '#' + release.id + '/' + state.lang + '/' + (release.id === state.id ? '6' : '1') + '/read';
+              link.href = route(release.id, state.lang, release.id === state.id ? episode.firstStory - 1 : 1);
               entry.append(link);
             } else entry.append(document.createTextNode(item), el('span', '', t.coming));
           }
@@ -250,15 +324,6 @@
     const t = ui();
     const menu = $('menuItems');
     menu.replaceChildren();
-    if (catalog.length > 1) {
-      menu.append(el('h3', '', t.episodes));
-      for (const entry of catalog) {
-        menu.append(action(translated(entry.title), () => {
-          dialog.close();
-          current({id:entry.id,page:1});
-        }, 'jump'));
-      }
-    }
     menu.append(el('h3', '', t.pages));
     episode.pages.forEach((item, i) => {
       const jump = action('', () => {
@@ -273,7 +338,12 @@
     menu.querySelector('[aria-current]')?.scrollIntoView({block:'nearest'});
   }
   $('languages').addEventListener('change', event => current({lang:event.target.value}, {moveFocus:false}));
-  $('home').addEventListener('click', () => current({page:1,mode:'flow'}));
+  $('skip').addEventListener('click', event => {
+    event.preventDefault();
+    article.focus();
+    article.scrollIntoView();
+  });
+  $('home').addEventListener('click', () => current({id:null,page:1,mode:'flow'}));
   $('contents').addEventListener('click', openMenu);
   $('position').addEventListener('click', openMenu);
   $('close').addEventListener('click', () => dialog.close());
@@ -283,7 +353,7 @@
   $('next').addEventListener('click', () => current({page:state.page + 1}));
   document.addEventListener('keydown', (event) => {
     if (!episode || dialog.open || event.altKey || event.metaKey || event.ctrlKey ||
-        event.target.closest('textarea, input, [contenteditable], .print-scroll.zoomed')) return;
+        event.target.closest('textarea, input, select, [contenteditable], .print-scroll.zoomed')) return;
     if (event.key === 'ArrowLeft' && state.page > 1) current({page:state.page - 1});
     if (event.key === 'ArrowRight' && state.page < episode.pages.length) current({page:state.page + 1});
   });

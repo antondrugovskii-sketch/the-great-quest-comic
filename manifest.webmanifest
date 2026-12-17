@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Великий квест · The Great Quest",
-  "short_name": "Great Quest",
-  "start_url": "./index.html",
+  "name": "Комиксы · Comics",
+  "short_name": "Comics",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#fffaf0",

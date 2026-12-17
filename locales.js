@@ -3,24 +3,28 @@ window.questLocales = {
     label: 'Русский', short: 'RU', direction: 'ltr', language: 'Язык', mode: 'Режим чтения',
     skip: 'К чтению', flow: 'Читать', original: 'Оригинал', contents: 'Содержание', episodes: 'Эпизоды',
     prev: 'Назад', next: 'Далее', close: 'Закрыть содержание', pages: 'Страницы', page: 'Страница',
-    start: 'Начать чтение', resume: 'Продолжить', home: 'К обложке', coming: 'Скоро',
+    start: 'Начать чтение', resume: 'Продолжить', home: 'Все комиксы', coming: 'Скоро',
+    library: 'Комиксы', download: 'Скачать PDF', downloadOriginal: 'Скачать оригинал PDF',
+    count: (number) => number + (number % 100 >= 11 && number % 100 <= 14 ? ' эпизодов' : number % 10 === 1 ? ' эпизод' : [2, 3, 4].includes(number % 10) ? ' эпизода' : ' эпизодов'),
     episode: (number, total) => 'Эпизод ' + number + ' из ' + total,
     originalHelp: 'Страница из печатного PDF. Иллюстрации, облачка и поля расположены как в книге.',
     zoom: 'Увеличить', fit: 'По ширине', verse: 'Слова из Библии', question: 'Вопрос для обсуждения',
     notes: 'Заметки сохраняются в этом браузере.', notesLabel: 'Твои заметки',
     misha: 'Миша', friend: 'Подруга',
-    loadError: 'Не удалось открыть выпуск. Проверь, что рядом с index.html есть папка episodes.'
+    loadError: 'Не удалось открыть выпуск. Попробуй обновить страницу.'
   },
   en: {
     label: 'English', short: 'EN', direction: 'ltr', language: 'Language', mode: 'Reading mode',
     skip: 'Skip to comic', flow: 'Read', original: 'Original', contents: 'Contents', episodes: 'Episodes',
     prev: 'Back', next: 'Next', close: 'Close contents', pages: 'Pages', page: 'Page',
-    start: 'Start reading', resume: 'Continue reading', home: 'Back to cover', coming: 'Coming soon',
+    start: 'Start reading', resume: 'Continue reading', home: 'All comics', coming: 'Coming soon',
+    library: 'Comics', download: 'Download PDF', downloadOriginal: 'Download original PDF',
+    count: (number) => number + (number === 1 ? ' episode' : ' episodes'),
     episode: (number, total) => 'Episode ' + number + ' of ' + total,
     originalHelp: 'A page from the print PDF. Artwork, speech bubbles and margins match the book.',
     zoom: 'Zoom in', fit: 'Fit width', verse: 'Words from the Bible', question: 'Let’s talk',
     notes: 'Notes are saved in this browser.', notesLabel: 'Your notes',
     misha: 'Misha', friend: 'Friend',
-    loadError: 'Could not open the episode. Check that the episodes folder is next to index.html.'
+    loadError: 'Could not open the episode. Try refreshing the page.'
   }
 };
