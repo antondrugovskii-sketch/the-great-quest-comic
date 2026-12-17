@@ -614,21 +614,37 @@ dialog::backdrop { background: var(--backdrop); }
   min-block-size: 2lh;
   margin-block: var(--s2);
 }
-.release-description-details[open] .release-description-more,
-.release-description-details:not([open]) .release-description-less { display: none; }
 .release-description-toggle {
-  display: flex; align-items: center; gap: .4rem; min-block-size: 44px;
-  width: fit-content; cursor: pointer; list-style: none;
-  color: var(--link); font-size: .875rem; font-weight: 700;
+  display: flex; align-items: center; gap: .45rem; width: fit-content;
+  min-block-size: var(--tap); padding: 0; background: none; border: 0;
+  color: var(--link); font-size: .875rem; font-weight: 700; text-align: start;
 }
-.release-description-toggle::-webkit-details-marker { display: none; }
+.release-description-toggle:hover { text-decoration: underline; text-underline-offset: .2em; }
 .release-description-toggle::after {
-  content: ""; inline-size: .35rem; block-size: .35rem;
-  border-inline-end: 1.5px solid currentColor; border-block-end: 1.5px solid currentColor;
-  transform: rotate(45deg) translateY(-2px);
+  content: ""; inline-size: .35rem; block-size: .35rem; flex: none;
+  border-inline-end: 1.5px solid currentColor; border-block-start: 1.5px solid currentColor;
+  transform: rotate(45deg);
 }
-.release-description-details[open] .release-description-toggle::after { transform: rotate(225deg); }
-.release-description-full { color: var(--text-secondary); font-size: .9375rem; line-height: 1.5; margin: 0 0 var(--s2); }
+.release-description-dialog {
+  background: var(--surface);
+  box-shadow: 0 16px 70px #040D1B4D;
+  padding: clamp(1rem, 3vw, 1.75rem);
+  overflow: hidden;
+}
+.release-description-dialog[open] { display: flex; flex-direction: column; }
+.release-description-dialog::backdrop { background: #040D1B66; }
+@supports (backdrop-filter: blur(12px)) {
+  .release-description-dialog {
+    background: color-mix(in srgb, var(--surface) 92%, transparent);
+    backdrop-filter: blur(14px);
+  }
+  .release-description-dialog::backdrop { backdrop-filter: blur(4px); }
+}
+.release-description-dialog .dialog-head { flex: none; }
+.release-description-scroll {
+  min-block-size: 0; overflow: auto; overscroll-behavior: contain;
+  font-size: 1rem; line-height: 1.65;
+}
 .release-footer { margin-block-start: auto; padding-block-start: var(--s2); }
 .release-footer .release-meter { min-block-size: 1.35rem; }
 @supports (grid-template-rows: subgrid) {
@@ -650,7 +666,7 @@ dialog::backdrop { background: var(--backdrop); }
     }
     .episode-entry--available .release-heading { grid-row: 1; align-self: start; }
     .episode-entry--available .release-description { grid-row: 2; align-self: start; }
-    .episode-entry--available .release-description-details { grid-row: 3; align-self: start; }
+    .episode-entry--available .release-description-toggle { grid-row: 3; align-self: start; }
     .episode-entry--available .release-footer { grid-row: 4; margin-block-start: 0; }
   }
 }

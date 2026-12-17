@@ -50,16 +50,17 @@
   })();
 </script>
 <link rel="stylesheet" href="fonts/inter.css">
-<link rel="stylesheet" href="style.css?v=20261217laptoptiles">
+<link rel="stylesheet" href="style.css?v=20261217descriptiondialog">
 <link rel="stylesheet" href="welcome.css?v=13">
 <title>LUMEN · Комиксы</title>
 <script defer src="theme.js?v=5"></script>
-<script defer src="locales.js?v=32"></script>
+<script defer src="locales.js?v=33"></script>
 <script defer src="welcome.js?v=8"></script>
 <script defer src="episodes/catalog.js?v=20261217bookends"></script>
 <script defer src="episodes/framing.js?v=20261217tailanchors"></script>
 <script defer src="dialogue-layout.js?v=13"></script>
-<script defer src="reader.js?v=53"></script>
+<script defer src="reader.js?v=54"></script>
+<script defer src="catalog-description.js?v=1"></script>
 </head>
 <body>
 <template id="welcomeTemplate">
@@ -132,6 +133,13 @@
     <button id="next"><span id="nextText">Далее</span> →</button>
   </div>
 </nav>
+<dialog class="release-description-dialog" id="releaseDescription" aria-labelledby="releaseDescriptionTitle">
+  <div class="dialog-head">
+    <h2 id="releaseDescriptionTitle"></h2>
+    <button type="button" id="releaseDescriptionClose" autofocus>×</button>
+  </div>
+  <div class="release-description-scroll"><p id="releaseDescriptionText"></p></div>
+</dialog>
 <dialog id="menu" aria-labelledby="menuTitle">
   <div class="dialog-head"><h2 id="menuTitle">Содержание</h2><button id="close" autofocus>×</button></div>
   <div id="menuItems"></div>

@@ -360,7 +360,7 @@
     $('textSizeLabel').textContent = t.textSize;
     $('showControls').textContent = t.showControls;
     $('focusToggle').textContent = t.hideControls;
-    for (const id of ['settingsClose', 'viewerClose']) $(id).setAttribute('aria-label', t.closeDialog);
+    for (const id of ['settingsClose', 'viewerClose', 'releaseDescriptionClose']) $(id).setAttribute('aria-label', t.closeDialog);
     $('readerTitle').hidden = !episode;
     $('readerTitle').textContent = episode ? translated(episode.series) : '';
     if (!episode) focusedReading = false;
@@ -460,12 +460,12 @@
         const description = translated(release.description || release.summary);
         if (description) {
           const preview = el('p', 'release-description', translated(release.summary) || description);
-          const details = el('details', 'release-description-details');
-          const summary = el('summary', 'release-description-toggle');
-          summary.append(el('span', 'release-description-more', t.readDescription),
-                         el('span', 'release-description-less', t.collapseDescription));
-          details.append(summary, el('p', 'release-description-full', description));
-          body.append(preview, details);
+          const open = el('button', 'release-description-toggle', t.readDescription);
+          open.type = 'button';
+          open.dataset.releaseDescription = description;
+          open.setAttribute('aria-haspopup', 'dialog');
+          open.setAttribute('aria-controls', 'releaseDescription');
+          body.append(preview, open);
         }
         const footer = el('div', 'release-footer');
         const meter = el('div', 'release-meter');
