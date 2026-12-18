@@ -429,3 +429,37 @@ window.questCatalog = [
   series.planned.ru[10] = "Сила внутри";
   series.planned.en[10] = "Strength Within";
 }
+
+{
+  const series = window.questCatalog.find(item => item.id === "discipleship");
+  series.episodes.push({
+  "id": "11",
+  "number": 11,
+  "title": {
+    "ru": "Сила внутри",
+    "en": "Strength Within"
+  },
+  "description": {
+    "ru": "Миша готовится рассказать друзьям об Иисусе, но короткая ссора напоминает, как трудно выбрать добрые слова прямо сейчас. Друзья читают о Святом Духе и замечают, что помощь Бога важна и когда хочется молчать, и когда нужно набраться смелости заговорить.",
+    "en": "Misha is getting ready to tell his friends about Jesus, but a brief argument reminds him how hard it can be to find kind words in the moment. As the friends read about the Holy Spirit, they see how much they need God’s help when it is hard to speak and when it takes courage to say something."
+  },
+  "printSize": [
+    1232,
+    1772
+  ],
+  "printRevision": 1,
+  "downloads": {
+    "ru": "The-Great-Quest-11-RU.pdf",
+    "en": "The-Great-Quest-11-EN.pdf"
+  },
+  "cover": {
+    "src": "episodes/11/art/E11-C01.webp",
+    "alt": {
+      "ru": "Четверо друзей идут по набережной. Миша держит закрытый блокнот.",
+      "en": "The four friends walk along the waterfront. Misha holds a closed notebook."
+    }
+  }
+});
+  series.planned.ru[10] = "Сила внутри";
+  series.planned.en[10] = "Strength Within";
+}

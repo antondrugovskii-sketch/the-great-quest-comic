@@ -1539,3 +1539,159 @@ Object.assign(window.questFrames, {
 });
 
 for (const [file, properties] of Object.entries({"episodes/10/art/E10-C01.webp": {"width": 1060, "height": 1484, "widths": [480, 800], "coverFocus": "50% 58%"}, "episodes/10/art/E10-P01-01.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/10/art/E10-P01-02.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/10/art/E10-P02-01.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/10/art/E10-P02-02.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/10/art/E10-P03-01.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/10/art/E10-P04-01.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/10/art/E10-P04-02.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/10/art/E10-P04-03.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/10/art/E10-P05-01.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/10/art/E10-P05-02.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/10/art/E10-P06-01.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/10/art/E10-P07-01.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/10/art/E10-P07-02.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/10/art/E10-P08-01.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/10/art/E10-P08-02.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/10/art/E10-P09-01.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/10/art/E10-P10-01.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/10/art/E10-P11-01.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}})) Object.assign(window.questFrames[file], properties);
+
+Object.assign(window.questFrames, {
+  "episodes/11/art/E11-C01.webp": {
+    "width": 1060,
+    "height": 1484,
+    "layout": "portrait"
+  },
+  "episodes/11/art/E11-P01-01.webp": {
+    "width": 1448,
+    "height": 1086,
+    "layout": "landscape",
+    "dialogueSide": {
+      "edge": "right"
+    }
+  },
+  "episodes/11/art/E11-P01-02.webp": {
+    "width": 1448,
+    "height": 1086,
+    "layout": "landscape",
+    "dialogueSide": {
+      "edge": "right"
+    }
+  },
+  "episodes/11/art/E11-P02-01.webp": {
+    "width": 1448,
+    "height": 1086,
+    "layout": "landscape",
+    "dialogueSide": {
+      "edge": "right"
+    }
+  },
+  "episodes/11/art/E11-P03-01.webp": {
+    "width": 1448,
+    "height": 1086,
+    "layout": "landscape",
+    "dialogueSide": {
+      "edge": "right"
+    }
+  },
+  "episodes/11/art/E11-P04-01.webp": {
+    "width": 1448,
+    "height": 1086,
+    "layout": "landscape",
+    "dialogueSide": {
+      "edge": "right"
+    }
+  },
+  "episodes/11/art/E11-P04-02.webp": {
+    "width": 1448,
+    "height": 1086,
+    "layout": "landscape",
+    "dialogueSide": {
+      "edge": "right"
+    }
+  },
+  "episodes/11/art/E11-P05-01.webp": {
+    "width": 1448,
+    "height": 1086,
+    "layout": "landscape",
+    "dialogueSide": {
+      "edge": "right"
+    }
+  },
+  "episodes/11/art/E11-P06-01.webp": {
+    "width": 1448,
+    "height": 1086,
+    "layout": "landscape",
+    "dialogueSide": {
+      "edge": "right"
+    }
+  },
+  "episodes/11/art/E11-P06-02.webp": {
+    "width": 1448,
+    "height": 1086,
+    "layout": "landscape",
+    "dialogueSide": {
+      "edge": "right"
+    }
+  },
+  "episodes/11/art/E11-P06-03.webp": {
+    "width": 1448,
+    "height": 1086,
+    "layout": "landscape"
+  },
+  "episodes/11/art/E11-P07-01.webp": {
+    "width": 1448,
+    "height": 1086,
+    "layout": "landscape",
+    "dialogueSide": {
+      "edge": "right"
+    }
+  },
+  "episodes/11/art/E11-P07-02.webp": {
+    "width": 1448,
+    "height": 1086,
+    "layout": "landscape",
+    "dialogueSide": {
+      "edge": "right"
+    }
+  },
+  "episodes/11/art/E11-P08-01.webp": {
+    "width": 1448,
+    "height": 1086,
+    "layout": "landscape",
+    "dialogueSide": {
+      "edge": "right"
+    }
+  },
+  "episodes/11/art/E11-P09-01.webp": {
+    "width": 1448,
+    "height": 1086,
+    "layout": "landscape",
+    "dialogueSide": {
+      "edge": "right"
+    }
+  },
+  "episodes/11/art/E11-P10-01.webp": {
+    "width": 1448,
+    "height": 1086,
+    "layout": "landscape",
+    "dialogueSide": {
+      "edge": "right"
+    }
+  },
+  "episodes/11/art/E11-P10-03.webp": {
+    "width": 1448,
+    "height": 1086,
+    "layout": "landscape",
+    "dialogueSide": {
+      "edge": "right"
+    }
+  },
+  "episodes/11/art/E11-P11-01.webp": {
+    "width": 1448,
+    "height": 1086,
+    "layout": "landscape",
+    "dialogueSide": {
+      "edge": "right"
+    }
+  },
+  "episodes/11/art/E11-P11-03.webp": {
+    "width": 1448,
+    "height": 1086,
+    "layout": "landscape",
+    "dialogueSide": {
+      "edge": "right"
+    }
+  },
+  "episodes/11/art/E11-P12-01.webp": {
+    "width": 1448,
+    "height": 1086,
+    "layout": "landscape"
+  }
+});
+
+for (const [file, properties] of Object.entries({"episodes/11/art/E11-C01.webp": {"width": 1060, "height": 1484, "widths": [480, 800], "coverFocus": "50% 58%"}, "episodes/11/art/E11-P01-01.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/11/art/E11-P01-02.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/11/art/E11-P02-01.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/11/art/E11-P03-01.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/11/art/E11-P04-01.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/11/art/E11-P04-02.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/11/art/E11-P05-01.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/11/art/E11-P06-01.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/11/art/E11-P06-02.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/11/art/E11-P06-03.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/11/art/E11-P07-01.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/11/art/E11-P07-02.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/11/art/E11-P08-01.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/11/art/E11-P09-01.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/11/art/E11-P10-01.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/11/art/E11-P10-03.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/11/art/E11-P11-01.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/11/art/E11-P11-03.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/11/art/E11-P12-01.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}})) Object.assign(window.questFrames[file], properties);
