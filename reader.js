@@ -32,6 +32,12 @@
   const ui = () => locale[state.lang];
   const translated = (value) => value?.[state.lang] ?? value?.ru ?? Object.values(value ?? {})[0];
   const asset = (src) => 'episodes/' + state.id + '/' + src;
+  const spokenPhrases = {
+    'E02-P10-02-line-1': {ru: 'к Отцу?', en: 'the Father?'},
+    'E04-P04-01-line-1': {ru: 'сможешь прийти?', en: 'still make it?'},
+    'E08-P02-02-line-1': {en: 'to immerse'},
+  };
+  const innerSpeech = new Set(['E04-P03-01-line-1', 'E10-P01-01-line-1']);
   function el(tag, className, text) {
     const node = document.createElement(tag);
     if (className) node.className = className;
@@ -173,7 +179,7 @@
     if (window.questEpisodes?.[id]) return Promise.resolve(window.questEpisodes[id]);
     if (!scripts.has(id)) {
       const script = el('script');
-      script.src = 'episodes/' + id + '/episode.js?v=' + '20261218r2';
+      script.src = 'episodes/' + id + '/episode.js?v=20261218continuations';
       scripts.set(id, new Promise((resolve, reject) => {
         script.onload = () => window.questEpisodes?.[id] ? resolve(window.questEpisodes[id]) : reject();
         script.onerror = reject;
@@ -686,10 +692,11 @@
       const buttons = el('div', 'cover-actions');
       const last = Number(saved('last:' + state.id));
       const lastPart = Number(saved('last-part:' + state.id)) || 1;
-      buttons.append(action(t.start, () => current({page: readingStart(episode)})));
-      if (last > 0 && last <= episode.pages.length && (last !== readingStart(episode) || lastPart > 1)) {
-        buttons.append(action(t.resume, () => current({page:last,part:lastPart}), 'action secondary'));
+      const canResume = last > 0 && last <= episode.pages.length && (last !== readingStart(episode) || lastPart > 1);
+      if (canResume) {
+        buttons.append(action(t.resume, () => current({page:last,part:lastPart})));
       }
+      buttons.append(action(t.start, () => current({page: readingStart(episode)}), canResume ? 'action secondary' : 'action'));
       headline.append(buttons);
       cover.append(image, headline);
       article.replaceChildren(cover);
@@ -710,10 +717,12 @@
     let ownArt;
     let dialogue;
     let contextFrame;
-    if (artBlocks.length <= 1 && (artBlocks.length === 1 || screens > 1 || blocks.some(block => block.type === 'speech'))) {
+    const pageContext = page.contextArt && episode.pages.flatMap(item => item.blocks)
+      .find(block => block.type === 'art' && block.id === page.contextArt);
+    if (artBlocks.length <= 1 && (artBlocks.length === 1 || pageContext || screens > 1 || blocks.some(block => block.type === 'speech'))) {
       ownArt = artBlocks[0];
       const visual = ownArt || page.blocks.slice(0, firstBlock).findLast(block => block.type === 'art') ||
-        page.blocks.find(block => block.type === 'art');
+        page.blocks.find(block => block.type === 'art') || pageContext;
       const lines = blocks.filter(block => block.type === 'speech');
       if (visual && lines.length) {
         dialogue = dialoguePanel(visual, lines, t);
@@ -735,8 +744,10 @@
       if (node) (beforeArt ? lead : content).append(node);
     });
     if (lead.childElementCount) body.prepend(lead);
+    const readingPassage = contextFrame && (pageContext || blocks.some(block => block.type === 'scripture'));
+    if (readingPassage) body.append(contextFrame);
     if (content !== body && content.childElementCount) body.append(content);
-    if (contextFrame) body.append(contextFrame);
+    if (contextFrame && !readingPassage) body.append(contextFrame);
     if (dialogue && content.childElementCount) {
       if (dialogue.dataset.sideLayout === 'left') dialogue.querySelector('.bubble-group').append(content);
       else body.dataset.dialogueCopy = '';
@@ -747,7 +758,10 @@
       if (content !== body && content.childElementCount) {
         body.dataset.split = 'copy';
         const quote = content.querySelector('.verse blockquote');
-        if (quote?.textContent.length > 360) body.dataset.longQuote = '';
+        if (quote?.textContent.length > 360) {
+          body.dataset.longQuote = '';
+          if (readingPassage) body.dataset.passage = '';
+        }
         const copyAspect = frames[sceneArt.querySelector('img').getAttribute('src')]?.copyAspect;
         if (copyAspect && content.querySelector('.verse')) {
           body.dataset.copyCrop = '';
@@ -757,7 +771,6 @@
       else if (ownArt) body.dataset.artOnly = '';
       if (ownArt && blocks.some(block => block.type === 'example')) {
         const vignette = el('div', 'scene-vignette');
-        setSceneBackdrop(vignette, sceneArt.querySelector('img'));
         vignette.append(sceneArt, content);
         body.append(vignette);
         delete body.dataset.split;
@@ -794,6 +807,7 @@
     if (framing?.dialogueSpace) panel.dataset.clearTop = framing.dialogueSpace;
     if (framing?.dialogueSide) panel.dataset.sideLayout = framing.dialogueSide.edge || 'right';
     else if (!framing?.dialogueSpace && lines.every(line => !line.anchor)) panel.dataset.sideLayout = 'below';
+    if (framing?.speakerAlignment) panel.dataset.speakerAlignment = framing.speakerAlignment;
     panel.style.setProperty('--art-ratio', frame.style.getPropertyValue('--art-ratio') || 1);
     if (lines.length === 1 && framing?.dialogueMobile) {
       panel.dataset.mobileBalloon = framing.dialogueMobile.join(',');
@@ -860,8 +874,14 @@
       case 'speech': {
         const box = el('blockquote', 'speech');
         const speaker = translated(block.speakerLabel) || t[block.speaker] || translated(block.speaker);
-        if (speaker) box.append(el('span', 'block-label', speaker));
-        box.append(el('p', '', text));
+        const thought = innerSpeech.has(block.id);
+        if (thought) box.dataset.delivery = 'thought';
+        const label = thought && block.id === 'E04-P03-01-line-1'
+          ? speaker + ' · ' + t.innerVoice
+          : speaker;
+        if (label) box.append(el('span', 'block-label', label));
+        const phrase = spokenPhrases[block.id]?.[state.lang];
+        box.append(el('p', '', phrase ? text.replace(phrase, phrase.replaceAll(' ', '\u00a0')) : text));
         return box;
       }
       case 'scripture': {

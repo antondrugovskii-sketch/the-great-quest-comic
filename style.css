@@ -27,6 +27,8 @@
   --speech-bubble: #FFFFFF;
   --speech-text: var(--brand-navy);
   --speech-border: #454A50;
+  --thought-surface: #EAF2F6;
+  --thought-border: #557285;
   --comic-stage: #30363D;
   --verse-surface: #FFF5DF;
   --verse-border: #E4CD9D;
@@ -71,6 +73,11 @@
   --control-hover: #243449;
   --text-primary: #FAFAFB;
   --text-secondary: #A7B4C4;
+  --speech-bubble: #142338;
+  --speech-text: #F4F7FC;
+  --speech-border: #8093AA;
+  --thought-surface: #1D3048;
+  --thought-border: #8BA5BE;
   --verse-surface: #292A2D;
   --verse-border: #655537;
   --verse-accent: #C59848;
@@ -215,7 +222,7 @@ body:not(.reading) #seriesBack { order: initial; color: var(--link); }
 }
 
 .chapter-head { display: flex; align-items: center; flex-wrap: wrap; column-gap: var(--s4); row-gap: var(--s1); margin-block-end: var(--s4); }
-.chapter-head h1 { flex: 0 1 auto; font-size: var(--type-heading); letter-spacing: -.025em; font-weight: 750; }
+.chapter-head h1 { flex: 0 1 auto; font-size: var(--type-heading); letter-spacing: -.025em; font-weight: 750; text-wrap: balance; }
 .eyebrow, .series-count, .series-coming, .block-label, .place {
   font-size: var(--type-meta); line-height: 1.45; font-weight: 710; color: var(--text-secondary);
 }
@@ -281,7 +288,7 @@ body:not(.reading) #seriesBack { order: initial; color: var(--link); }
   inline-size: 100%; min-inline-size: 0; block-size: max(var(--beat-height), calc(var(--balloons-height, 0px) + 12rem)); grid-template-rows: auto minmax(0, 1fr);
   background: var(--comic-stage); border-radius: var(--radius);
 }
-.dialogue-panel::before, .scene-vignette::before {
+.dialogue-panel::before {
   content: ""; position: absolute; z-index: -1; inset: -22px;
   background: var(--scene-art) center / cover; filter: blur(24px); opacity: .58;
 }
@@ -293,7 +300,9 @@ body:not(.reading) #seriesBack { order: initial; color: var(--link); }
   position: relative; background: var(--speech-bubble); border: 1px solid var(--speech-border); border-radius: 16px;
   padding: var(--s2) var(--s3); color: var(--speech-text); min-inline-size: 0;
   font-size: calc(var(--type-body) * var(--text-scale)); line-height: 1.35;
+  text-wrap: pretty;
 }
+.speech[data-delivery="thought"] { background: var(--thought-surface); border: 1px dashed var(--thought-border); }
 .speech .block-label { display: block; color: var(--speech-text); margin-block-end: 2px; }
 .dialogue-panel .speech-balloon:only-child { inline-size: fit-content; max-inline-size: min(100%, 31rem); justify-self: center; }
 .dialogue-panel > .dialogue-art {
@@ -366,14 +375,10 @@ body:not(.reading) #seriesBack { order: initial; color: var(--link); }
 .dialogue-tails { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; z-index: 2; pointer-events: none; }
 .dialogue-tails path { fill: var(--speech-bubble); stroke: var(--speech-border); stroke-width: 1; stroke-linejoin: round; }
 .scene-vignette {
-  position: relative; isolation: isolate; display: grid; grid-template-rows: minmax(0, 1fr) auto;
-  justify-self: center; inline-size: min(100%, 57rem); block-size: var(--beat-height);
-  gap: var(--s3); padding: clamp(8px, 1.35vw, 18px); overflow: hidden;
-  background: var(--comic-stage); border-radius: var(--radius);
+  display: grid; justify-self: center; inline-size: min(100%, 57rem); gap: var(--s2);
 }
 .scene-vignette > .art { min-block-size: 0; display: grid; }
-.scene-vignette .art-visual { block-size: 100%; min-block-size: 0; }
-.scene-vignette img { inline-size: 100%; block-size: 100%; object-fit: contain; }
+.scene-vignette img { inline-size: 100%; max-block-size: var(--beat-height); object-fit: contain; }
 .scene-vignette .scene-copy { inline-size: 100%; }
 .scene-vignette .example {
   padding: var(--s2) var(--s3); border: 0; border-inline-start: 3px solid var(--brand-gold);
@@ -399,7 +404,7 @@ body:not(.reading) #seriesBack { order: initial; color: var(--link); }
 .verse blockquote { font-family: Georgia, "Times New Roman", serif; }
 .verse :is(.block-label, cite) { color: var(--verse-meta); }
 .verse .block-label { margin-block-end: var(--s2); }
-.verse cite { display: block; margin-block-start: var(--s3); font-size: .875rem; font-style: normal; font-weight: 660; }
+.verse cite { display: block; margin-block-start: var(--s3); font-size: calc(.875rem * var(--text-scale)); font-style: normal; font-weight: 660; }
 .question, .example { padding-block: var(--s3); border-block-start: 1px solid var(--control-border); }
 .question h2, .example h2 { margin-block-end: var(--s1); font-size: var(--type-subheading); line-height: 1.25; color: var(--text-primary); }
 .list, .numbered, .series { margin: 0; padding-inline-start: 1.6em; }
@@ -638,6 +643,7 @@ dialog::backdrop { background: var(--backdrop); }
   line-height: 1.4;
   min-block-size: 2lh;
   margin-block: var(--s2);
+  overflow-wrap: normal;
 }
 .release-description-toggle {
   display: flex; align-items: center; gap: .45rem; width: fit-content;
@@ -840,6 +846,43 @@ dialog::backdrop { background: var(--backdrop); }
   .page-blocks[data-split=lead] { grid-template-areas: 'art lead'; }
   .page-blocks[data-split] > :is(.scene-copy, .scene-lead) { inline-size: 100%; }
   .page-blocks[data-split] > .scene-copy, .page-blocks[data-split=lead] > .scene-lead { max-inline-size: 33rem; justify-self: start; }
+  .page-blocks[data-passage] {
+    grid-template-columns: minmax(0, 1.16fr) minmax(17rem, .84fr);
+    column-gap: clamp(1.125rem, 2.7vw, 2rem);
+  }
+  .page-blocks[data-passage] > .art { max-inline-size: none; }
+  .page-blocks:has(.dialogue-panel[data-speaker-alignment]) { max-inline-size: 65rem; }
+  .dialogue-panel[data-speaker-alignment][data-side-layout="left"] {
+    --scene-art-width: min(65%, calc(var(--beat-height) * var(--art-ratio)));
+    block-size: auto;
+  }
+  .dialogue-panel[data-speaker-alignment][data-side-layout="left"] :is(.dialogue-art, .art-visual, picture, img) {
+    block-size: auto;
+  }
+  .dialogue-panel[data-speaker-alignment][data-side-layout="below"] {
+    block-size: auto; grid-template-rows: auto auto; justify-items: center;
+  }
+  .dialogue-panel[data-speaker-alignment][data-side-layout="below"] > :is(.dialogue-art, .bubble-group) {
+    max-inline-size: min(100%, 37rem, calc(var(--beat-height) * var(--art-ratio) - 4rem));
+  }
+  .dialogue-panel[data-speaker-alignment][data-side-layout="below"] :is(.art-visual, picture, img) {
+    block-size: auto;
+  }
+}
+@media (width < 52rem), (aspect-ratio < 4/3) {
+  .page-blocks[data-passage] { min-block-size: 0; }
+  .page-blocks[data-passage] > .art { max-inline-size: min(100%, 41rem); }
+  .page-blocks[data-passage] > .art img { max-block-size: 50svh; object-fit: contain; }
+}
+@media (42rem <= width < 52rem) and (orientation: portrait) {
+  .dialogue-panel[data-side-layout] > :is(.dialogue-art, .bubble-group) { max-inline-size: 43rem; }
+  .cover { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+.dialogue-panel[data-speaker-alignment="start"][data-side-layout="below"] .speech-balloon:only-child {
+  justify-self: start;
+}
+@media (width < 52rem), (aspect-ratio < 4/3) {
+  .dialogue-panel[data-speaker-alignment="start"] .speech-balloon:only-child { justify-self: start; }
 }
 @media (width < 42rem) {
   .reading:not(.focus-reading) .mast-inner { min-block-size: 48px; padding-block: 0; }
@@ -860,11 +903,23 @@ dialog::backdrop { background: var(--backdrop); }
   }
   .scene-vignette :is(.art-visual, img) { block-size: auto; }
   .notes textarea { min-block-size: 9rem; }
+  .cover { gap: var(--s3); padding-block: 0 var(--s3); }
+  .cover > .cover-art { max-inline-size: min(100%, 14rem, max(8rem, 34svh * var(--art-ratio, .7))); }
+  .cover-copy { inline-size: 100%; }
 }
 @media (max-width: 26rem) {
   body:not(.reading):has(#seriesBack:not([hidden])) .mast-inner { flex-wrap: wrap; }
   body:not(.reading) #seriesBack { order: 3; flex-basis: 100%; }
   .chapter-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+}
+
+/* Keep the first episode actions within reach while retaining the 1/2/3-column catalogue. */
+.series-detail { margin-block-end: var(--s2); }
+.series-list-title { margin-block: var(--s3) var(--s2); }
+.release-cover { block-size: clamp(10rem, 31svh, 20rem); aspect-ratio: auto; }
+@media (width < 42rem) {
+  .series-thumbnail { flex-basis: 48px; }
+  .release-cover { block-size: clamp(10rem, 28svh, 16rem); }
 }
 
 /* A side-by-side or stacked scene uses the page map behind its artwork. */

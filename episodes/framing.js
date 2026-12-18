@@ -139,8 +139,9 @@ Object.assign(window.questFrames, {
   },
   "episodes/02/art/E02-P10-02.webp": {
     "layout": "landscape",
+    "speakerAlignment": "center",
     "dialogueSide": {
-      "edge": "right"
+      "edge": "below"
     }
   },
   "episodes/02/art/E02-P11-01.webp": {
@@ -447,8 +448,9 @@ Object.assign(window.questFrames, {
     "width": 1254,
     "height": 1254,
     "layout": "landscape",
+    "speakerAlignment": "start",
     "dialogueSide": {
-      "edge": "right"
+      "edge": "below"
     }
   },
   "episodes/04/art/E04-P04-02.webp": {
@@ -1667,8 +1669,9 @@ Object.assign(window.questFrames, {
     "width": 1448,
     "height": 1086,
     "layout": "landscape",
+    "speakerAlignment": "start",
     "dialogueSide": {
-      "edge": "right"
+      "edge": "left"
     }
   },
   "episodes/11/art/E11-P11-01.webp": {
@@ -1708,3 +1711,5 @@ for (const [file, properties] of Object.entries({"episodes/11/art/E11-C01.webp":
     window.questFrames[src].coverFocus = position;
   }
 }
+
+window.questFrames["episodes/10/art/E10-C01-notebook.webp"] = { width: 869, height: 1086, widths: [480, 800], layout: "portrait", coverFocus: "50% 50%" };

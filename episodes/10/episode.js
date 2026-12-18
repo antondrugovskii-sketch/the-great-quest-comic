@@ -113,10 +113,10 @@ window.questEpisodes["10"] = {
         {
           "id": "E10-C01",
           "type": "cover",
-          "src": "art/E10-C01.webp",
+          "src": "art/E10-C01-notebook.webp",
           "alt": {
-            "ru": "Четверо друзей у знакомого перекрёстка. Миша держит синюю папку.",
-            "en": "The four friends are at a familiar intersection. Misha holds a blue folder."
+            "ru": "Миша смотрит в телефон у окна. Перед ним раскрытый блокнот.",
+            "en": "Misha looks at his phone by the window. An open notebook lies in front of him."
           },
           "text": {
             "ru": "Если бы кто-то увидел, как прошёл твой вчерашний день, что, по его мнению, было для тебя на первом месте?",
@@ -576,7 +576,8 @@ window.questEpisodes["10"] = {
             "en": "https://ebible.org/engbsb/MRK08.htm#V34"
           }
         }
-      ]
+      ],
+      "contextArt": "E10-P04-03"
     },
     {
       "id": "P05",
@@ -713,7 +714,8 @@ window.questEpisodes["10"] = {
             "en": "https://ebible.org/engbsb/1PE04.htm#V17"
           }
         }
-      ]
+      ],
+      "contextArt": "E10-P05-02"
     },
     {
       "id": "P06",

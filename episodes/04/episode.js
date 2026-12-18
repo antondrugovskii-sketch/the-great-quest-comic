@@ -779,7 +779,8 @@ window.questEpisodes["04"] = {
             ]
           }
         }
-      ]
+      ],
+      "contextArt": "E04-P01-01"
     },
     {
       "id": "P09",
@@ -827,7 +828,8 @@ window.questEpisodes["04"] = {
             "E04-P07-03"
           ]
         }
-      ]
+      ],
+      "contextArt": "E04-P07-02"
     },
     {
       "id": "P10",
