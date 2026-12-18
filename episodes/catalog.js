@@ -104,8 +104,8 @@ window.questCatalog = [
       en: 'While the series is in development, try an activity for Episode 1. How could you rewrite a sharp reply in a chat to disagree honestly and keep the conversation open? Compare your rewrites after reading Proverbs 18:21.'
     },
     cover: {
-      src: 'series/the-house-that-listens.webp',
-      localizedSrc: {en: 'series/the-house-that-listens-en.webp'},
+      src: 'assets/collections/house-ru.webp',
+      localizedSrc: {en: 'assets/collections/house-en.webp'},
       alt: {ru: 'Обложка с дверью школьной библиотеки', en: 'The House That Listens, Episode I. Cover featuring a school library door.'}
     },
     previews: [
@@ -433,6 +433,13 @@ window.questCatalog = [
   "downloads": {
     "ru": "The-Great-Quest-10-RU.pdf",
     "en": "The-Great-Quest-10-EN.pdf"
+  },
+  "tileCover": {
+    "src": "assets/collections/episode-10.webp",
+    "alt": {
+      "ru": "Миша за столом с телефоном и раскрытым блокнотом.",
+      "en": "Misha at a desk with his phone and an open notebook."
+    }
   },
   "cover": {
     "src": "episodes/10/art/E10-C01-notebook.webp",

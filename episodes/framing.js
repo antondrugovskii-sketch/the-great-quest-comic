@@ -25,6 +25,9 @@ window.questFrames = {
   'episodes/01/art/15-4-reader.webp': {width: 1000, height: 800, widths: questMobileWidths, layout: 'landscape'},
   'episodes/01/art/16-1.webp': {width: 1250, height: 752, widths: questMobileWidths, layout: 'landscape'},
   'episodes/01/art/17-1.webp': {width: 1122, height: 1235, widths: questMobileWidths, layout: 'portrait'},
+  'assets/collections/house-ru.webp': {width: 800, height: 1200, widths: [480], layout: 'portrait'},
+  'assets/collections/house-en.webp': {width: 800, height: 1200, widths: [480], layout: 'portrait'},
+  'assets/collections/episode-10.webp': {width: 800, height: 1200, widths: [480], layout: 'portrait'},
   'series/the-house-that-listens.webp': {width: 1200, height: 1127, widths: questMobileWidths, layout: 'landscape'},
   'series/the-house-that-listens-en.webp': {width: 1200, height: 1200, widths: questMobileWidths, layout: 'landscape', coverFocus: '50% 28%'}
 };

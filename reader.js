@@ -123,7 +123,6 @@
     if (priority) img.fetchPriority = 'high';
     else if (className === 'release-cover') img.loading = 'lazy';
     const thumbnailSizes = {
-      'series-art': '(min-width: 42rem) 260px, min(55vw, 230px)',
       'series-thumbnail': '84px',
       'release-cover': window.lumenEntryAssets.releaseCoverSizes,
       'cover-art': 'min(100vw, 384px)'
@@ -415,9 +414,19 @@
       const href = 'index.html' + seriesRoute(series.id, state.lang);
       const stack = goLink('', href, 'collection-stack');
       stack.setAttribute('aria-label', t.showEpisodes + ' · ' + title);
-      if (series.cover) {
-        stack.append(artwork(series.cover.localizedSrc?.[state.lang] ?? series.cover.src, '', 'series-art'));
-      }
+      const collectionArt = (series.id === 'discipleship' ? 'foundations-' : 'house-') + state.lang;
+      const visual = el('div', 'collection-visual');
+      const photo = imageElement('assets/collections/printed-stack.webp', '',
+        {width: 900, height: 900}, 'collection-photo');
+      const print = el('div', 'collection-print');
+      const cover = imageElement(null, '', {width: 800, height: 1200}, 'collection-cover');
+      const src = 'assets/collections/' + collectionArt;
+      cover.sizes = '(min-width: 42rem) 250px, 150px';
+      cover.srcset = src + '-480w.webp 480w, ' + src + '.webp 800w';
+      cover.src = src + '.webp';
+      print.append(cover);
+      visual.append(photo, print);
+      stack.append(visual);
       const header = el('header', 'series-head');
       header.append(el('p', 'series-count', t.count(series.count)), el('h2', '', title));
       if (series.description) header.append(el('p', 'series-description', translated(series.description)));
@@ -457,10 +466,15 @@
       image.sizes = '(min-width: 64rem) 350px, (min-width: 40rem) 30vw, 85vw';
       image.srcset = src + '-384.webp 384w, ' + src + '.webp 576w';
       image.src = src + '.webp';
+      const toggle = el('details', 'reading-guide-disclosure');
+      const label = el('summary', 'reading-guide-label');
+      const heading = el('span', 'reading-guide-heading');
+      heading.append(el('span', 'reading-guide-time', time), el('span', 'reading-guide-title', title));
+      label.append(image, heading);
       const body = el('div', 'reading-guide-panel-body');
-      body.append(el('p', 'reading-guide-time', time), el('h3', '', title),
-        el('p', '', instructions), el('p', 'reading-guide-prompt', prompt));
-      panel.append(image, body);
+      body.append(el('p', '', instructions), el('p', 'reading-guide-prompt', prompt));
+      toggle.append(label, body);
+      panel.append(toggle);
       panels.append(panel);
     });
 
@@ -525,7 +539,7 @@
         const last = Number(saved('last:' + release.id));
         const lastPart = Number(saved('last-part:' + release.id)) || 1;
         const enter = (page, part = 1) => current({id:release.id,seriesId:null,mode:'flow',page,part});
-        const cover = release.cover ?? release.catalogArt;
+        const cover = release.tileCover ?? release.cover ?? release.catalogArt;
         if (cover) {
           const coverLink = goLink('', 'index.html' + route(release.id, state.lang, last || 1, 'flow', last ? lastPart : 1), 'release-cover-link');
           coverLink.setAttribute('aria-label', (last ? t.resume : t.start) + ' · ' + captionTitle.textContent);
