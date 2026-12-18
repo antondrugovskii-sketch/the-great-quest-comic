@@ -418,11 +418,12 @@
       const photo = imageElement(null, '', {width: 900, height: 900}, 'collection-photo');
       const src = 'assets/collections/fan-' + collectionArt;
       photo.sizes = '(min-width: 42rem) 380px, (min-width: 30rem) 200px, 40vw';
-      photo.srcset = src + '-480w.webp 480w, ' + src + '.webp 900w';
-      photo.src = src + '.webp';
+      photo.srcset = src + '-480w.webp?v=series-titles 480w, ' + src + '.webp?v=series-titles 900w';
+      photo.src = src + '.webp?v=series-titles';
       stack.append(photo);
       const header = el('header', 'series-head');
       header.append(el('p', 'series-count', t.count(series.count)), el('h2', '', title));
+      if (series.subtitle) header.append(el('p', 'series-subtitle', translated(series.subtitle)));
       if (series.description) header.append(el('p', 'series-description', translated(series.description)));
       const controls = el('div', 'series-actions');
       controls.append(goLink(t.showEpisodes, href, 'action series-button'));
@@ -496,6 +497,7 @@
     const heading = el('header', 'series-detail');
     const text = el('div');
     text.append(el('p', 'eyebrow', t.count(series.count)), el('h1', '', title));
+    if (series.subtitle) text.append(el('p', 'series-subtitle', translated(series.subtitle)));
     if (series.description) text.append(el('p', 'series-description', translated(series.description)));
     if (series.cover) {
       heading.append(artwork(series.cover.localizedSrc?.[state.lang] ?? series.cover.src, translated(series.cover.alt) || '', 'series-thumbnail'));

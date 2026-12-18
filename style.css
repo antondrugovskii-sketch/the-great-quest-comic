@@ -530,6 +530,7 @@ dialog::backdrop { background: var(--backdrop); }
 .series-head { min-inline-size: 0; padding: clamp(.7rem, 2vw, 1.15rem) clamp(.75rem, 2vw, 1.25rem) .35rem; }
 .series-count { color: var(--text-secondary); font-size: .8rem; font-weight: 700; }
 .series-head h2 { margin-block-start: .15rem; font-size: clamp(1.15rem, 2.7vw, 1.7rem); letter-spacing: -.025em; line-height: 1.15; }
+.series-subtitle { margin-block-start: .25rem; color: var(--text-secondary); font-size: .875rem; font-weight: 680; line-height: 1.25; }
 .series-description { margin-block-start: .35rem; font-size: .94rem; color: var(--text-secondary); }
 .series-actions { display: flex; flex-wrap: wrap; gap: .4rem; padding: .35rem clamp(.75rem, 2vw, 1.25rem) .9rem; }
 .action, .download-link {
@@ -551,6 +552,9 @@ dialog::backdrop { background: var(--backdrop); }
 }
 .library > .library-title { margin-block-end: clamp(.4rem, 1.6svh, 1rem); font-size: clamp(1.45rem, 4vw, 2.5rem); line-height: 1.1; }
 .library-grid { gap: clamp(.5rem, 1.5vw, 1.25rem); }
+@media (min-width: 42rem) and (max-height: 44rem) {
+  .collection-photo { inline-size: min(100%, clamp(9rem, 37svh, 24rem)); }
+}
 @media (width < 42rem) and (orientation: portrait) {
   .library-series {
     grid-template: 'art head' 1fr 'art action' auto / minmax(0, 38%) minmax(0, 1fr);
@@ -562,12 +566,18 @@ dialog::backdrop { background: var(--backdrop); }
   .series-actions .action { padding-inline: .45rem; font-size: .78rem; }
   .library-series .series-description { display: none; }
 }
+@media (width < 23rem) and (orientation: portrait) {
+  .library-series { grid-template: 'art head' 1fr 'action action' auto / minmax(0, 36%) minmax(0, 1fr); }
+  .collection-photo { inline-size: min(100%, 6.5rem); }
+  .series-head { align-self: center; }
+  .series-actions { padding-block-start: .45rem; }
+}
 @media (max-height: 33rem) and (orientation: landscape) {
   .library-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .library-series { grid-template: 'art head' 1fr 'art action' auto / minmax(0, 42%) minmax(0, 1fr); }
+  .library-series { grid-template: 'art head' 1fr 'action action' auto / minmax(0, 42%) minmax(0, 1fr); }
   .collection-stack { grid-area: art; border-block-end: 0; border-inline-end: 1px solid var(--border); }
   .collection-photo { inline-size: min(100%, 43svh); }
-  .series-head { grid-area: head; align-self: end; }
+  .series-head { grid-area: head; align-self: center; }
   .series-actions { grid-area: action; padding-block-end: .55rem; }
   .series-actions .action { padding-inline: .45rem; font-size: .78rem; }
   .library-series .series-description { display: none; }

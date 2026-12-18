@@ -178,6 +178,9 @@ html[data-welcome-entry] body::before { display: none; }
   .welcome-open { inline-size: min(100%, 25rem); margin: .8rem auto 0; font-size: clamp(.92rem, 4vw, 1.15rem); }
   .welcome-greeting { justify-content: center; margin-block-end: .42rem; }
 }
+@media (width < 42rem) and (orientation: portrait) {
+  .welcome-open { margin-block-start: 1.35rem; }
+}
 @media (max-width: 30rem) {
   .welcome-preferences { gap: 4px; }
   .welcome-preferences .welcome-support { padding-inline: 0; }

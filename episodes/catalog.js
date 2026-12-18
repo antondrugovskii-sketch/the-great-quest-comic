@@ -1,7 +1,8 @@
 window.questCatalog = [
   {
     id: 'discipleship',
-    title: {ru: 'Основы христианства', en: 'Foundations of Christianity'},
+    title: {ru: 'Когда вера становится твоей', en: 'When Faith Becomes Your Own'},
+    subtitle: {ru: 'Основы христианства', en: 'Foundations of Christianity'},
     cover: {src: 'episodes/01/art/01-1.webp', alt: {ru: 'Четверо друзей у витрины с сокровищами', en: 'Four friends at a shop window full of treasure'}},
     count: 11,
     description: {
@@ -85,6 +86,7 @@ window.questCatalog = [
   {
     id: 'the-house-that-listens',
     title: {ru: 'Дом, который слышит', en: 'The House That Listens'},
+    subtitle: {ru: 'О силе слов', en: 'The Power of Words'},
     description: {
       ru: 'Кто-то пустил слух в классном чате. К утру над классом сгустилось чёрное облако.',
       en: 'Someone starts a rumour in the class chat. By morning, a black cloud hangs over the classroom.'
