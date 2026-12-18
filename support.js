@@ -59,7 +59,9 @@
     select.append(option);
   }
   select.addEventListener('change', () => { location.href = route(select.value, isTerms); });
-  language.append(select);
+  const globe = el('span', 'language-globe');
+  globe.setAttribute('aria-hidden', 'true');
+  language.append(globe, select);
   settings.append(language, theme);
   header.append(link(t.backToComics, 'index.html#library/'+lang), settings);
   const intro = el('header', 'support-intro');

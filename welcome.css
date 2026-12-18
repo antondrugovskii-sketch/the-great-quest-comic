@@ -57,15 +57,23 @@ html[data-welcome-entry] body::before { display: none; }
 }
 .welcome-art, .welcome-art img { display: block; inline-size: 100%; block-size: 100%; }
 .welcome-art img { object-fit: cover; object-position: 54% 55%; }
-.welcome-greeting { display: none; }
-@media (min-width: 880px) and (min-height: 500px) {
-  .welcome-greeting {
-    position: absolute; z-index: 1;
-    inset: auto 2.5% 2.5% auto;
-    display: block; margin: 0; padding: .22em .55em;
-    border-radius: 4px; background: #091a2dcc; color: #fff7e5;
-    font-size: .78rem; font-weight: 650;
-  }
+.welcome-greeting {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  min-block-size: 1.55em;
+  margin: 0 0 .5rem;
+  color: var(--entry-accent);
+  font-size: clamp(.84rem, 1.2vw, 1.05rem);
+  font-weight: 760;
+  line-height: 1.45;
+}
+.welcome-greeting::before {
+  content: "";
+  inline-size: 1.2em;
+  block-size: 2px;
+  border-radius: 2px;
+  background: currentColor;
 }
 .welcome-copy { grid-area: copy; align-self: center; inline-size: min(44vw, 42rem); }
 #welcomeTagline {
@@ -96,7 +104,7 @@ html[data-welcome-entry] body::before { display: none; }
   font-size: clamp(.9rem, min(2vw, 3.6svh), 1.9rem);
   line-height: 1.35;
 }
-.welcome-open, .welcome-support {
+.welcome-open {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -118,29 +126,20 @@ html[data-welcome-entry] body::before { display: none; }
   text-decoration: none;
 }
 .welcome-open > :last-child { font-size: 1.3em; }
-.welcome-support {
-  --support-surface: #091a2d;
-  --support-text: #f9f6ed;
-  --support-accent: #ffbd19;
-  justify-content: start;
-  gap: .65em;
-  margin-block-start: clamp(4px, 1.8svh, 18px);
-  padding-inline: .75em;
-  background: var(--support-surface);
-  border: 1px solid transparent;
-  color: var(--support-text);
-  font-size: clamp(.85rem, 1.5vw, 1.25rem);
-  font-weight: 680;
-}
-.welcome-support > :last-child { text-decoration: underline; text-underline-offset: .24em; text-decoration-color: var(--support-accent); }
-.welcome-heart { color: var(--support-accent); font-size: 1.7em; line-height: 1; }
 .welcome[dir="rtl"] .welcome-open > :last-child { transform: scaleX(-1); }
-.welcome-support-dialog { max-inline-size: min(90vw, 30rem); padding: 1.5rem; }
-.welcome-support-dialog h2 { margin-block: 0 .8rem; font-size: 1.3rem; }
-.welcome-support-dialog button { min-block-size: 44px; padding-inline: 1rem; }
+.welcome-preferences .welcome-support {
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding-inline: .6rem;
+}
+.welcome-preferences .welcome-support:hover {
+  background: var(--control-hover);
+  text-decoration: none;
+}
+.welcome-preferences .welcome-heart { color: var(--entry-accent); }
 @media (hover: hover) {
   .welcome-open:hover { background: #ffcb49; }
-  .welcome-support:hover { border-color: var(--support-accent); }
 }
 
 @media (width < 880px) and (orientation: portrait) {
@@ -177,20 +176,17 @@ html[data-welcome-entry] body::before { display: none; }
   #welcomeTagline::after { content: none; }
   .welcome-description { max-inline-size: none; margin: .4rem auto 0; font-size: clamp(.81rem, 3.65vw, 1.06rem); }
   .welcome-open { inline-size: min(100%, 25rem); margin: .8rem auto 0; font-size: clamp(.92rem, 4vw, 1.15rem); }
-  .welcome-support {
-    --support-surface: var(--entry-surface);
-    --support-text: var(--entry-muted);
-    --support-accent: var(--entry-accent);
-    margin: .12rem auto 0; padding-inline: .5rem;
-    justify-content: center; border: 0;
-  }
-  .welcome-support > :last-child { text-decoration: none; }
-  .welcome-heart { font-size: 1.4em; }
+  .welcome-greeting { justify-content: center; margin-block-end: .42rem; }
+}
+@media (max-width: 30rem) {
+  .welcome-preferences { gap: 4px; }
+  .welcome-preferences .welcome-support { padding-inline: 0; }
 }
 @media (height < 520px) and (orientation: landscape) {
   .welcome-cover { padding-block: max(6px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-bottom)); gap: 4px; }
   .welcome-logo { inline-size: clamp(100px, 38svh, 170px); }
   .welcome-description, .welcome-open { margin-block-start: 9px; }
+  .welcome-greeting { margin-block-end: .2rem; }
   #welcomeTagline::after { margin-block-start: 8px; }
 }
 @media (prefers-reduced-motion: reduce) {

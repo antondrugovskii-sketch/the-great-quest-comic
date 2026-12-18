@@ -118,6 +118,31 @@ img { display: block; max-inline-size: 100%; block-size: auto; }
 .wordmark img { inline-size: 84px; block-size: auto; }
 [data-theme="light"] .logo-dark, [data-theme="dark"] .logo-light { display: none; }
 .languages { position: relative; display: flex; align-items: center; margin-inline-start: auto; flex: none; }
+.language-globe {
+  position: absolute;
+  inset-inline-start: .65rem;
+  inset-block-start: 50%;
+  inline-size: 1rem;
+  block-size: 1rem;
+  border: 1.4px solid currentColor;
+  border-radius: 50%;
+  transform: translateY(-50%);
+  color: var(--text-primary);
+  pointer-events: none;
+}
+.language-globe::before, .language-globe::after {
+  position: absolute;
+  content: "";
+  inset: -1px 23%;
+  border-inline: 1.3px solid currentColor;
+  border-radius: 50%;
+}
+.language-globe::after {
+  inset: 50% 0 auto;
+  border: 0;
+  border-block-start: 1.3px solid currentColor;
+  border-radius: 0;
+}
 .languages::after {
   position: absolute; inset-inline-end: .75rem; inset-block-start: 50%;
   inline-size: .45rem; block-size: .45rem;
@@ -130,7 +155,7 @@ img { display: block; max-inline-size: 100%; block-size: auto; }
   background: var(--surface); cursor: pointer;
 }
 .languages select {
-  appearance: none; padding-inline: .73rem 1.8rem;
+  appearance: none; padding-inline: 1.95rem 1.65rem;
   min-inline-size: var(--tap); max-inline-size: 100%; font-size: .875rem;
 }
 :is(.masthead, .welcome-preferences) :is(.languages select, .theme-button, .settings-button):hover { background: var(--control-hover); }

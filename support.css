@@ -53,5 +53,8 @@
   .support-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
 }
 @media (max-width: 42rem) {
-  .support-nav > :last-child { display: none; }
+  .support-nav:not(.welcome-support) > :last-child { display: none; }
+}
+@media (max-width: 30rem) {
+  .welcome-support > :last-child { display: none; }
 }

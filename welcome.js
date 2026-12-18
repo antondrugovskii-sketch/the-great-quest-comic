@@ -2,6 +2,7 @@
   const registry = window.lumenLanguages;
   const root = document.documentElement;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const compact = matchMedia('(width < 390px)');
   const template = document.getElementById('welcomeTemplate');
   const oldUI = document.querySelectorAll('body > :is(.skip, .masthead, .reader, .dock)');
   const get = key => {
@@ -29,12 +30,13 @@
     if (view && !view.hidden && !motion.matches) timer = setInterval(shiftGreeting, 4400);
   }
   function languageControls() {
+    if (!view || view.hidden) return;
     const picker = view.querySelector('#welcomeLanguage');
     picker.setAttribute('aria-label', registry.entries[locale].language);
     picker.replaceChildren(...Object.entries(registry.entries)
       .filter(([, language]) => language.welcome)
       .map(([code, language]) => {
-        const option = new Option(language.label, code, false, code === locale);
+        const option = new Option(compact.matches ? language.short : language.label, code, false, code === locale);
         option.lang = code;
         return option;
       }));
@@ -52,8 +54,11 @@
     });
     view.querySelector('.welcome-description').textContent = labels.welcomeDescription;
     view.querySelector('#welcomeOpen span').textContent = labels.openComics;
-    view.querySelector('#welcomeSupport span:last-child').textContent = labels.support;
-    view.querySelector('#welcomeSupport').href = 'support/index.html?lang=' + locale;
+    const support = view.querySelector('#welcomeSupport');
+    support.lastElementChild.textContent = labels.supportShort;
+    support.href = 'support/index.html?lang=' + locale;
+    support.setAttribute('aria-label', labels.support);
+    support.title = labels.support;
     const skip = view.querySelector('#welcomeSkip');
     skip.textContent = labels.skip;
     skip.href = library();
@@ -129,5 +134,6 @@
   };
   window.addEventListener('hashchange', onRoute);
   motion.addEventListener('change', greet);
+  compact.addEventListener('change', languageControls);
   onRoute();
 })();
