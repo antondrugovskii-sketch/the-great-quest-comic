@@ -415,18 +415,12 @@
       const stack = goLink('', href, 'collection-stack');
       stack.setAttribute('aria-label', t.showEpisodes + ' · ' + title);
       const collectionArt = (series.id === 'discipleship' ? 'foundations-' : 'house-') + state.lang;
-      const visual = el('div', 'collection-visual');
-      const photo = imageElement('assets/collections/printed-stack.webp', '',
-        {width: 900, height: 900}, 'collection-photo');
-      const print = el('div', 'collection-print');
-      const cover = imageElement(null, '', {width: 800, height: 1200}, 'collection-cover');
-      const src = 'assets/collections/' + collectionArt;
-      cover.sizes = '(min-width: 42rem) 250px, 150px';
-      cover.srcset = src + '-480w.webp 480w, ' + src + '.webp 800w';
-      cover.src = src + '.webp';
-      print.append(cover);
-      visual.append(photo, print);
-      stack.append(visual);
+      const photo = imageElement(null, '', {width: 900, height: 900}, 'collection-photo');
+      const src = 'assets/collections/fan-' + collectionArt;
+      photo.sizes = '(min-width: 42rem) 380px, (min-width: 30rem) 200px, 40vw';
+      photo.srcset = src + '-480w.webp 480w, ' + src + '.webp 900w';
+      photo.src = src + '.webp';
+      stack.append(photo);
       const header = el('header', 'series-head');
       header.append(el('p', 'series-count', t.count(series.count)), el('h2', '', title));
       if (series.description) header.append(el('p', 'series-description', translated(series.description)));
