@@ -463,3 +463,41 @@ window.questCatalog = [
   series.planned.ru[10] = "Сила внутри";
   series.planned.en[10] = "Strength Within";
 }
+
+// A scene from the episode may be used on its catalog card.
+{
+  const catalogArt = {
+  "02": {
+    "src": "episodes/02/art/E02-P02-03.webp",
+    "alt": {
+      "ru": "Миша и подруга присели у бордюра и смотрят на муравья.",
+      "en": "Misha and his friend crouch by the curb to watch an ant."
+    }
+  },
+  "03": {
+    "src": "episodes/03/art/E03-P02-03.webp",
+    "alt": {
+      "ru": "Миша останавливается у скамейки поговорить с подростком.",
+      "en": "Misha stops by a bench to talk to another teenager."
+    }
+  },
+  "10": {
+    "src": "episodes/10/art/E10-P05-02.webp",
+    "alt": {
+      "ru": "Миша разговаривает с одноклассником через стол.",
+      "en": "Misha talks with a classmate across a table."
+    }
+  },
+  "11": {
+    "src": "episodes/11/art/E11-P08-01.webp",
+    "alt": {
+      "ru": "Миша пишет в блокноте рядом с раскрытой Библией.",
+      "en": "Misha writes in a notebook beside an open Bible."
+    }
+  }
+};
+  const series = window.questCatalog.find(item => item.id === 'discipleship');
+  for (const release of series.episodes) {
+    if (catalogArt[release.id]) release.catalogArt = catalogArt[release.id];
+  }
+}

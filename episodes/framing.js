@@ -1695,3 +1695,16 @@ Object.assign(window.questFrames, {
 });
 
 for (const [file, properties] of Object.entries({"episodes/11/art/E11-C01.webp": {"width": 1060, "height": 1484, "widths": [480, 800], "coverFocus": "50% 58%"}, "episodes/11/art/E11-P01-01.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/11/art/E11-P01-02.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/11/art/E11-P02-01.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/11/art/E11-P03-01.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/11/art/E11-P04-01.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/11/art/E11-P04-02.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/11/art/E11-P05-01.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/11/art/E11-P06-01.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/11/art/E11-P06-02.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/11/art/E11-P06-03.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/11/art/E11-P07-01.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/11/art/E11-P07-02.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/11/art/E11-P08-01.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/11/art/E11-P09-01.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/11/art/E11-P10-01.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/11/art/E11-P10-03.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/11/art/E11-P11-01.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/11/art/E11-P11-03.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/11/art/E11-P12-01.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}})) Object.assign(window.questFrames[file], properties);
+
+// Cropping applies to the catalog, while the Reader keeps the full scene.
+{
+  const positions = {
+  "episodes/02/art/E02-P02-03.webp": "50% 50%",
+  "episodes/03/art/E03-P02-03.webp": "47% 50%",
+  "episodes/10/art/E10-P05-02.webp": "52% 50%",
+  "episodes/11/art/E11-P08-01.webp": "49% 50%"
+};
+  for (const [src, position] of Object.entries(positions)) {
+    window.questFrames[src].coverFocus = position;
+  }
+}

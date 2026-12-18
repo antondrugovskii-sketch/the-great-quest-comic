@@ -460,7 +460,7 @@
         const last = Number(saved('last:' + release.id));
         const lastPart = Number(saved('last-part:' + release.id)) || 1;
         const enter = (page, part = 1) => current({id:release.id,seriesId:null,mode:'flow',page,part});
-        const cover = release.cover;
+        const cover = release.catalogArt ?? release.cover;
         if (cover) {
           const coverLink = goLink('', 'index.html' + route(release.id, state.lang, last || 1, 'flow', last ? lastPart : 1), 'release-cover-link');
           coverLink.setAttribute('aria-label', (last ? t.resume : t.start) + ' · ' + captionTitle.textContent);
