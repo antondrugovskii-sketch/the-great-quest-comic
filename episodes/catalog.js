@@ -357,3 +357,39 @@ window.questCatalog = [
   series.planned.ru[8] = "Мы — Церковь";
   series.planned.en[8] = "We Are the Church";
 }
+
+{
+  const series = window.questCatalog.find(item => item.id === "discipleship");
+  series.episodes.push({
+  "id": "09",
+  "number": 9,
+  "title": {
+    "ru": "Мы — Церковь",
+    "en": "We Are the Church"
+  },
+  "description": {
+    "ru": "Место встречи изменилось, и друзьям нужно помочь людям найти новый вход. Работая вместе, они замечают, что одному хорошо удаётся объяснить дорогу, другому — сделать понятный знак, третьему — услышать человека, о котором забыли. Спокойная история о том, кто собирает Церковь, зачем ученики встречаются и как заботятся друг о друге.",
+    "en": "The meeting room has changed, and the friends need to help people find the new entrance. One of them is good at giving directions, another can make a clear sign, and someone notices a person who was left out. A story about who brings the church together, why disciples meet, and how they care for one another."
+  },
+  "printSize": [
+    1232,
+    1772
+  ],
+  "printRevision": 1,
+  "downloads": {
+    "ru": "The-Great-Quest-09-RU.pdf",
+    "en": "The-Great-Quest-09-EN.pdf"
+  },
+  "cover": {
+    "src": "episodes/09/art/E09-C01.webp",
+    "alt": {
+      "ru": "Кудрявая подруга с указателем у входа в комнату группы.",
+      "en": "At the meeting room entrance, the curly-haired friend holds a cardboard sign."
+    }
+  }
+});
+  series.planned.ru[8] = "Мы — Церковь";
+  series.planned.en[8] = "We Are the Church";
+  series.planned.ru[9] = "Босс моей жизни";
+  series.planned.en[9] = "Who Leads My Life?";
+}

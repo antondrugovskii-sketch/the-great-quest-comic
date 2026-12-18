@@ -1210,3 +1210,190 @@ Object.assign(window.questFrames, {
 });
 
 for (const [file, properties] of Object.entries({"episodes/08/art/E08-C01.webp": {"width": 1024, "height": 1536, "widths": [480, 800], "coverFocus": "50% 58%"}, "episodes/08/art/E08-P01-01.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/08/art/E08-P01-02.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/08/art/E08-P01-03.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/08/art/E08-P02-01.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/08/art/E08-P02-02.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/08/art/E08-P02-03.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/08/art/E08-P03-01.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/08/art/E08-P03-02.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/08/art/E08-P04-01.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/08/art/E08-P04-02.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/08/art/E08-P04-03.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/08/art/E08-P05-01.webp": {"width": 1774, "height": 887, "widths": [480, 800]}, "episodes/08/art/E08-P05-02.webp": {"width": 1774, "height": 887, "widths": [480, 800]}, "episodes/08/art/E08-P06-01.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/08/art/E08-P06-02.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/08/art/E08-P06-03.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/08/art/E08-P07-01.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/08/art/E08-P07-02.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/08/art/E08-P07-03.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/08/art/E08-P08-01.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/08/art/E08-P09-01.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}})) Object.assign(window.questFrames[file], properties);
+
+Object.assign(window.questFrames, {
+  "episodes/09/art/E09-C01.webp": {
+    "width": 1060,
+    "height": 1484,
+    "layout": "portrait"
+  },
+  "episodes/09/art/E09-P01-01.webp": {
+    "width": 1448,
+    "height": 1086,
+    "layout": "landscape"
+  },
+  "episodes/09/art/E09-P01-02.webp": {
+    "width": 1448,
+    "height": 1086,
+    "layout": "landscape",
+    "dialogueSide": {
+      "edge": "right"
+    }
+  },
+  "episodes/09/art/E09-P01-03.webp": {
+    "width": 1448,
+    "height": 1086,
+    "layout": "landscape",
+    "dialogueSide": {
+      "edge": "right"
+    }
+  },
+  "episodes/09/art/E09-P02-01.webp": {
+    "width": 1447,
+    "height": 1087,
+    "layout": "landscape",
+    "dialogueSide": {
+      "edge": "right"
+    }
+  },
+  "episodes/09/art/E09-P02-02.webp": {
+    "width": 1448,
+    "height": 1086,
+    "layout": "landscape",
+    "dialogueSide": {
+      "edge": "right"
+    }
+  },
+  "episodes/09/art/E09-P03-01.webp": {
+    "width": 1448,
+    "height": 1086,
+    "layout": "landscape",
+    "dialogueSide": {
+      "edge": "right"
+    }
+  },
+  "episodes/09/art/E09-P03-02.webp": {
+    "width": 1448,
+    "height": 1086,
+    "layout": "landscape",
+    "dialogueSide": {
+      "edge": "right"
+    }
+  },
+  "episodes/09/art/E09-P04-01.webp": {
+    "width": 1448,
+    "height": 1086,
+    "layout": "landscape",
+    "dialogueSide": {
+      "edge": "right"
+    }
+  },
+  "episodes/09/art/E09-P04-02.webp": {
+    "width": 1448,
+    "height": 1086,
+    "layout": "landscape",
+    "dialogueSide": {
+      "edge": "right"
+    }
+  },
+  "episodes/09/art/E09-P04-03.webp": {
+    "width": 1448,
+    "height": 1086,
+    "layout": "landscape",
+    "dialogueSide": {
+      "edge": "right"
+    }
+  },
+  "episodes/09/art/E09-P05-01.webp": {
+    "width": 1448,
+    "height": 1086,
+    "layout": "landscape",
+    "dialogueSide": {
+      "edge": "right"
+    }
+  },
+  "episodes/09/art/E09-P05-02.webp": {
+    "width": 1448,
+    "height": 1086,
+    "layout": "landscape",
+    "dialogueSide": {
+      "edge": "right"
+    }
+  },
+  "episodes/09/art/E09-P05-03.webp": {
+    "width": 1447,
+    "height": 1087,
+    "layout": "landscape",
+    "dialogueSide": {
+      "edge": "right"
+    }
+  },
+  "episodes/09/art/E09-P06-01.webp": {
+    "width": 1448,
+    "height": 1086,
+    "layout": "landscape",
+    "dialogueSide": {
+      "edge": "right"
+    }
+  },
+  "episodes/09/art/E09-P06-02.webp": {
+    "width": 1448,
+    "height": 1086,
+    "layout": "landscape",
+    "dialogueSide": {
+      "edge": "right"
+    }
+  },
+  "episodes/09/art/E09-P07-01.webp": {
+    "width": 1448,
+    "height": 1086,
+    "layout": "landscape",
+    "dialogueSide": {
+      "edge": "right"
+    }
+  },
+  "episodes/09/art/E09-P07-02.webp": {
+    "width": 1448,
+    "height": 1086,
+    "layout": "landscape",
+    "dialogueSide": {
+      "edge": "right"
+    }
+  },
+  "episodes/09/art/E09-P08-01.webp": {
+    "width": 1448,
+    "height": 1086,
+    "layout": "landscape"
+  },
+  "episodes/09/art/E09-P08-02.webp": {
+    "width": 1448,
+    "height": 1086,
+    "layout": "landscape",
+    "dialogueSide": {
+      "edge": "right"
+    }
+  },
+  "episodes/09/art/E09-P08-03.webp": {
+    "width": 1448,
+    "height": 1086,
+    "layout": "landscape",
+    "dialogueSide": {
+      "edge": "right"
+    }
+  },
+  "episodes/09/art/E09-P09-01.webp": {
+    "width": 1448,
+    "height": 1086,
+    "layout": "landscape",
+    "dialogueSide": {
+      "edge": "right"
+    }
+  },
+  "episodes/09/art/E09-P09-03.webp": {
+    "width": 1448,
+    "height": 1086,
+    "layout": "landscape"
+  },
+  "episodes/09/art/E09-P10-01.webp": {
+    "width": 1448,
+    "height": 1086,
+    "layout": "landscape"
+  },
+  "episodes/09/art/E09-P11-01.webp": {
+    "width": 1448,
+    "height": 1086,
+    "layout": "landscape"
+  }
+});
+
+for (const [file, properties] of Object.entries({"episodes/09/art/E09-C01.webp": {"width": 1060, "height": 1484, "widths": [480, 800], "coverFocus": "50% 58%"}, "episodes/09/art/E09-P01-01.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/09/art/E09-P01-02.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/09/art/E09-P01-03.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/09/art/E09-P02-01.webp": {"width": 1447, "height": 1087, "widths": [480, 800]}, "episodes/09/art/E09-P02-02.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/09/art/E09-P03-01.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/09/art/E09-P03-02.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/09/art/E09-P04-01.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/09/art/E09-P04-02.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/09/art/E09-P04-03.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/09/art/E09-P05-01.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/09/art/E09-P05-02.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/09/art/E09-P05-03.webp": {"width": 1447, "height": 1087, "widths": [480, 800]}, "episodes/09/art/E09-P06-01.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/09/art/E09-P06-02.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/09/art/E09-P07-01.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/09/art/E09-P07-02.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/09/art/E09-P08-01.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/09/art/E09-P08-02.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/09/art/E09-P08-03.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/09/art/E09-P09-01.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/09/art/E09-P09-03.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/09/art/E09-P10-01.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}, "episodes/09/art/E09-P11-01.webp": {"width": 1448, "height": 1086, "widths": [480, 800]}})) Object.assign(window.questFrames[file], properties);
