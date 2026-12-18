@@ -543,6 +543,7 @@ dialog::backdrop { background: var(--backdrop); }
 .action.secondary:hover, .download-link:hover { background: var(--control-hover); }
 .series-detail { display: flex; align-items: center; gap: var(--s4); margin-block-end: var(--s4); }
 .series-detail .series-description { margin-block-start: .35rem; max-inline-size: 62ch; }
+.series-download { margin-block-start: .65rem; }
 .series-detail h1 { font-size: var(--type-heading); letter-spacing: -.025em; margin-block-start: var(--s1); }
 .series-thumbnail { flex: 0 0 clamp(56px, 10vw, 84px); }
 .series-about, .mentor-guide { border-block-start: 1px solid var(--control-border); }

@@ -499,6 +499,8 @@
     text.append(el('p', 'eyebrow', t.count(series.count)), el('h1', '', title));
     if (series.subtitle) text.append(el('p', 'series-subtitle', translated(series.subtitle)));
     if (series.description) text.append(el('p', 'series-description', translated(series.description)));
+    const collectionPdf = series.collectionPdf?.[state.lang];
+    if (collectionPdf) text.append(goLink(t.downloadCollection, collectionPdf, 'download-link series-download'));
     if (series.cover) {
       heading.append(artwork(series.cover.localizedSrc?.[state.lang] ?? series.cover.src, translated(series.cover.alt) || '', 'series-thumbnail'));
     }

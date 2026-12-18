@@ -1,6 +1,6 @@
 (() => {
-  const assets = ['episodes/catalog.js?v=series-titles', 'episodes/framing.js?v=20261218printcovers',
-    'dialogue-layout.js?v=20261218dialogue', 'reader.js?v=series-titles', 'catalog-description.js?v=2'];
+  const assets = ['episodes/catalog.js?v=collection-v1', 'episodes/framing.js?v=20261218printcovers',
+    'dialogue-layout.js?v=20261218dialogue', 'reader.js?v=collection-v1', 'catalog-description.js?v=2'];
 
   function start() {
     if (document.documentElement.hasAttribute('data-welcome-entry')) return;

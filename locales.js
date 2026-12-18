@@ -24,6 +24,7 @@ window.questLocales = {
     coverPage: 'Обложка', openerPage: 'Вступление',
     library: 'Выбери серию', allSeries: 'Все серии', seriesEpisodes: 'К эпизодам серии',
     showEpisodes: 'Смотреть эпизоды', download: 'Скачать PDF', downloadOriginal: 'Скачать оригинал PDF',
+    downloadCollection: 'Скачать все 11 эпизодов · PDF',
     untitledEpisode: (number) => 'Эпизод ' + number,
     readingGuide: {
       title: 'Как читать комиксы LUMEN',
@@ -85,6 +86,7 @@ window.questLocales = {
     coverPage: 'Cover', openerPage: 'Introduction',
     library: 'Choose a series', allSeries: 'All series', seriesEpisodes: 'Back to series',
     showEpisodes: 'View episodes', download: 'Download PDF', downloadOriginal: 'Download original PDF',
+    downloadCollection: 'Download all 11 episodes · PDF',
     untitledEpisode: (number) => 'Episode ' + number,
     readingGuide: {
       title: 'How to read LUMEN comics',

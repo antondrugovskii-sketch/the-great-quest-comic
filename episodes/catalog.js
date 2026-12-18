@@ -3,7 +3,16 @@ window.questCatalog = [
     id: 'discipleship',
     title: {ru: 'Когда вера становится твоей', en: 'When Faith Becomes Your Own'},
     subtitle: {ru: 'Основы христианства', en: 'Foundations of Christianity'},
-    cover: {src: 'episodes/01/art/01-1.webp', alt: {ru: 'Четверо друзей у витрины с сокровищами', en: 'Four friends at a shop window full of treasure'}},
+    collectionPdf: {
+      ru: 'https://github.com/antondrugovskii-sketch/the-great-quest-comic/releases/download/lumen-collection-v1/LUMEN-When-Faith-Becomes-Your-Own-RU.pdf',
+      en: 'https://github.com/antondrugovskii-sketch/the-great-quest-comic/releases/download/lumen-collection-v1/LUMEN-When-Faith-Becomes-Your-Own-EN.pdf'
+    },
+    cover: {
+      src: 'assets/collections/complete-edition-ru.webp',
+      localizedSrc: {en: 'assets/collections/complete-edition-en.webp'},
+      alt: {ru: 'Обложка сборника. Миша и друзья читают Библию у витрины.',
+        en: 'Collection cover. Misha and his friends read the Bible by a shop window.'}
+    },
     count: 11,
     description: {
       ru: 'Всё начинается с сокровища за стеклом. А что, если самое ценное нельзя купить?',
