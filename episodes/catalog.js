@@ -393,3 +393,39 @@ window.questCatalog = [
   series.planned.ru[9] = "Босс моей жизни";
   series.planned.en[9] = "Who Leads My Life?";
 }
+
+{
+  const series = window.questCatalog.find(item => item.id === "discipleship");
+  series.episodes.push({
+  "id": "10",
+  "number": 10,
+  "title": {
+    "ru": "Босс моей жизни",
+    "en": "Who Leads My Life?"
+  },
+  "description": {
+    "ru": "Миша обещал принести материалы на встречу, но именно на это время друзья зовут его играть. Один обычный день помогает ему понять, что значит признавать Иисуса Господом, когда хочется сказать «да» всему сразу.",
+    "en": "Misha promised to bring some materials to a meeting, but friends invite him to play at the same time. An ordinary day helps him see what it means to call Jesus Lord when he wants to say yes to everything at once."
+  },
+  "printSize": [
+    1232,
+    1772
+  ],
+  "printRevision": 1,
+  "downloads": {
+    "ru": "The-Great-Quest-10-RU.pdf",
+    "en": "The-Great-Quest-10-EN.pdf"
+  },
+  "cover": {
+    "src": "episodes/10/art/E10-C01.webp",
+    "alt": {
+      "ru": "Четверо друзей у знакомого перекрёстка. Миша держит синюю папку.",
+      "en": "The four friends are at a familiar intersection. Misha holds a blue folder."
+    }
+  }
+});
+  series.planned.ru[9] = "Босс моей жизни";
+  series.planned.en[9] = "Who Leads My Life?";
+  series.planned.ru[10] = "Сила внутри";
+  series.planned.en[10] = "Strength Within";
+}
