@@ -1037,8 +1037,8 @@ window.questEpisodes["11"] = {
           "id": "E11-P10-03-line-1",
           "type": "speech",
           "text": {
-            "ru": "Если честно, вчера я сам ответил другу резко. Мне нужно учиться терпению.",
-            "en": "To be honest, I snapped at a friend yesterday. I need to learn patience."
+            "ru": "Вы дали мне договорить. А я вчера обвинил друга, даже не заглянув в свой блокнот. Мне ещё учиться терпению.",
+            "en": "You gave me time to finish. Yesterday I blamed a friend before I even looked in my notebook. I’m still learning patience."
           },
           "speaker": "misha",
           "speakerLabel": {

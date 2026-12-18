@@ -247,8 +247,8 @@ window.questEpisodes["10"] = {
           "id": "E10-F04-synopsis",
           "type": "caption",
           "text": {
-            "ru": "Миша обещал принести материалы на встречу, но именно на это время друзья зовут его играть. Один обычный день помогает ему понять, что значит признавать Иисуса Господом, когда хочется сказать «да» всему сразу.",
-            "en": "Misha promised to bring some materials to a meeting, but friends invite him to play at the same time. An ordinary day helps him see what it means to call Jesus Lord when he wants to say yes to everything at once."
+            "ru": "Миша обещал принести материалы на встречу, но именно на это время друзья зовут его играть. Миша сдержал слово. Почему же ему так хотелось, чтобы это заметили?",
+            "en": "Misha promised to bring some materials to a meeting, but friends invite him to play at the same time. Misha kept his promise. Why did he want someone to notice so badly?"
           }
         },
         {
@@ -1118,8 +1118,8 @@ window.questEpisodes["10"] = {
           "id": "E10-C02",
           "type": "caption",
           "text": {
-            "ru": "Миша обещал принести материалы на встречу, но именно на это время друзья зовут его играть. Один обычный день помогает ему понять, что значит признавать Иисуса Господом, когда хочется сказать «да» всему сразу.",
-            "en": "Misha promised to bring some materials to a meeting, but friends invite him to play at the same time. An ordinary day helps him see what it means to call Jesus Lord when he wants to say yes to everything at once."
+            "ru": "Миша обещал принести материалы на встречу, но именно на это время друзья зовут его играть. Миша сдержал слово. Почему же ему так хотелось, чтобы это заметили?",
+            "en": "Misha promised to bring some materials to a meeting, but friends invite him to play at the same time. Misha kept his promise. Why did he want someone to notice so badly?"
           }
         }
       ]

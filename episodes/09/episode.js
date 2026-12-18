@@ -364,8 +364,8 @@ window.questEpisodes["09"] = {
           "id": "E09-P02-01-line-1",
           "type": "speech",
           "text": {
-            "ru": "В прошлый раз мы прочитали ответ Петра. Что сделали люди после этого?",
-            "en": "Last time we read Peter’s answer. What did people do next?"
+            "ru": "Помните, Пётр призвал людей покаяться и креститься? Что они сделали дальше?",
+            "en": "Remember when Peter called people to repent and be baptized? What did they do next?"
           },
           "speaker": "misha",
           "speakerLabel": {

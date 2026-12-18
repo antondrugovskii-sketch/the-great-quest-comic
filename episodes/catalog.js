@@ -51,7 +51,7 @@ window.questCatalog = [
         },
         cover: {src: 'episodes/01/art/01-1.webp', alt: {ru: 'Друзья у витрины с сокровищами', en: 'Friends at a shop window full of treasure'}},
         printSize: [1232, 1772],
-        printRevision: 7,
+        printRevision: "20261218r2",
         downloads: {ru: 'The-Great-Quest-RU.pdf', en: 'The-Great-Quest-EN.pdf'}
       },
       {
@@ -80,7 +80,7 @@ window.questCatalog = [
           1232,
           1772
         ],
-        "printRevision": 7,
+        "printRevision": "20261218r2",
         "downloads": {
           "ru": "The-Great-Quest-02-RU.pdf",
           "en": "The-Great-Quest-02-EN.pdf"
@@ -191,7 +191,7 @@ window.questCatalog = [
     1232,
     1772
   ],
-  "printRevision": 4,
+  "printRevision": "20261218r2",
   "downloads": {
     "ru": "The-Great-Quest-04-RU.pdf",
     "en": "The-Great-Quest-04-EN.pdf"
@@ -231,7 +231,7 @@ window.questCatalog = [
     1232,
     1772
   ],
-  "printRevision": 4,
+  "printRevision": "20261218r2",
   "downloads": {
     "ru": "The-Great-Quest-05-RU.pdf",
     "en": "The-Great-Quest-05-EN.pdf"
@@ -267,7 +267,7 @@ window.questCatalog = [
     1232,
     1772
   ],
-  "printRevision": 1,
+  "printRevision": "20261218r2",
   "downloads": {
     "ru": "The-Great-Quest-07-RU.pdf",
     "en": "The-Great-Quest-07-EN.pdf"
@@ -303,7 +303,7 @@ window.questCatalog = [
     1232,
     1772
   ],
-  "printRevision": 1,
+  "printRevision": "20261218r2",
   "downloads": {
     "ru": "The-Great-Quest-06-RU.pdf",
     "en": "The-Great-Quest-06-EN.pdf"
@@ -339,7 +339,7 @@ window.questCatalog = [
     1232,
     1772
   ],
-  "printRevision": 1,
+  "printRevision": "20261218r2",
   "downloads": {
     "ru": "The-Great-Quest-08-RU.pdf",
     "en": "The-Great-Quest-08-EN.pdf"
@@ -375,7 +375,7 @@ window.questCatalog = [
     1232,
     1772
   ],
-  "printRevision": 1,
+  "printRevision": "20261218r2",
   "downloads": {
     "ru": "The-Great-Quest-09-RU.pdf",
     "en": "The-Great-Quest-09-EN.pdf"
@@ -404,14 +404,14 @@ window.questCatalog = [
     "en": "Who Leads My Life?"
   },
   "description": {
-    "ru": "Миша обещал принести материалы на встречу, но именно на это время друзья зовут его играть. Один обычный день помогает ему понять, что значит признавать Иисуса Господом, когда хочется сказать «да» всему сразу.",
-    "en": "Misha promised to bring some materials to a meeting, but friends invite him to play at the same time. An ordinary day helps him see what it means to call Jesus Lord when he wants to say yes to everything at once."
+    "ru": "Миша обещал принести материалы на встречу, но именно на это время друзья зовут его играть. Миша сдержал слово. Почему же ему так хотелось, чтобы это заметили?",
+    "en": "Misha promised to bring some materials to a meeting, but friends invite him to play at the same time. Misha kept his promise. Why did he want someone to notice so badly?"
   },
   "printSize": [
     1232,
     1772
   ],
-  "printRevision": 1,
+  "printRevision": "20261218r2",
   "downloads": {
     "ru": "The-Great-Quest-10-RU.pdf",
     "en": "The-Great-Quest-10-EN.pdf"
@@ -447,7 +447,7 @@ window.questCatalog = [
     1232,
     1772
   ],
-  "printRevision": 1,
+  "printRevision": "20261218r2",
   "downloads": {
     "ru": "The-Great-Quest-11-RU.pdf",
     "en": "The-Great-Quest-11-EN.pdf"

@@ -364,8 +364,8 @@ window.questEpisodes["08"] = {
           "id": "E08-P02-02-line-1",
           "type": "speech",
           "text": {
-            "ru": "В Новом Завете стоит греческое «баптизо». Так можно сказать о погружении. Когда человек крестится, он сам отвечает на призыв Иисуса.",
-            "en": "The New Testament uses the Greek word “baptizo.” It can mean to immerse. When someone is baptized, they answer Jesus’ call for themselves."
+            "ru": "Греческое слово «баптизо» здесь значит «погружать». Человек сам решает следовать за Иисусом как Господом. При крещении его полностью погружают в воду.",
+            "en": "Here, the Greek word “baptizo” means “to immerse.” Each person chooses to follow Jesus as Lord. At baptism they are fully immersed in water."
           },
           "speaker": "mentor",
           "speakerLabel": {

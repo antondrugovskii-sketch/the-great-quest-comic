@@ -559,8 +559,8 @@ window.questEpisodes["02"] = {
           "type": "speech",
           "id": "E02-P07-01-line-1",
           "text": {
-            "ru": "Башню мы починили. А когда поступил плохо, что тогда?",
-            "en": "We fixed the tower. What about when you’ve done something wrong?"
+            "ru": "Башню мы починили. А если бы я вам соврал, как бы мне вернуть ваше доверие?",
+            "en": "We fixed the tower. But if I’d lied to you, how could I earn your trust back?"
           },
           "speaker": "misha"
         },

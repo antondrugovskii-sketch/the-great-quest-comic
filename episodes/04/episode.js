@@ -415,8 +415,8 @@ window.questEpisodes["04"] = {
           "id": "E04-P03-01-line-1",
           "type": "speech",
           "text": {
-            "ru": "Зачем я хочу отменить встречу? Потому что боюсь, что всё пойдёт не по плану?",
-            "en": "Why do I want to cancel? Am I afraid things won’t go the way I planned?"
+            "ru": "Написать ему, что мы не успеваем? Тогда не придётся говорить, что я заблудилась.",
+            "en": "Should I tell him we can’t make it? Then I won’t have to admit I got us lost."
           },
           "speaker": "friend-scarf",
           "speakerLabel": {
@@ -484,8 +484,8 @@ window.questEpisodes["04"] = {
           "id": "E04-P04-01-line-1",
           "type": "speech",
           "text": {
-            "ru": "Мы задержимся. Вход рядом с парком. Если хочешь, приходи попозже.",
-            "en": "We’ll be a little late. The entrance is by the park. Come a bit later if you still want to."
+            "ru": "Я перепутала выходы. Мы опоздаем. Вход со стороны парка. Ты ещё сможешь прийти?",
+            "en": "I took the wrong exit. We’ll be late. The entrance is by the park. Can you still make it?"
           },
           "speaker": "friend-scarf",
           "speakerLabel": {

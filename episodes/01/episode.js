@@ -173,29 +173,29 @@ window.questEpisodes["01"] = {
           "text": {
             "ru": [
               "Квест: в поисках великого сокровища",
-              "В поисках Бога",
-              "Иисус",
-              "Что значит быть христианином",
-              "Слово Бога",
-              "Грех",
-              "Распятие Христа",
-              "Покаяние",
-              "Крещение",
-              "Церковь",
-              "Финал"
+              "Бог в нашем районе",
+              "Ученики в мегаполисе",
+              "Навигатор. Слово Бога в большом городе",
+              "Сигнал потерян",
+              "Цена любви: история одного предательства",
+              "Метанойя. Искусство разворота",
+              "Полное погружение",
+              "Мы — Церковь",
+              "Босс моей жизни",
+              "Сила внутри"
             ],
             "en": [
               "Quest: In Search of the Great Treasure",
-              "In Search of God",
-              "Jesus",
-              "What It Means to Be a Christian",
-              "The Word of God",
-              "Sin",
-              "The Crucifixion of Christ",
-              "Repentance",
-              "Baptism",
-              "The Church",
-              "Finale"
+              "God in Our Neighborhood",
+              "Disciples in the City",
+              "Finding Our Way: God’s Word in the City",
+              "Signal Lost",
+              "The Cost of Love: A Story of Betrayal",
+              "Metanoia: Learning to Turn Around",
+              "Full Immersion",
+              "We Are the Church",
+              "Who Leads My Life?",
+              "Strength Within"
             ]
           }
         }
