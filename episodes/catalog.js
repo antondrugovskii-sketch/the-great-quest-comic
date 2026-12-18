@@ -4,6 +4,10 @@ window.questCatalog = [
     title: {ru: 'Основы ученичества', en: 'Foundations of Discipleship'},
     cover: {src: 'episodes/01/art/01-1.webp', alt: {ru: 'Четверо друзей у витрины с сокровищами', en: 'Four friends at a shop window full of treasure'}},
     count: 11,
+    description: {
+      ru: 'Миша и друзья открывают Библию и проверяют, что значит следовать за Иисусом в обычной жизни.',
+      en: 'Misha and his friends open the Bible and discover what following Jesus looks like in everyday life.'
+    },
     about: {
       ru: {
         summary: 'В 11 эпизодах Миша и друзья разбираются в основах христианства. Они задают вопросы, читают Библию и пробуют применить прочитанное в обычных ситуациях. Названия выпусков собраны ниже.',
@@ -22,19 +26,9 @@ window.questCatalog = [
         ]
       }
     },
-    mentorGuide: {
-      ru: {
-        intro: 'Комикс даёт повод поговорить о вере и решениях, которые подросток принимает каждый день. Предложите прочитать один выпуск вместе с вами или самостоятельно.',
-        read: 'Попросите выбрать один кадр или реплику, которые запомнились. Спросите: «Почему именно этот момент?» Дайте время подумать и выслушайте ответ целиком.',
-        discuss: 'После «Великого квеста» спросите: «Что герои считают сокровищем? А что сейчас ценно для тебя?» Если подростку интересно, прочитайте вместе Матфея 13:44–46 и сравните притчу с сюжетом.',
-        practice: 'Предложите выбрать один посильный шаг из задания в конце: записать вопрос, прочитать небольшой отрывок Библии или обсудить его с другом. Договоритесь, когда спросите, что получилось и что оказалось трудным.'
-      },
-      en: {
-        intro: 'Use the comic to talk about faith and the choices your teen makes every day. Offer to read an episode together or give them time to read on their own.',
-        read: 'Ask them to pick one panel or line that stayed with them. Try asking, “Why that moment?” Give them time to think and hear them out.',
-        discuss: 'After The Great Quest, ask, “What do the characters see as treasure? What matters to you right now?” If your teen is interested, read Matthew 13:44–46 together and compare the parable with the story.',
-        practice: 'Invite them to choose one manageable step from the closing challenge: write down a question, read a short Bible passage, or talk it over with a friend. Agree on a time to ask how it went and what felt difficult.'
-      }
+    readingExample: {
+      ru: 'После «Великого квеста» спросите: «Что герои считают сокровищем? Что сегодня ценно для тебя?» Если захочется продолжить, прочитайте Матфея 13:44–46 и сравните притчу со сценой.',
+      en: 'After The Great Quest, ask, “What do the characters see as treasure? What matters to you today?” To go further, read Matthew 13:44–46 and compare the parable with the scene.'
     },
     planned: {
       ru: [null, 'Бог в нашем районе', 'Ученики в мегаполисе', 'Что значит быть христианином', 'Слово Бога', 'Грех', 'Распятие Христа', 'Покаяние', 'Крещение', 'Церковь', 'Финал'],
@@ -80,7 +74,7 @@ window.questCatalog = [
           1232,
           1772
         ],
-        "printRevision": "20261218fullaudit",
+        "printRevision": "20261218dialogue",
         "downloads": {
           "ru": "The-Great-Quest-02-RU.pdf",
           "en": "The-Great-Quest-02-EN.pdf"
@@ -91,40 +85,64 @@ window.questCatalog = [
   {
     id: 'the-house-that-listens',
     title: {ru: 'Дом, который слышит', en: 'The House That Listens'},
-    description: {ru: 'О характере Иисуса', en: 'About the character of Jesus'},
+    description: {
+      ru: 'Старая библиотека слышит школьные разговоры и классный чат. Когда слова оживают, Лера и Тим пытаются понять, кто подпитывает Дом слухами.',
+      en: 'An old library can hear school corridors and the class chat. When words come to life, Lera and Tim try to find out who is feeding the House with rumours.'
+    },
     about: {
       ru: {
-        summary: 'Восьмисерийный комикс о характере Иисуса и культуре речи. Через знакомые подросткам ситуации серия помогает обсудить, как слушать, говорить честно и поддерживать друг друга.',
+        summary: 'Старую библиотеку собираются закрыть. По ночам она слышит всё, что говорят в школе, дома и в чатах. Резкие слова оставляют трещины, благодарность открывает двери. Когда в школе начинают разгонять слухи, Лера, Тим и хранитель живых слов Фонема берутся за расследование. Через их историю можно поговорить о том, как слушал Иисус и как наши слова могут ранить или поддержать.',
         credits: ['Проект команды Комикс Черч.']
       },
       en: {
-        summary: 'An eight-episode comic about Jesus’ character and how we speak to one another. Familiar situations give teens a way to talk about listening, speaking honestly and supporting each other.',
+        summary: 'The old library is about to close. At night it hears everything said at school, at home and in group chats. Harsh words leave cracks, and gratitude opens doors. When rumours start spreading at school, Lera, Tim and Phoneme, the keeper of living words, investigate. Their story opens a conversation about how Jesus listened and how our words can hurt or help.',
         credits: ['A project by the Comic Church team.']
       }
     },
-    mentorGuide: {
-      ru: {
-        intro: 'Эта серия помогает говорить о характере Иисуса через ситуации, знакомые подростку. Выберите один эпизод и обсудите одну сцену, на которой подросток захочет остановиться.',
-        read: 'Предложите посмотреть на сцену глазами разных героев. Спросите: «Что каждый из них мог чувствовать? В какой момент разговор мог пойти иначе?»',
-        discuss: 'Для первого эпизода «Жизнь и смерть во власти языка» спросите: «Какие слова могут поддержать человека? Что можно сказать иначе в ссоре или в чате?» Если подросток захочет продолжить, прочитайте вместе Притчи 18:21 и поделитесь собственным примером.',
-        practice: 'Предложите придумать одну фразу для трудного разговора: как показать, что вы услышали собеседника, выразить несогласие спокойно или признать ошибку. Позже спросите, где такая фраза могла бы пригодиться.'
-      },
-      en: {
-        intro: 'This series opens conversations about Jesus’ character through situations teens can relate to. Choose one episode and let your teen pick a scene they want to talk about.',
-        read: 'Look at the scene from different characters’ points of view. Ask, “How might each person have felt? When could the conversation have gone differently?”',
-        discuss: 'For the first episode, Life and Death Are in the Power of the Tongue, ask, “What words could help someone feel supported? What could you say differently in an argument or a group chat?” If it fits the conversation, read Proverbs 18:21 together and share an example from your own life.',
-        practice: 'Help them think of one phrase for a difficult conversation: a way to show they heard the other person, disagree calmly, or admit a mistake. Later, ask where that phrase might come in handy.'
-      }
+    readingExample: {
+      ru: 'До выхода серии попробуйте упражнение к первому эпизоду. Как переписать резкий ответ в чате, чтобы честно выразить несогласие и сохранить разговор? Сравните варианты после чтения Притч 18:21.',
+      en: 'While the series is in development, try an activity for Episode 1. How could you rewrite a sharp reply in a chat to disagree honestly and keep the conversation open? Compare your rewrites after reading Proverbs 18:21.'
     },
     cover: {
       src: 'series/the-house-that-listens.webp',
       localizedSrc: {en: 'series/the-house-that-listens-en.webp'},
       alt: {ru: 'Обложка с дверью школьной библиотеки', en: 'The House That Listens, Episode I. Cover featuring a school library door.'}
     },
-    planned: {
-      ru: ['Жизнь и смерть во власти языка'],
-      en: ['Life and Death Are in the Power of the Tongue']
-    },
+    previews: [
+      {
+        title: {ru: 'Жизнь и смерть во власти языка', en: 'Life and Death Are in the Power of the Tongue'},
+        teaser: {ru: 'Лера и Тим узнают, что старая библиотека слышит их разговоры.', en: 'Lera and Tim discover that the old library can hear their conversations.'},
+        art: true
+      },
+      {
+        title: {ru: 'Осколки в коридоре', en: 'Shards in the Hallway'},
+        teaser: {ru: 'Резкая реплика оставляет в школьном коридоре настоящие осколки.', en: 'A sharp remark leaves real shards in the school hallway.'}
+      },
+      {
+        title: {ru: 'Чёрное облако', en: 'The Black Cloud'},
+        teaser: {ru: 'Сплетня обрастает подробностями, и над классом сгущается облако.', en: 'A rumour gathers details, and a cloud thickens over the classroom.'}
+      },
+      {
+        title: {ru: 'Двойник', en: 'The Double'},
+        teaser: {ru: 'Ложь обретает собственное лицо.', en: 'A lie takes on a face of its own.'}
+      },
+      {
+        title: {ru: 'Маска насмешки', en: 'The Mask of Mockery'},
+        teaser: {ru: 'Шутка заходит слишком далеко, и маску больше не получается снять.', en: 'A joke goes too far, and the mask will no longer come off.'}
+      },
+      {
+        title: {ru: 'Шов на трещине', en: 'Stitching the Crack'},
+        teaser: {ru: 'Искреннее «прости» может соединить то, что раскололось.', en: 'A sincere apology might mend what cracked apart.'}
+      },
+      {
+        title: {ru: 'Ключ от прохода', en: 'The Key to the Passage'},
+        teaser: {ru: 'Слово «спасибо» открывает проход там, где его никто не искал.', en: 'A thank-you opens a passage where no one thought to look.'}
+      },
+      {
+        title: {ru: 'Кто кормит Дом?', en: 'Who Is Feeding the House?'},
+        teaser: {ru: 'Лера, Тим и Фонема пытаются выяснить, откуда берутся слухи.', en: 'Lera, Tim and Phoneme try to trace the rumours to their source.'}
+      }
+    ],
     count: 8,
     episodes: []
   }
@@ -151,7 +169,7 @@ window.questCatalog = [
     1232,
     1772
   ],
-  "printRevision": "20261218fullaudit",
+  "printRevision": "20261218dialogue",
   "downloads": {
     "ru": "The-Great-Quest-03-RU.pdf",
     "en": "The-Great-Quest-03-EN.pdf"
@@ -191,7 +209,7 @@ window.questCatalog = [
     1232,
     1772
   ],
-  "printRevision": "20261218fullaudit",
+  "printRevision": "20261218dialogue",
   "downloads": {
     "ru": "The-Great-Quest-04-RU.pdf",
     "en": "The-Great-Quest-04-EN.pdf"
@@ -231,7 +249,7 @@ window.questCatalog = [
     1232,
     1772
   ],
-  "printRevision": "20261218fullaudit",
+  "printRevision": "20261218dialogue",
   "downloads": {
     "ru": "The-Great-Quest-05-RU.pdf",
     "en": "The-Great-Quest-05-EN.pdf"
@@ -267,7 +285,7 @@ window.questCatalog = [
     1232,
     1772
   ],
-  "printRevision": "20261218fullaudit",
+  "printRevision": "20261218dialogue",
   "downloads": {
     "ru": "The-Great-Quest-07-RU.pdf",
     "en": "The-Great-Quest-07-EN.pdf"
@@ -303,7 +321,7 @@ window.questCatalog = [
     1232,
     1772
   ],
-  "printRevision": "20261218fullaudit",
+  "printRevision": "20261218dialogue",
   "downloads": {
     "ru": "The-Great-Quest-06-RU.pdf",
     "en": "The-Great-Quest-06-EN.pdf"
@@ -339,7 +357,7 @@ window.questCatalog = [
     1232,
     1772
   ],
-  "printRevision": "20261218fullaudit",
+  "printRevision": "20261218dialogue",
   "downloads": {
     "ru": "The-Great-Quest-08-RU.pdf",
     "en": "The-Great-Quest-08-EN.pdf"
@@ -375,7 +393,7 @@ window.questCatalog = [
     1232,
     1772
   ],
-  "printRevision": "20261218fullaudit",
+  "printRevision": "20261218dialogue",
   "downloads": {
     "ru": "The-Great-Quest-09-RU.pdf",
     "en": "The-Great-Quest-09-EN.pdf"
@@ -411,7 +429,7 @@ window.questCatalog = [
     1232,
     1772
   ],
-  "printRevision": "20261218fullaudit",
+  "printRevision": "20261218dialogue",
   "downloads": {
     "ru": "The-Great-Quest-10-RU.pdf",
     "en": "The-Great-Quest-10-EN.pdf"
@@ -447,7 +465,7 @@ window.questCatalog = [
     1232,
     1772
   ],
-  "printRevision": "20261218fullaudit",
+  "printRevision": "20261218dialogue",
   "downloads": {
     "ru": "The-Great-Quest-11-RU.pdf",
     "en": "The-Great-Quest-11-EN.pdf"

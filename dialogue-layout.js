@@ -2,6 +2,7 @@
   function overlayTail(panel, group, bubble, art, outer, tails) {
     // Coordinates describe clear artwork, not the surrounding stage. Fall
     // back to the signed balloon when a translation or font size cannot fit.
+    if (bubble.dataset.delivery) return;
     const slot = panel.hasAttribute('data-desktop-overlay') ? panel.dataset.desktopBalloon : panel.dataset.mobileBalloon;
     const [slotX, slotY, slotWidth, slotHeight, tipX, tipY] = slot.split(',').map(Number);
     panel.style.setProperty('--mobile-bubble-left', art.left + art.width * slotX + 'px');
@@ -25,7 +26,39 @@
     const midY = (baseY + y) / 2;
     tail.setAttribute('d', `M ${baseX - 6} ${baseY} Q ${baseX - 6} ${midY} ${x} ${y} Q ${baseX + 6} ${midY} ${baseX + 6} ${baseY}`);
     tails.append(tail);
+    bubble.dataset.tail = 'overlay';
     return true;
+  }
+
+  function pointTowardSpeaker(tails, panel, bubble, rect, boxes, art, outer, side) {
+    if (!bubble.hasAttribute('data-speaker-x') || bubble.dataset.delivery) return;
+    const targetX = art.left + art.width * Number(bubble.dataset.speakerX);
+    const targetY = art.top + art.height * Number(bubble.dataset.speakerY);
+    const local = {left: rect.left - outer.left, right: rect.right - outer.left,
+      top: rect.top - outer.top, bottom: rect.bottom - outer.top};
+    const clamp = (value, min, max) => Math.max(min, Math.min(value, max));
+    const x = side
+      ? (targetX < local.left ? local.left + 1 : local.right - 1)
+      : clamp(targetX, local.left + 18, local.right - 18);
+    const y = side
+      ? clamp(targetY, local.top + 18, local.bottom - 18)
+      : local.top + 1;
+    const reach = 13;
+    const tipX = side ? x + Math.sign(targetX - x) * reach : x + clamp((targetX - x) * .25, -7, 7);
+    const tipY = side ? y + clamp((targetY - y) * .25, -7, 7) : y - reach;
+    const a = side ? [x, y - 7] : [x - 7, y];
+    const b = side ? [x, y + 7] : [x + 7, y];
+    const xMin = Math.min(a[0], b[0], tipX) + outer.left;
+    const xMax = Math.max(a[0], b[0], tipX) + outer.left;
+    const yMin = Math.min(a[1], b[1], tipY) + outer.top;
+    const yMax = Math.max(a[1], b[1], tipY) + outer.top;
+    if (boxes.some(other => other.bubble !== bubble &&
+        xMin < other.rect.right && xMax > other.rect.left &&
+        yMin < other.rect.bottom && yMax > other.rect.top)) return;
+    const tail = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    tail.setAttribute('d', `M ${a.join(' ')} L ${tipX} ${tipY} L ${b.join(' ')}`);
+    tails.append(tail);
+    bubble.dataset.tail = 'short';
   }
 
   function positionTails(panel) {
@@ -93,22 +126,24 @@
     }
     const tails = panel.querySelector('.dialogue-tails');
     tails.replaceChildren();
+    for (const bubble of balloons) delete bubble.dataset.tail;
     if (side && panel.hasAttribute('data-desktop-balloon') && balloons.length === 1) {
       panel.dataset.desktopOverlay = '';
       if (overlayTail(panel, group, balloons[0], fit(), outer, tails)) return;
       delete panel.dataset.desktopOverlay;
     }
-    if (fillWidth) {
-      if (panel.hasAttribute('data-mobile-balloon') && balloons.length === 1) {
-        overlayTail(panel, group, balloons[0], fit(), outer, tails);
-      }
-      return;
-    }
-    const {width, height, left, top} = fit();
+    if (fillWidth && panel.hasAttribute('data-mobile-balloon') && balloons.length === 1 &&
+        overlayTail(panel, group, balloons[0], fit(), outer, tails)) return;
+
+    const art = fit();
+    const {width, height, left, top} = art;
     // Measure every balloon before toggling labels, which can change its height.
     const boxes = balloons.map(bubble => ({bubble, rect: bubble.getBoundingClientRect()}));
     for (const {bubble, rect} of boxes) {
-      if (side ? !bubble.hasAttribute('data-side-x') : !bubble.hasAttribute('data-x')) continue;
+      if (fillWidth || (side ? !bubble.hasAttribute('data-side-x') : !bubble.hasAttribute('data-x'))) {
+        pointTowardSpeaker(tails, panel, bubble, rect, boxes, art, outer, side);
+        continue;
+      }
       const targetX = left + width * Number(side ? bubble.dataset.sideX : bubble.dataset.x);
       const targetY = top + height * Number(side ? bubble.dataset.sideY : bubble.dataset.y);
       const tail = document.createElementNS('http://www.w3.org/2000/svg', 'path');
@@ -127,7 +162,10 @@
           yMin < other.rect.bottom && yMax > other.rect.top);
         const pointsOutward = fromLeft ? targetX > x : targetX < x;
         bubble.querySelector('.block-label')?.classList.toggle('visually-hidden', !obstructed && pointsOutward);
-        if (obstructed || !pointsOutward) continue;
+        if (obstructed || !pointsOutward) {
+          pointTowardSpeaker(tails, panel, bubble, rect, boxes, art, outer, side);
+          continue;
+        }
         const bendX = (x + targetX) / 2;
         if (bubble.hasAttribute('data-safe-entry')) {
           // A reviewed horizontal corridor inside the artwork. Make the
@@ -143,6 +181,7 @@
           tail.setAttribute('d', `M ${x} ${y - 7} Q ${bendX} ${y - 7} ${targetX} ${targetY} Q ${bendX} ${y + 7} ${x} ${y + 7}`);
         }
         tails.append(tail);
+        bubble.dataset.tail = 'side';
         continue;
       }
       const bendX = directBalloons.has(bubble) ? bubble.dataset.tailBendX : undefined;

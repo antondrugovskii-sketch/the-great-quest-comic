@@ -37,7 +37,8 @@
     'E04-P04-01-line-1': {ru: 'сможешь прийти?', en: 'still make it?'},
     'E08-P02-02-line-1': {en: 'to immerse'},
   };
-  const innerSpeech = new Set(['E04-P03-01-line-1', 'E10-P01-01-line-1']);
+  const innerSpeech = new Set(['E04-P03-01-line-1', 'E10-P01-01-line-1', 'E11-P08-01-line-1', 'E07-P01-02-line-1']);
+  const quietPrayer = new Set(['E03-P05-02-line-1', 'E10-P03-01-line-1', 'E11-P09-01-line-1', 'E07-P07-04-line-1']);
   function el(tag, className, text) {
     const node = document.createElement(tag);
     if (className) node.className = className;
@@ -113,17 +114,18 @@
     handleImageError(visual, enlarged);
     viewer.showModal();
   }
-  function artwork(src, alt, className, inset) {
+  function artwork(src, alt, className, inset, priority = false) {
     const format = frames[src] || {};
     const frame = el('figure', 'comic-frame ' + className);
     frame.dataset.layout = format.layout || 'landscape';
     if (format.width && format.height) frame.style.setProperty('--art-ratio', format.width / format.height);
     const img = imageElement(null, alt, format);
-    if (className === 'series-art' && document.documentElement.hasAttribute('data-welcome-entry')) img.fetchPriority = 'low';
+    if (priority) img.fetchPriority = 'high';
+    else if (className === 'release-cover') img.loading = 'lazy';
     const thumbnailSizes = {
       'series-art': '(max-height: 510px) and (orientation: landscape) 16vw, (min-width: 42rem) min(48vw, 480px), (max-height: 740px) 33vw, min(94vw, max(160px, (100svh - 28rem) * .625))',
       'series-thumbnail': '84px',
-      'release-cover': '(max-height: 510px) and (orientation: landscape) and (pointer: coarse) min(100vw, 480px), (min-width: 52rem) and (not (pointer: coarse)) min(32vw, 360px), (min-width: 42rem) min(48vw, 480px), min(100vw, 480px)',
+      'release-cover': window.lumenEntryAssets.releaseCoverSizes,
       'cover-art': 'min(100vw, 384px)'
     };
     useResponsiveArt(img, src, format, thumbnailSizes[className]);
@@ -425,6 +427,43 @@
     }
     article.replaceChildren(el('h1', 'library-title', t.library), list);
   }
+  function renderReadingGuide(series, open) {
+    const t = ui();
+    const guide = t.readingGuide;
+    const details = el('details', 'mentor-guide');
+    details.dataset.seriesPanel = 'mentor';
+    details.open = open;
+
+    const panels = el('ol', 'reading-guide-panels');
+    const frames = ['E02-P12-01', 'E02-P08-01', 'E02-P10-01'];
+    guide.panels.forEach(([title, time, instructions, prompt], index) => {
+      const panel = el('li', 'reading-guide-panel');
+      const image = imageElement('episodes/02/art/' + frames[index] + '-480w.webp', '', {}, 'reading-guide-art');
+      image.loading = 'lazy';
+      const body = el('div', 'reading-guide-panel-body');
+      body.append(el('p', 'reading-guide-time', time), el('h3', '', title),
+        el('p', '', instructions), el('p', 'reading-guide-prompt', prompt));
+      panel.append(image, body);
+      panels.append(panel);
+    });
+
+    const first = series.episodes[0];
+    const sample = first || releases.get('01');
+    const explanation = el('div', 'reading-guide-note');
+    explanation.append(el('h3', '', guide.example), el('p', '', translated(series.readingExample)), el('p', 'reading-guide-quick', guide.quick));
+    const formats = el('div', 'reading-guide-note');
+    const actions = el('div', 'reading-guide-actions');
+    actions.append(goLink(first ? guide.browser : guide.sample, 'index.html' + route(sample.id, state.lang, 1), 'action secondary'));
+    const pdf = download(sample, t.download);
+    if (pdf) actions.append(pdf);
+    formats.append(el('h3', '', guide.formats), el('p', '', first ? guide.formatHelp : guide.formatHelpUpcoming), actions);
+    const notes = el('div', 'reading-guide-notes');
+    notes.append(explanation, formats);
+    const body = el('div', 'reading-guide');
+    body.append(el('h2', '', guide.title), el('p', 'reading-guide-intro', guide.intro), panels, notes);
+    details.append(el('summary', '', t.mentors), body);
+    return details;
+  }
   function renderSeries(series) {
     const t = ui();
     const title = translated(series.title);
@@ -442,16 +481,19 @@
     const list = el('ol', 'series-episode-list');
     for (let number = 1; number <= series.count; number++) {
       const release = entries.get(number);
+      const preview = series.previews?.[number - 1];
+      if (!release && !preview && !planned[number - 1]) continue;
       const item = el('li', 'episode-entry');
       item.id = 'episode-entry-' + number;
       if (number === state.seriesEpisode) item.tabIndex = -1;
       item.classList.toggle('episode-entry--available', !!release);
+      item.classList.toggle('episode-entry--preview', !!preview);
       const numeral = el('span', 'episode-number', String(number).padStart(2, '0'));
       numeral.setAttribute('aria-hidden', 'true');
-      const name = release ? translated(release.title) : planned[number - 1];
+      const name = translated(release?.title ?? preview?.title) || planned[number - 1];
       const body = el('div', 'episode-info');
       const captionTitle = el('h2', '', name || t.untitledEpisode(number));
-      if (release) {
+      if (release || preview) {
         const caption = el('div', 'release-heading');
         caption.append(numeral, captionTitle);
         body.append(caption);
@@ -470,7 +512,7 @@
         if (cover) {
           const coverLink = goLink('', 'index.html' + route(release.id, state.lang, last || 1, 'flow', last ? lastPart : 1), 'release-cover-link');
           coverLink.setAttribute('aria-label', (last ? t.resume : t.start) + ' · ' + captionTitle.textContent);
-          coverLink.append(artwork(cover.src, translated(cover.alt) || '', 'release-cover'));
+          coverLink.append(artwork(cover.src, translated(cover.alt) || '', 'release-cover', undefined, number === 1));
           coverLink.addEventListener('click', event => {
             if (event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
             event.preventDefault();
@@ -541,19 +583,27 @@
         }
         footer.append(meter, actions);
         body.append(footer);
-      } else item.append(el('span', 'series-coming', t.coming));
+      } else if (preview) {
+        const art = preview.art
+          ? artwork(series.cover.localizedSrc?.[state.lang] ?? series.cover.src, '', 'release-cover')
+          : el('div', 'release-cover preview-art', String(number).padStart(2, '0'));
+        art.setAttribute('aria-hidden', 'true');
+        item.prepend(art);
+        body.append(el('p', 'preview-teaser', translated(preview.teaser)), el('p', 'preview-status', t.readingGuide.previewStatus));
+      } else {
+        item.append(el('span', 'series-coming', t.coming));
+      }
       list.append(item);
     }
     const panelState = openSeriesPanels.get(series.id) || [];
     const about = translated(series.about);
-    const guide = translated(series.mentorGuide);
     article.replaceChildren(heading);
     if (about) {
       const details = el('details', 'series-about');
       details.dataset.seriesPanel = 'about';
       details.open = panelState.includes('about');
-      const body = el('div', 'mentor-body');
-      body.append(el('p', '', about.summary));
+      const body = el('div', 'series-overview');
+      body.append(el('p', 'series-overview-summary', about.summary));
       if (about.credits?.length) {
         const credits = el('div', 'series-credits');
         credits.append(el('h2', '', t.editionCredits), ...about.credits.map(line => el('p', '', line)));
@@ -562,22 +612,10 @@
       details.append(el('summary', '', t.aboutSeries), body);
       article.append(details);
     }
-    if (guide) {
-      const details = el('details', 'mentor-guide');
-      details.dataset.seriesPanel = 'mentor';
-      details.open = panelState.includes('mentor');
-      const body = el('div', 'mentor-body');
-      const steps = el('ol', 'mentor-steps');
-      for (const [title, text] of [[t.mentorRead, guide.read], [t.mentorDiscuss, guide.discuss], [t.mentorPractice, guide.practice]]) {
-        const step = el('li');
-        step.append(el('h2', '', title), el('p', '', text));
-        steps.append(step);
-      }
-      body.append(el('p', '', guide.intro), steps);
-      details.append(el('summary', '', t.mentors), body);
-      article.append(details);
-    }
-    article.append(el('h2', 'series-list-title', t.episodes), list);
+    article.append(renderReadingGuide(series, panelState.includes('mentor')));
+    article.append(el('h2', 'series-list-title', t.episodes));
+    if (!series.episodes.length) article.append(el('p', 'series-release-status', t.readingGuide.status));
+    article.append(list);
   }
   function observePrintFit(frame, image, heading, tools) {
     const dock = $('dock');
@@ -816,9 +854,9 @@
     else if (!framing?.dialogueSpace && lines.every(line => !line.anchor)) panel.dataset.sideLayout = 'below';
     if (framing?.speakerAlignment) panel.dataset.speakerAlignment = framing.speakerAlignment;
     panel.style.setProperty('--art-ratio', frame.style.getPropertyValue('--art-ratio') || 1);
-    if (lines.length === 1 && framing?.dialogueMobile) {
-      panel.dataset.mobileBalloon = framing.dialogueMobile.join(',');
-      if (framing.dialogueDesktop) panel.dataset.desktopBalloon = framing.dialogueDesktop.join(',');
+    if (lines.length === 1) {
+      if (framing?.dialogueMobile) panel.dataset.mobileBalloon = framing.dialogueMobile.join(',');
+      if (framing?.dialogueDesktop) panel.dataset.desktopBalloon = framing.dialogueDesktop.join(',');
     }
     setSceneBackdrop(panel, frame.querySelector('img'));
     if (lines.length === 2 && lines[0].anchor?.x > lines[1].anchor?.x) panel.dataset.sequence = 'cross';
@@ -830,6 +868,10 @@
       const bubble = renderBlock(line, t);
       bubble.classList.add('speech-balloon');
       const {x, y} = line.anchor || {};
+      if (innerSpeech.has(line.id) || quietPrayer.has(line.id)) {
+        group.append(bubble);
+        continue;
+      }
       if ([x, y].every(value => Number.isFinite(value) && value >= 0 && value <= 1)) {
         bubble.dataset.x = x;
         bubble.dataset.y = y;
@@ -847,6 +889,14 @@
           bubble.dataset.sideY = sideAnchor.y;
           if (sideAnchor.safeEntry) bubble.dataset.safeEntry = '';
         }
+      }
+      const mobile = lines.length === 1 ? framing?.dialogueMobile : null;
+      const reviewed = window.questSpeechAnchors?.[line.id];
+      const point = reviewed ?? (mobile ? mobile.slice(4) :
+        [sideAnchor?.x ?? x, sideAnchor?.y ?? y]);
+      if (point.every(value => Number.isFinite(value) && value >= 0 && value <= 1)) {
+        bubble.dataset.speakerX = point[0];
+        bubble.dataset.speakerY = point[1];
       }
       group.append(bubble);
     }
@@ -882,7 +932,7 @@
         const box = el('blockquote', 'speech');
         const speaker = translated(block.speakerLabel) || t[block.speaker] || translated(block.speaker);
         const thought = innerSpeech.has(block.id);
-        if (thought) box.dataset.delivery = 'thought';
+        if (thought || quietPrayer.has(block.id)) box.dataset.delivery = thought ? 'thought' : 'prayer';
         const label = thought && block.id === 'E04-P03-01-line-1'
           ? speaker + ' · ' + t.innerVoice
           : speaker;
