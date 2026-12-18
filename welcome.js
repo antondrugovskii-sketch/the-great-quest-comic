@@ -14,7 +14,6 @@
   let greeting;
   let timer;
   let locale;
-  let localVisit = false;
   let greetingIndex = 0;
   const isWelcomeRoute = () => /^#welcome(?:\/|$)/.test(location.hash);
   const library = () => '#library/' + locale;
@@ -29,43 +28,16 @@
     clearInterval(timer);
     if (view && !view.hidden && !motion.matches) timer = setInterval(shiftGreeting, 4400);
   }
-  function stylesForTheme() {
-    if (!view || view.hidden) return;
-    for (const button of view.querySelectorAll('[data-theme-choice]')) {
-      button.setAttribute('aria-pressed', String(root.dataset.theme === button.dataset.themeChoice));
-    }
-  }
-  function languageControls(text) {
-    const group = view.querySelector('#welcomeLanguage');
-    const codes = Object.keys(registry.entries).filter(code => registry.entries[code].welcome);
-    group.setAttribute('aria-label', text.selectLanguage);
-    if (codes.length > 2) {
-      group.removeAttribute('role');
-      const picker = document.createElement('select');
-      picker.setAttribute('aria-label', text.selectLanguage);
-      for (const code of codes) {
-        const option = new Option(registry.entries[code].label, code, false, code === locale);
+  function languageControls() {
+    const picker = view.querySelector('#welcomeLanguage');
+    picker.setAttribute('aria-label', registry.entries[locale].language);
+    picker.replaceChildren(...Object.entries(registry.entries)
+      .filter(([, language]) => language.welcome)
+      .map(([code, language]) => {
+        const option = new Option(language.label, code, false, code === locale);
         option.lang = code;
-        option.dir = registry.entries[code].direction;
-        picker.append(option);
-      }
-      picker.addEventListener('change', () => changeLanguage(picker.value));
-      group.replaceChildren(picker);
-      return;
-    }
-    group.setAttribute('role', 'group');
-    group.replaceChildren(...codes.map(code => {
-      const button = document.createElement('button');
-      const language = registry.entries[code];
-      button.type = 'button';
-      button.lang = code;
-      button.dataset.language = code;
-      button.textContent = language.short;
-      button.setAttribute('aria-label', language.short + ' · ' + language.label);
-      button.setAttribute('aria-pressed', String(code === locale));
-      button.addEventListener('click', () => changeLanguage(code));
-      return button;
-    }));
+        return option;
+      }));
   }
   function localize() {
     const t = registry.entries[locale];
@@ -93,28 +65,18 @@
     view.querySelector('.welcome-art img').alt = labels.art;
     greetingIndex = locale === 'en' ? 1 : 0;
     greeting.textContent = registry.welcomeOnly[greetingIndex];
-    view.querySelector('#welcomeTheme').setAttribute('aria-label', labels.toggleTheme);
-    for (const [mode, label] of [['light', t.themeLight], ['dark', t.themeDark]]) {
-      const button = view.querySelector('[data-theme-choice="'+mode+'"]');
-      button.setAttribute('aria-label', label);
-      button.title = label;
-    }
-    languageControls(labels);
-    stylesForTheme();
+    languageControls();
+    window.lumenTheme.localize(t);
   }
   function changeLanguage(code) {
     locale = registry.choose(code);
     set('great-quest:lang', locale);
     if (isWelcomeRoute()) history.replaceState(null, '', '#welcome/' + locale);
     localize();
-    const selection = view.querySelector('[data-language="'+locale+'"], #welcomeLanguage select');
-    selection?.focus({preventScroll:true});
   }
   function go(event) {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
     event.preventDefault();
-    localVisit = true;
-    set('lumen:entered', '1');
     const destination = library();
     location.hash = destination;
     requestAnimationFrame(() => {
@@ -144,12 +106,10 @@
     view.querySelector('#welcomeSupport').addEventListener('click', () => {
       view.querySelector('.welcome-support-dialog').showModal();
     });
-    view.querySelectorAll('[data-theme-choice]').forEach(button =>
-      button.addEventListener('click', () => window.lumenTheme.choose(button.dataset.themeChoice)));
-    new MutationObserver(stylesForTheme).observe(root, {attributes:true, attributeFilter:['data-theme']});
+    view.querySelector('#welcomeLanguage').addEventListener('change', event => changeLanguage(event.target.value));
   }
   function onRoute() {
-    const show = isWelcomeRoute() || (!location.hash && !localVisit && !get('lumen:entered'));
+    const show = isWelcomeRoute() || !location.hash;
     root.toggleAttribute('data-welcome-entry', show);
     window.lumenTheme.refresh();
     oldUI.forEach(node => {node.inert = show;});

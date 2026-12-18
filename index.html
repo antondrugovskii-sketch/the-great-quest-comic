@@ -12,10 +12,8 @@
   (() => {
     const root = document.documentElement;
     let preference;
-    let visited;
     try {
       preference = localStorage.getItem('lumen:theme');
-      visited = localStorage.getItem('lumen:entered');
     } catch {}
     const theme = preference === 'dark' || preference === 'light'
       ? preference : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
@@ -39,9 +37,8 @@
       if (url) link.href = url;
       document.head.append(link);
     };
-    if (/^#welcome(?:\/|$)/.test(location.hash) || (!location.hash && !visited)) {
+    if (/^#welcome(?:\/|$)/.test(location.hash) || !location.hash) {
       root.dataset.welcomeEntry = '';
-      if (!preference || preference === 'system') root.dataset.theme = 'dark';
       const {portrait, wide} = frames;
       const art = matchMedia(portrait.media).matches ? portrait : wide;
       preload(null, {type:'image/avif', imageSrcset:avif(art), imageSizes:art.sizes, fetchPriority:'high'});
@@ -50,12 +47,12 @@
   })();
 </script>
 <link rel="stylesheet" href="fonts/inter.css">
-<link rel="stylesheet" href="style.css?v=e10-1">
-<link rel="stylesheet" href="welcome.css?v=13">
+<link rel="stylesheet" href="style.css?v=e10-2">
+<link rel="stylesheet" href="welcome.css?v=14">
 <title>LUMEN · Комиксы</title>
-<script defer src="theme.js?v=5"></script>
+<script defer src="theme.js?v=6"></script>
 <script defer src="locales.js?v=20261217e06reading"></script>
-<script defer src="welcome.js?v=8"></script>
+<script defer src="welcome.js?v=9"></script>
 <script defer src="episodes/catalog.js?v=e10-1"></script>
 <script defer src="episodes/framing.js?v=e10-1"></script>
 <script defer src="dialogue-layout.js?v=13"></script>
@@ -69,11 +66,10 @@
     <div class="welcome-cover">
       <header class="welcome-header">
         <div class="welcome-preferences">
-          <div id="welcomeLanguage" class="welcome-choices" translate="no"></div>
-          <div id="welcomeTheme" class="welcome-choices" role="group">
-            <button type="button" data-theme-choice="light"><span aria-hidden="true">☀︎</span></button>
-            <button type="button" data-theme-choice="dark"><span aria-hidden="true">☾︎</span></button>
-          </div>
+          <label class="languages" for="welcomeLanguage" translate="no">
+            <select id="welcomeLanguage"></select>
+          </label>
+          <button id="welcomeTheme" class="theme-button" type="button" data-theme-toggle><span aria-hidden="true">☾</span></button>
         </div>
       </header>
       <img class="welcome-logo" src="welcome/hero-wordmark.webp" alt="" width="420" height="210">
@@ -110,7 +106,7 @@
     <label class="languages" for="languages">
       <select id="languages" aria-label="Язык"></select>
     </label>
-    <button class="theme-button" id="themeToggle" type="button" aria-label="Тёмная тема"><span aria-hidden="true">☾</span></button>
+    <button class="theme-button" id="themeToggle" type="button" data-theme-toggle aria-label="Тёмная тема"><span aria-hidden="true">☾</span></button>
     <button class="settings-button" id="settingsOpen" aria-haspopup="dialog" hidden>Aa</button>
   </div>
 </header>

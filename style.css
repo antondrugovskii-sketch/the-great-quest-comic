@@ -124,7 +124,7 @@ img { display: block; max-inline-size: 100%; block-size: auto; }
   border-inline-end: 1.5px solid currentColor; border-block-end: 1.5px solid currentColor;
   transform: translateY(-75%) rotate(45deg); pointer-events: none; content: "";
 }
-.masthead :is(.languages select, .theme-button, .settings-button) {
+:is(.masthead, .welcome-preferences) :is(.languages select, .theme-button, .settings-button) {
   min-block-size: var(--tap); color: var(--text-primary);
   border: 1px solid var(--control-border); border-radius: var(--radius);
   background: var(--surface); cursor: pointer;
@@ -133,7 +133,7 @@ img { display: block; max-inline-size: 100%; block-size: auto; }
   appearance: none; padding-inline: .73rem 1.8rem;
   min-inline-size: var(--tap); max-inline-size: 100%; font-size: .875rem;
 }
-.masthead :is(.languages select, .theme-button, .settings-button):hover { background: var(--control-hover); }
+:is(.masthead, .welcome-preferences) :is(.languages select, .theme-button, .settings-button):hover { background: var(--control-hover); }
 .theme-button > span { display: inline-block; font-size: 1.15rem; line-height: 1; }
 .reading .theme-button { display: none; }
 .languages option { color: var(--text-primary); background: var(--surface); }

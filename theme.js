@@ -14,22 +14,22 @@
     if (image.getAttribute('src') !== url) image.src = url;
   }
   function apply() {
-    const systemDark = root.hasAttribute('data-welcome-entry') || system.matches;
-    const theme = preference === 'system' ? (systemDark ? 'dark' : 'light') : preference;
+    const theme = preference === 'system' ? (system.matches ? 'dark' : 'light') : preference;
     root.dataset.theme = theme;
     document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#040D1B' : '#FCF9F2';
     if (!root.hasAttribute('data-welcome-entry') &&
         (labels ? !document.body.classList.contains('reading') : !/^#\d{2}\//.test(location.hash))) {
       document.querySelectorAll('[data-lumen-logo]').forEach(paintLogo);
     }
-    const button = document.getElementById('themeToggle');
     const choice = document.getElementById('themeChoice');
-    if (button && choice && labels) {
+    if (labels) {
       const target = theme === 'dark' ? labels.themeLight : labels.themeDark;
-      button.querySelector('span').textContent = theme === 'dark' ? '☀' : '☾';
-      button.setAttribute('aria-label', target);
-      button.title = target;
-      choice.value = preference;
+      for (const button of document.querySelectorAll('[data-theme-toggle]')) {
+        button.querySelector('span').textContent = theme === 'dark' ? '☀' : '☾';
+        button.setAttribute('aria-label', target);
+        button.title = target;
+      }
+      if (choice) choice.value = preference;
     }
   }
   function choose(value) {
@@ -46,8 +46,9 @@
     get preference() { return preference; },
     localize(t) {
       labels = t;
-      document.getElementById('themeLabel').textContent = t.theme;
-      document.getElementById('themeChoice').replaceChildren(
+      const label = document.getElementById('themeLabel');
+      if (label) label.textContent = t.theme;
+      document.getElementById('themeChoice')?.replaceChildren(
         new Option(t.themeSystem, 'system'), new Option(t.themeLight, 'light'), new Option(t.themeDark, 'dark')
       );
       apply();
@@ -56,7 +57,9 @@
   apply();
   system.addEventListener('change', apply);
   document.addEventListener('DOMContentLoaded', () => {
-    document.getElementById('themeToggle').addEventListener('click', () => choose(root.dataset.theme === 'dark' ? 'light' : 'dark'));
-    document.getElementById('themeChoice').addEventListener('change', event => choose(event.target.value));
+    document.addEventListener('click', event => {
+      if (event.target.closest('[data-theme-toggle]')) choose(root.dataset.theme === 'dark' ? 'light' : 'dark');
+    });
+    document.getElementById('themeChoice')?.addEventListener('change', event => choose(event.target.value));
   });
 })();
