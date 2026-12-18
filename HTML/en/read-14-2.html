@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="light" dir="ltr" style="--text-scale: 1;"><head><base href="../../">
+<html lang="en" data-theme="light" style="--text-scale: 1;" dir="ltr"><head><base href="../../">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FCF9F2">
@@ -9,8 +9,9 @@
 <link rel="apple-touch-icon" href="brand/lumen-icon-192.png">
 
 <link rel="stylesheet" href="fonts/inter.css">
-<link rel="stylesheet" href="style.css?v=e10-1">
-<link rel="stylesheet" href="welcome.css?v=13">
+<link rel="stylesheet" href="style.css?v=e10-2">
+<link rel="stylesheet" href="welcome.css?v=14">
+<link rel="stylesheet" href="support.css?v=1">
 <title>The Great Quest — SEEK TOGETHER</title>
 
 
@@ -28,11 +29,10 @@
     <div class="welcome-cover">
       <header class="welcome-header">
         <div class="welcome-preferences">
-          <div id="welcomeLanguage" class="welcome-choices" translate="no"></div>
-          <div id="welcomeTheme" class="welcome-choices" role="group">
-            <button type="button" data-theme-choice="light"><span aria-hidden="true">☀︎</span></button>
-            <button type="button" data-theme-choice="dark"><span aria-hidden="true">☾︎</span></button>
-          </div>
+          <label class="languages" for="welcomeLanguage" translate="no">
+            <select id="welcomeLanguage"></select>
+          </label>
+          <button id="welcomeTheme" class="theme-button" type="button" data-theme-toggle=""><span aria-hidden="true">☾</span></button>
         </div>
       </header>
       <img class="welcome-logo" src="welcome/hero-wordmark.webp" alt="" width="420" height="210">
@@ -46,16 +46,11 @@
         <a class="welcome-open" id="welcomeOpen" href="#library">
           <span></span><span aria-hidden="true">→</span>
         </a>
-        <button class="welcome-support" id="welcomeSupport" type="button" aria-haspopup="dialog">
+        <a class="welcome-support" id="welcomeSupport" href="support/index.html">
           <span class="welcome-heart" aria-hidden="true">♡</span><span></span>
-        </button>
+        </a>
       </div>
     </div>
-    <dialog class="welcome-support-dialog" aria-labelledby="welcomeSupportTitle">
-      <h2 id="welcomeSupportTitle"></h2>
-      <p></p>
-      <form method="dialog"><button autofocus=""></button></form>
-    </dialog>
   </main>
 </template>
 <a class="skip" href="HTML/en/read-14-2.html#page" id="skip">Skip to comic</a>
@@ -66,6 +61,9 @@
     </a>
     <a class="" id="seriesBack" href="HTML/en/series-discipleship.html" aria-label="Back to series" title="Back to series">←</a>
     <span id="readerTitle">The Great Quest</span>
+    <a class="support-nav" id="supportNav" href="support/index.html?lang=en" title="Support the project" aria-label="Support the project">
+      <span aria-hidden="true">♡</span><span>Support the project</span>
+    </a>
     
     
     
@@ -79,7 +77,7 @@
       <button id="flow" aria-pressed="true" disabled="">Read</button><a class="" id="original" href="HTML/en/original-14.html" title="A page from the print PDF. Artwork, speech bubbles and margins match the book.">Original</a>
     </div>
   </div>
-  <article id="page" tabindex="-1" aria-busy="false" class="swipe-reader"><header class="chapter-head"><h1>SEEK TOGETHER</h1></header><div class="page-blocks" data-dialogue-copy=""><div class="dialogue-panel" data-clear-top="0.31" style="--art-ratio: 0.853204172876304; --bubble-left: 8px; --bubble-top: 8px; --bubble-width: 585.546875px; --balloons-height: 0px; --scene-art: url(&quot;episodes/01/art/14-1-800w.webp&quot;);" data-overlay=""><div class="bubble-group"><blockquote class="speech speech-balloon" data-x="0.35" data-y="0.635" data-tail-bend-x="0.28" data-tail="above"><span class="block-label visually-hidden">Friend in the yellow scarf</span><p>Where do you think we could find friends to read the Bible with and ask questions together?</p></blockquote></div><figure class="comic-frame art dialogue-art" data-layout="portrait" style="--art-ratio: 0.853204172876304;"><div class="art-visual"><img width="1145" height="1342" alt="Four friends talk on a bus." decoding="async" sizes="min(100vw, 528px)" srcset="episodes/01/art/14-1-480w.webp 480w, episodes/01/art/14-1-800w.webp 800w, episodes/01/art/14-1.webp 1145w" src="episodes/01/art/14-1.webp" class="zoomable-art"></div></figure><svg class="dialogue-tails" aria-hidden="true"><path d="M 178.30235510904689 73.59375 C 178.30235510904689 293.223125 206.72497223344104 368.35 222.72497223344104 387.35 C 214.72497223344104 365.35 194.30235510904689 293.223125 194.30235510904689 73.59375"></path></svg></div><div class="scene-copy"><div class="panel"><ul class="list"><li>Make time: even a busy day can have room for God.</li><li>Ask for help: talk with others who study the Bible.</li><li>Take action: put what you learn from Scripture into practice.</li></ul></div></div></div></article>
+  <article id="page" tabindex="-1" aria-busy="false" class="swipe-reader"><header class="chapter-head"><h1>SEEK TOGETHER</h1></header><div class="page-blocks" data-dialogue-copy=""><div class="dialogue-panel" data-clear-top="0.31" style="--art-ratio: 0.853204172876304; --scene-art: url(&quot;episodes/01/art/14-1-800w.webp&quot;); --bubble-left: 8px; --bubble-top: 8px; --bubble-width: 585.546875px; --balloons-height: 0px;" data-overlay=""><div class="bubble-group"><blockquote class="speech speech-balloon" data-x="0.35" data-y="0.635" data-tail-bend-x="0.28" data-tail="above"><span class="block-label visually-hidden">Friend in the yellow scarf</span><p>Where do you think we could find friends to read the Bible with and ask questions together?</p></blockquote></div><figure class="comic-frame art dialogue-art" data-layout="portrait" style="--art-ratio: 0.853204172876304;"><div class="art-visual"><img width="1145" height="1342" alt="Four friends talk on a bus." decoding="async" sizes="min(100vw, 528px)" srcset="episodes/01/art/14-1-480w.webp 480w, episodes/01/art/14-1-800w.webp 800w, episodes/01/art/14-1.webp 1145w" src="episodes/01/art/14-1.webp" class="zoomable-art"></div></figure><svg class="dialogue-tails" aria-hidden="true"><path d="M 178.30235510904689 73.59375 C 178.30235510904689 293.223125 206.72497223344104 368.35 222.72497223344104 387.35 C 214.72497223344104 365.35 194.30235510904689 293.223125 194.30235510904689 73.59375"></path></svg></div><div class="scene-copy"><div class="panel"><ul class="list"><li>Make time: even a busy day can have room for God.</li><li>Ask for help: talk with others who study the Bible.</li><li>Take action: put what you learn from Scripture into practice.</li></ul></div></div></div></article>
   
   
 </main>

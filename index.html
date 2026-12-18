@@ -49,14 +49,15 @@
 <link rel="stylesheet" href="fonts/inter.css">
 <link rel="stylesheet" href="style.css?v=e10-2">
 <link rel="stylesheet" href="welcome.css?v=14">
+<link rel="stylesheet" href="support.css?v=1">
 <title>LUMEN · Комиксы</title>
 <script defer src="theme.js?v=6"></script>
 <script defer src="locales.js?v=20261217e06reading"></script>
-<script defer src="welcome.js?v=9"></script>
+<script defer src="welcome.js?v=10"></script>
 <script defer src="episodes/catalog.js?v=e10-1"></script>
 <script defer src="episodes/framing.js?v=e10-1"></script>
 <script defer src="dialogue-layout.js?v=13"></script>
-<script defer src="reader.js?v=20261217e06reading"></script>
+<script defer src="reader.js?v=20261218support"></script>
 <script defer src="catalog-description.js?v=1"></script>
 </head>
 <body>
@@ -83,16 +84,11 @@
         <a class="welcome-open" id="welcomeOpen" href="#library">
           <span></span><span aria-hidden="true">→</span>
         </a>
-        <button class="welcome-support" id="welcomeSupport" type="button" aria-haspopup="dialog">
+        <a class="welcome-support" id="welcomeSupport" href="support/index.html">
           <span class="welcome-heart" aria-hidden="true">♡</span><span></span>
-        </button>
+        </a>
       </div>
     </div>
-    <dialog class="welcome-support-dialog" aria-labelledby="welcomeSupportTitle">
-      <h2 id="welcomeSupportTitle"></h2>
-      <p></p>
-      <form method="dialog"><button autofocus></button></form>
-    </dialog>
   </main>
 </template>
 <a class="skip" href="#page" id="skip">К чтению</a>
@@ -103,6 +99,9 @@
     </button>
     <button id="seriesBack" type="button" hidden></button>
     <span id="readerTitle" hidden></span>
+    <a class="support-nav" id="supportNav" href="support/index.html">
+      <span aria-hidden="true">♡</span><span></span>
+    </a>
     <label class="languages" for="languages">
       <select id="languages" aria-label="Язык"></select>
     </label>

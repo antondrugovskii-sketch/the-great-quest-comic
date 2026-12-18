@@ -9,8 +9,9 @@
 <link rel="apple-touch-icon" href="brand/lumen-icon-192.png">
 
 <link rel="stylesheet" href="fonts/inter.css">
-<link rel="stylesheet" href="style.css?v=e10-1">
-<link rel="stylesheet" href="welcome.css?v=13">
+<link rel="stylesheet" href="style.css?v=e10-2">
+<link rel="stylesheet" href="welcome.css?v=14">
+<link rel="stylesheet" href="support.css?v=1">
 <title>The Great Quest — He Knew</title>
 
 
@@ -28,11 +29,10 @@
     <div class="welcome-cover">
       <header class="welcome-header">
         <div class="welcome-preferences">
-          <div id="welcomeLanguage" class="welcome-choices" translate="no"></div>
-          <div id="welcomeTheme" class="welcome-choices" role="group">
-            <button type="button" data-theme-choice="light"><span aria-hidden="true">☀︎</span></button>
-            <button type="button" data-theme-choice="dark"><span aria-hidden="true">☾︎</span></button>
-          </div>
+          <label class="languages" for="welcomeLanguage" translate="no">
+            <select id="welcomeLanguage"></select>
+          </label>
+          <button id="welcomeTheme" class="theme-button" type="button" data-theme-toggle=""><span aria-hidden="true">☾</span></button>
         </div>
       </header>
       <img class="welcome-logo" src="welcome/hero-wordmark.webp" alt="" width="420" height="210">
@@ -46,16 +46,11 @@
         <a class="welcome-open" id="welcomeOpen" href="#library">
           <span></span><span aria-hidden="true">→</span>
         </a>
-        <button class="welcome-support" id="welcomeSupport" type="button" aria-haspopup="dialog">
+        <a class="welcome-support" id="welcomeSupport" href="support/index.html">
           <span class="welcome-heart" aria-hidden="true">♡</span><span></span>
-        </button>
+        </a>
       </div>
     </div>
-    <dialog class="welcome-support-dialog" aria-labelledby="welcomeSupportTitle">
-      <h2 id="welcomeSupportTitle"></h2>
-      <p></p>
-      <form method="dialog"><button autofocus=""></button></form>
-    </dialog>
   </main>
 </template>
 <a class="skip" href="HTML/en/ep06-read-07-2.html#page" id="skip">Skip to comic</a>
@@ -66,6 +61,9 @@
     </a>
     <a class="" id="seriesBack" href="HTML/en/series-discipleship.html" aria-label="Back to series" title="Back to series">←</a>
     <span id="readerTitle">The Great Quest</span>
+    <a class="support-nav" id="supportNav" href="support/index.html?lang=en" title="Support the project" aria-label="Support the project">
+      <span aria-hidden="true">♡</span><span>Support the project</span>
+    </a>
     
     
     
@@ -79,7 +77,7 @@
       <button id="flow" aria-pressed="true" disabled="">Read</button><a class="" id="original" href="HTML/en/ep06-original-07.html" title="A page from the print PDF. Artwork, speech bubbles and margins match the book.">Original</a>
     </div>
   </div>
-  <article id="page" tabindex="-1" aria-busy="false" class="swipe-reader"><header class="chapter-head"><h1>He Knew</h1></header><div class="page-blocks"><div class="dialogue-panel" data-side-layout="right" style="--art-ratio: 1.3333333333333333; --scene-art: url(&quot;episodes/06/art/E06-P02-02.webp&quot;); --balloons-height: 89px;"><div class="bubble-group"><blockquote class="speech speech-balloon" data-side-edge="right"><span class="block-label">Friend in the mustard scarf</span><p>Let’s start with what Isaiah wrote. Then we’ll read what happened that night.</p></blockquote></div><figure class="comic-frame art dialogue-art" data-layout="landscape" style="--art-ratio: 1.3333333333333333;"><div class="art-visual"><img width="1448" height="1086" alt="The friend in the scarf turns the book so they can read together." decoding="async" sizes="min(100vw, 1040px)" srcset="episodes/06/art/E06-P02-02-480w.webp 480w, episodes/06/art/E06-P02-02-800w.webp 800w, episodes/06/art/E06-P02-02.webp 1448w" src="episodes/06/art/E06-P02-02.webp" class="zoomable-art"></div></figure><svg class="dialogue-tails" aria-hidden="true"></svg></div></div></article>
+  <article id="page" tabindex="-1" aria-busy="false" class="swipe-reader"><header class="chapter-head"><h1>He Knew</h1></header><div class="page-blocks"><div class="dialogue-panel" data-side-layout="right" style="--art-ratio: 1.3333333333333333; --balloons-height: 89px; --scene-art: url(&quot;episodes/06/art/E06-P02-02.webp&quot;);"><div class="bubble-group"><blockquote class="speech speech-balloon" data-side-edge="right"><span class="block-label">Friend in the mustard scarf</span><p>Let’s start with what Isaiah wrote. Then we’ll read what happened that night.</p></blockquote></div><figure class="comic-frame art dialogue-art" data-layout="landscape" style="--art-ratio: 1.3333333333333333;"><div class="art-visual"><img width="1448" height="1086" alt="The friend in the scarf turns the book so they can read together." decoding="async" sizes="min(100vw, 1040px)" srcset="episodes/06/art/E06-P02-02-480w.webp 480w, episodes/06/art/E06-P02-02-800w.webp 800w, episodes/06/art/E06-P02-02.webp 1448w" src="episodes/06/art/E06-P02-02.webp" class="zoomable-art"></div></figure><svg class="dialogue-tails" aria-hidden="true"></svg></div></div></article>
   
   
 </main>

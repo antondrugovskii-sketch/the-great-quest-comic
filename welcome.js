@@ -53,10 +53,7 @@
     view.querySelector('.welcome-description').textContent = labels.welcomeDescription;
     view.querySelector('#welcomeOpen span').textContent = labels.openComics;
     view.querySelector('#welcomeSupport span:last-child').textContent = labels.support;
-    const support = view.querySelector('.welcome-support-dialog');
-    support.querySelector('h2').textContent = labels.support;
-    support.querySelector('p').textContent = labels.supportStatus;
-    support.querySelector('button').textContent = t.closeDialog;
+    view.querySelector('#welcomeSupport').href = 'support/index.html?lang=' + locale;
     const skip = view.querySelector('#welcomeSkip');
     skip.textContent = labels.skip;
     skip.href = library();
@@ -103,9 +100,6 @@
     document.body.prepend(view);
     greeting = view.querySelector('.welcome-greeting bdi');
     view.querySelectorAll('#welcomeOpen, #welcomeSkip').forEach(anchor => anchor.addEventListener('click', go));
-    view.querySelector('#welcomeSupport').addEventListener('click', () => {
-      view.querySelector('.welcome-support-dialog').showModal();
-    });
     view.querySelector('#welcomeLanguage').addEventListener('change', event => changeLanguage(event.target.value));
   }
   function onRoute() {
@@ -114,10 +108,7 @@
     window.lumenTheme.refresh();
     oldUI.forEach(node => {node.inert = show;});
     if (!show) {
-      if (view) {
-        view.querySelector('.welcome-support-dialog').close();
-        view.hidden = true;
-      }
+      if (view) view.hidden = true;
       greet();
       return;
     }

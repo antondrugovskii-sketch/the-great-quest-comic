@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru" data-theme="light" dir="ltr" style="--text-scale: 1;"><head><base href="../../">
+<html lang="ru" data-theme="light" style="--text-scale: 1;" dir="ltr"><head><base href="../../">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FCF9F2">
@@ -9,8 +9,9 @@
 <link rel="apple-touch-icon" href="brand/lumen-icon-192.png">
 
 <link rel="stylesheet" href="fonts/inter.css">
-<link rel="stylesheet" href="style.css?v=e10-1">
-<link rel="stylesheet" href="welcome.css?v=13">
+<link rel="stylesheet" href="style.css?v=e10-2">
+<link rel="stylesheet" href="welcome.css?v=14">
+<link rel="stylesheet" href="support.css?v=1">
 <title>Великий квест — Твой ход</title>
 
 
@@ -28,11 +29,10 @@
     <div class="welcome-cover">
       <header class="welcome-header">
         <div class="welcome-preferences">
-          <div id="welcomeLanguage" class="welcome-choices" translate="no"></div>
-          <div id="welcomeTheme" class="welcome-choices" role="group">
-            <button type="button" data-theme-choice="light"><span aria-hidden="true">☀︎</span></button>
-            <button type="button" data-theme-choice="dark"><span aria-hidden="true">☾︎</span></button>
-          </div>
+          <label class="languages" for="welcomeLanguage" translate="no">
+            <select id="welcomeLanguage"></select>
+          </label>
+          <button id="welcomeTheme" class="theme-button" type="button" data-theme-toggle=""><span aria-hidden="true">☾</span></button>
         </div>
       </header>
       <img class="welcome-logo" src="welcome/hero-wordmark.webp" alt="" width="420" height="210">
@@ -46,16 +46,11 @@
         <a class="welcome-open" id="welcomeOpen" href="#library">
           <span></span><span aria-hidden="true">→</span>
         </a>
-        <button class="welcome-support" id="welcomeSupport" type="button" aria-haspopup="dialog">
+        <a class="welcome-support" id="welcomeSupport" href="support/index.html">
           <span class="welcome-heart" aria-hidden="true">♡</span><span></span>
-        </button>
+        </a>
       </div>
     </div>
-    <dialog class="welcome-support-dialog" aria-labelledby="welcomeSupportTitle">
-      <h2 id="welcomeSupportTitle"></h2>
-      <p></p>
-      <form method="dialog"><button autofocus=""></button></form>
-    </dialog>
   </main>
 </template>
 <a class="skip" href="HTML/ru/ep02-read-16.html#page" id="skip">К чтению</a>
@@ -66,6 +61,9 @@
     </a>
     <a class="" id="seriesBack" href="HTML/ru/series-discipleship.html" aria-label="К эпизодам серии" title="К эпизодам серии">←</a>
     <span id="readerTitle">Великий квест</span>
+    <a class="support-nav" id="supportNav" href="support/index.html?lang=ru" title="Поддержать проект" aria-label="Поддержать проект">
+      <span aria-hidden="true">♡</span><span>Поддержать проект</span>
+    </a>
     
     
     
@@ -79,7 +77,7 @@
       <button id="flow" aria-pressed="true" disabled="">Читать</button><a class="" id="original" href="HTML/ru/ep02-original-16.html" title="Страница из печатного PDF. Иллюстрации, облачка и поля расположены как в книге.">Оригинал</a>
     </div>
   </div>
-  <article id="page" tabindex="-1" aria-busy="false" class="swipe-reader"><header class="chapter-head"><h1>Твой ход</h1></header><div class="page-blocks"><div class="dialogue-panel" data-side-layout="right" style="--art-ratio: 1; --balloons-height: 89px; --scene-art: url(&quot;episodes/02/art/E02-P12-01.webp&quot;);"><div class="bubble-group"><blockquote class="speech speech-balloon" data-side-edge="right"><span class="block-label">Миша</span><p>Начну с Иоанна. Хочу сам увидеть, как Иисус говорил с людьми.</p></blockquote></div><figure class="comic-frame art dialogue-art" data-layout="landscape" style="--art-ratio: 1;"><div class="art-visual"><img width="1254" height="1254" alt="Миша дома смотрит в открытую Библию, держа карандаш над блокнотом." decoding="async" sizes="min(100vw, 1040px)" srcset="episodes/02/art/E02-P12-01-480w.webp 480w, episodes/02/art/E02-P12-01-800w.webp 800w, episodes/02/art/E02-P12-01.webp 1254w" src="episodes/02/art/E02-P12-01.webp" class="zoomable-art"></div></figure><svg class="dialogue-tails" aria-hidden="true"></svg></div></div></article>
+  <article id="page" tabindex="-1" aria-busy="false" class="swipe-reader"><header class="chapter-head"><h1>Твой ход</h1></header><div class="page-blocks"><div class="dialogue-panel" data-side-layout="right" style="--art-ratio: 1; --scene-art: url(&quot;episodes/02/art/E02-P12-01.webp&quot;); --balloons-height: 89px;"><div class="bubble-group"><blockquote class="speech speech-balloon" data-side-edge="right"><span class="block-label">Миша</span><p>Начну с Иоанна. Хочу сам увидеть, как Иисус говорил с людьми.</p></blockquote></div><figure class="comic-frame art dialogue-art" data-layout="landscape" style="--art-ratio: 1;"><div class="art-visual"><img width="1254" height="1254" alt="Миша дома смотрит в открытую Библию, держа карандаш над блокнотом." decoding="async" sizes="min(100vw, 1040px)" srcset="episodes/02/art/E02-P12-01-480w.webp 480w, episodes/02/art/E02-P12-01-800w.webp 800w, episodes/02/art/E02-P12-01.webp 1254w" src="episodes/02/art/E02-P12-01.webp" class="zoomable-art"></div></figure><svg class="dialogue-tails" aria-hidden="true"></svg></div></div></article>
   
   
 </main>

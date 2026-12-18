@@ -352,6 +352,12 @@
       ? window.lumenLanguages.welcome(state.lang).home : t.home));
     document.body.classList.toggle('reading', !!episode);
     window.lumenTheme.localize(t);
+    const support = $('supportNav');
+    const supportLabel = window.lumenLanguages.welcome(state.lang).support;
+    support.href = 'support/index.html?lang=' + state.lang;
+    support.title = supportLabel;
+    support.setAttribute('aria-label', supportLabel);
+    support.lastElementChild.textContent = supportLabel;
     $('languages').setAttribute('aria-label', t.language);
     $('languages').replaceChildren(...available.map(lang => {
       const option = el('option', '', locale[lang].label);
