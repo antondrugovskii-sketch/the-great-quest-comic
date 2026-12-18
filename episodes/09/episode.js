@@ -260,7 +260,8 @@ window.questEpisodes["09"] = {
             "en": "If you were looking for Jesus’ church in your city, what would you look for?"
           }
         }
-      ]
+      ],
+      "contextArt": "E09-P01-01"
     },
     {
       "id": "P01",
@@ -683,7 +684,8 @@ window.questEpisodes["09"] = {
             "en": "Romans 12:9–13 · Berean Standard Bible (BSB)"
           }
         }
-      ]
+      ],
+      "contextArt": "E09-P05-01"
     },
     {
       "id": "P06",

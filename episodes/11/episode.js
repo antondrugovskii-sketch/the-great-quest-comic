@@ -270,7 +270,8 @@ window.questEpisodes["11"] = {
             "en": "When do you tend to run short of patience, courage, or strength?"
           }
         }
-      ]
+      ],
+      "contextArt": "E11-P01-01"
     },
     {
       "id": "P01",

@@ -235,10 +235,10 @@ window.questEpisodes["05"] = {
         {
           "id": "E05-C01",
           "type": "art",
-          "src": "art/E05-C01.webp",
+          "src": "art/E05-P01-01.webp",
           "alt": {
-            "ru": "Иллюстрация с обложки выпуска.",
-            "en": "The episode’s cover illustration."
+            "ru": "Четверо у выставочного стола в школьном коридоре. Миша замечает карточку участия перед их картонным макетом.",
+            "en": "Misha notices the label next to the cardboard tower."
           }
         },
         {

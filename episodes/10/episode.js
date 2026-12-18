@@ -259,7 +259,8 @@ window.questEpisodes["10"] = {
             "en": "If someone saw how you spent yesterday, what would they say mattered most to you?"
           }
         }
-      ]
+      ],
+      "contextArt": "E10-P01-01"
     },
     {
       "id": "P01",

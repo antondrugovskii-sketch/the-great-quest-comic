@@ -256,7 +256,8 @@ window.questEpisodes["07"] = {
             "en": "If you could undo one thing you said or did this week, what would it be?"
           }
         }
-      ]
+      ],
+      "contextArt": "E07-P01-01"
     },
     {
       "id": "P01",

@@ -233,7 +233,8 @@ window.questEpisodes["01"] = {
       "original": {
         "ru": "ru/06.webp",
         "en": "en/06.webp"
-      }
+      },
+      "contextArt": "art/07-1.webp"
     },
     {
       "title": {
@@ -263,7 +264,10 @@ window.questEpisodes["01"] = {
             "en": "Misha, zoning out again? Looking for something important, or just scrolling because you’re bored?"
           },
           "speaker": "friend",
-          "anchor": {"x": 0.50, "y": 0.43},
+          "anchor": {
+            "x": 0.5,
+            "y": 0.43
+          },
           "tailBendX": 0.43
         },
         {
@@ -300,7 +304,10 @@ window.questEpisodes["01"] = {
             "en": "Are we just random pixels? Does anyone care about us?"
           },
           "speaker": "misha",
-          "anchor": {"x": 0.423, "y": 0.19},
+          "anchor": {
+            "x": 0.423,
+            "y": 0.19
+          },
           "tailBendX": 0.39
         },
         {
@@ -318,7 +325,10 @@ window.questEpisodes["01"] = {
             "en": "Are we here for a reason? What does the Bible say?"
           },
           "speaker": "friend",
-          "anchor": {"x": 0.74, "y": 0.51}
+          "anchor": {
+            "x": 0.74,
+            "y": 0.51
+          }
         },
         {
           "type": "speech",
@@ -327,7 +337,10 @@ window.questEpisodes["01"] = {
             "en": "So God chose this time for me to be alive, so I could seek Him?"
           },
           "speaker": "misha",
-          "anchor": {"x": 0.28, "y": 0.43}
+          "anchor": {
+            "x": 0.28,
+            "y": 0.43
+          }
         },
         {
           "type": "scripture",
@@ -374,7 +387,10 @@ window.questEpisodes["01"] = {
             "en": "Have you been seeking Him with all your heart? Remember how you trained for that esports tournament: every day, without giving up?"
           },
           "speaker": "friend",
-          "anchor": {"x": 0.18, "y": 0.54},
+          "anchor": {
+            "x": 0.18,
+            "y": 0.54
+          },
           "tailBendX": 0.135
         },
         {
@@ -384,7 +400,10 @@ window.questEpisodes["01"] = {
             "en": "I trained every day. But I only sought God now and then…"
           },
           "speaker": "misha",
-          "anchor": {"x": 0.865, "y": 0.52},
+          "anchor": {
+            "x": 0.865,
+            "y": 0.52
+          },
           "tailBendX": 0.91
         },
         {
@@ -439,7 +458,10 @@ window.questEpisodes["01"] = {
             "en": "See? You asked for help — and received it. If you want to find God, start talking to Him. That is prayer."
           },
           "speaker": "friend",
-          "anchor": {"x": 0.106, "y": 0.48},
+          "anchor": {
+            "x": 0.106,
+            "y": 0.48
+          },
           "tailBendX": 0.075
         },
         {
@@ -501,7 +523,10 @@ window.questEpisodes["01"] = {
             "en": "I want to find out for myself: read the Bible and check what it says."
           },
           "speaker": "misha",
-          "anchor": {"x": 0.43, "y": 0.64}
+          "anchor": {
+            "x": 0.43,
+            "y": 0.64
+          }
         },
         {
           "type": "speech",
@@ -510,7 +535,10 @@ window.questEpisodes["01"] = {
             "en": "Remember the Bereans? Why did they check what they heard against the Scriptures every day?"
           },
           "speaker": "friend",
-          "anchor": {"x": 0.82, "y": 0.65},
+          "anchor": {
+            "x": 0.82,
+            "y": 0.65
+          },
           "tailBendX": 0.88
         },
         {
@@ -558,7 +586,10 @@ window.questEpisodes["01"] = {
             "en": "If we don’t just follow the crowd, how do we know which way is right?"
           },
           "speaker": "friend",
-          "anchor": {"x": 0.74, "y": 0.71},
+          "anchor": {
+            "x": 0.74,
+            "y": 0.71
+          },
           "below": true
         },
         {
@@ -620,7 +651,10 @@ window.questEpisodes["01"] = {
             "en": "How great would a treasure have to be for me to give up everything for it with joy?"
           },
           "speaker": "misha",
-          "anchor": {"x": 0.302, "y": 0.64},
+          "anchor": {
+            "x": 0.302,
+            "y": 0.64
+          },
           "tailBendX": 0.255
         },
         {
@@ -630,7 +664,10 @@ window.questEpisodes["01"] = {
             "en": "What have you given up your time or sleep for? What matters most to you?"
           },
           "speaker": "friend",
-          "anchor": {"x": 0.58, "y": 0.52},
+          "anchor": {
+            "x": 0.58,
+            "y": 0.52
+          },
           "tailBendX": 0.55
         },
         {
@@ -689,7 +726,10 @@ window.questEpisodes["01"] = {
             "ru": "Подруга в жёлтом шарфе",
             "en": "Friend in the yellow scarf"
           },
-          "anchor": {"x": 0.35, "y": 0.635},
+          "anchor": {
+            "x": 0.35,
+            "y": 0.635
+          },
           "tailBendX": 0.28
         },
         {
@@ -857,11 +897,29 @@ window.questEpisodes["01"] = {
             "en": "A smartphone displays the weekly challenge."
           },
           "inset": {
-            "bounds": [35.2, 31, 29.6, 53],
-            "heading": {"ru": "Сегодня", "en": "Today"},
+            "bounds": [
+              35.2,
+              31,
+              29.6,
+              53
+            ],
+            "heading": {
+              "ru": "Сегодня",
+              "en": "Today"
+            },
             "items": {
-              "ru": ["Молись", "Читай Библию", "Найди друзей", "Действуй"],
-              "en": ["Pray", "Read the Bible", "Find friends", "Take action"]
+              "ru": [
+                "Молись",
+                "Читай Библию",
+                "Найди друзей",
+                "Действуй"
+              ],
+              "en": [
+                "Pray",
+                "Read the Bible",
+                "Find friends",
+                "Take action"
+              ]
             }
           }
         },

@@ -238,7 +238,8 @@ window.questEpisodes["08"] = {
             "en": "What does it mean to begin a new life?"
           }
         }
-      ]
+      ],
+      "contextArt": "E08-P01-01"
     },
     {
       "id": "P01",

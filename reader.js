@@ -179,7 +179,7 @@
     if (window.questEpisodes?.[id]) return Promise.resolve(window.questEpisodes[id]);
     if (!scripts.has(id)) {
       const script = el('script');
-      script.src = 'episodes/' + id + '/episode.js?v=20261218continuations';
+      script.src = 'episodes/' + id + '/episode.js?v=20261218fullaudit';
       scripts.set(id, new Promise((resolve, reject) => {
         script.onload = () => window.questEpisodes?.[id] ? resolve(window.questEpisodes[id]) : reject();
         script.onerror = reject;
@@ -683,6 +683,9 @@
       return;
     }
     const first = page.blocks[0];
+    const contextId = Array.isArray(page.contextArt) ? page.contextArt[state.part - 1] : page.contextArt;
+    const pageContext = contextId && episode.pages.flatMap(item => item.blocks)
+      .find(block => block.type === 'art' && (block.id === contextId || block.src === contextId));
     if (first?.type === 'cover') {
       const cover = el('section', 'cover');
       const image = artwork(asset(first.src), '', 'cover-art');
@@ -705,7 +708,13 @@
     if (first?.type === 'opener') {
       heading.className = 'opener';
       heading.append(action(t.start, () => current({page:readingStart(episode)})));
-      article.replaceChildren(heading);
+      if (pageContext) {
+        const intro = el('section', 'episode-opener');
+        intro.append(heading, art(pageContext));
+        article.replaceChildren(intro);
+      } else {
+        article.replaceChildren(heading);
+      }
       return;
     }
     const body = el('div', 'page-blocks');
@@ -717,8 +726,6 @@
     let ownArt;
     let dialogue;
     let contextFrame;
-    const pageContext = page.contextArt && episode.pages.flatMap(item => item.blocks)
-      .find(block => block.type === 'art' && block.id === page.contextArt);
     if (artBlocks.length <= 1 && (artBlocks.length === 1 || pageContext || screens > 1 || blocks.some(block => block.type === 'speech'))) {
       ownArt = artBlocks[0];
       const visual = ownArt || page.blocks.slice(0, firstBlock).findLast(block => block.type === 'art') ||

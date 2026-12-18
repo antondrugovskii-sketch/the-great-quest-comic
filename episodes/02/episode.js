@@ -215,12 +215,12 @@ window.questEpisodes["02"] = {
       },
       "blocks": [
         {
-          "id": "E02-C01",
           "type": "art",
-          "src": "art/E02-C01.webp",
+          "id": "E02-C01",
+          "src": "art/E02-P02-01.webp",
           "alt": {
-            "ru": "Иллюстрация с обложки выпуска.",
-            "en": "The episode’s cover illustration."
+            "ru": "Четверо друзей идут мимо скейт-площадки. Миша замечает муравья.",
+            "en": "Four friends pass the skatepark. Misha spots an ant."
           }
         },
         {

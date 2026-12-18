@@ -220,10 +220,10 @@ window.questEpisodes["04"] = {
         {
           "id": "E04-C01",
           "type": "art",
-          "src": "art/E04-C01.webp",
+          "src": "art/E04-P01-01.webp",
           "alt": {
-            "ru": "Иллюстрация с обложки выпуска.",
-            "en": "The episode’s cover illustration."
+            "ru": "Подруга в горчичном шарфе смотрит в телефон у выхода из метро.",
+            "en": "The friend in the mustard scarf checks her phone at the station exit."
           }
         },
         {

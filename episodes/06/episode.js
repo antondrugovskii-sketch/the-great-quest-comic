@@ -296,7 +296,8 @@ window.questEpisodes["06"] = {
             "en": "Why did Jesus go to the cross if He knew He would be betrayed?"
           }
         }
-      ]
+      ],
+      "contextArt": "E06-P01-01"
     },
     {
       "id": "P01",
@@ -1130,7 +1131,8 @@ window.questEpisodes["06"] = {
             "en": "https://ebible.org/engbsb/ISA53.htm#V1"
           }
         }
-      ]
+      ],
+      "contextArt": "E06-P02-02"
     },
     {
       "id": "A02",
@@ -1160,7 +1162,8 @@ window.questEpisodes["06"] = {
             "en": "https://ebible.org/engbsb/ISA53.htm#V7"
           }
         }
-      ]
+      ],
+      "contextArt": "E06-P02-01"
     },
     {
       "id": "A03",
@@ -1190,7 +1193,8 @@ window.questEpisodes["06"] = {
             "en": "https://ebible.org/engbsb/MRK14.htm#V26"
           }
         }
-      ]
+      ],
+      "contextArt": "E06-P03-02"
     },
     {
       "id": "A04",
@@ -1220,7 +1224,8 @@ window.questEpisodes["06"] = {
             "en": "https://ebible.org/engbsb/MRK14.htm#V43"
           }
         }
-      ]
+      ],
+      "contextArt": "E06-P04-01"
     },
     {
       "id": "A05",
@@ -1250,7 +1255,8 @@ window.questEpisodes["06"] = {
             "en": "https://ebible.org/engbsb/MRK14.htm#V53"
           }
         }
-      ]
+      ],
+      "contextArt": "E06-P04-03"
     },
     {
       "id": "A06",
@@ -1280,7 +1286,8 @@ window.questEpisodes["06"] = {
             "en": "https://ebible.org/engbsb/MRK14.htm#V66"
           }
         }
-      ]
+      ],
+      "contextArt": "E06-P04-03"
     },
     {
       "id": "A07",
@@ -1310,7 +1317,8 @@ window.questEpisodes["06"] = {
             "en": "https://ebible.org/engbsb/MRK15.htm#V1"
           }
         }
-      ]
+      ],
+      "contextArt": "E06-P05-01"
     },
     {
       "id": "A08",
@@ -1348,7 +1356,8 @@ window.questEpisodes["06"] = {
             "en": "The BSB footnote to verse 27 records verse 28 as a reading of the Byzantine text and Textus Receptus."
           }
         }
-      ]
+      ],
+      "contextArt": "E06-P06-01"
     },
     {
       "id": "A09",
@@ -1429,6 +1438,12 @@ window.questEpisodes["06"] = {
             "en": "https://ebible.org/engbsb/ACT02.htm#V36"
           }
         }
+      ],
+      "contextArt": [
+        "E06-P06-01",
+        "E06-P06-04",
+        "E06-P08-02",
+        "E06-P09-01"
       ]
     },
     {

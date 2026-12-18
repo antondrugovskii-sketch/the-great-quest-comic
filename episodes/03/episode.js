@@ -224,10 +224,10 @@ window.questEpisodes["03"] = {
         {
           "id": "E03-C01",
           "type": "art",
-          "src": "art/E03-C01.webp",
+          "src": "art/E03-P01-01.webp",
           "alt": {
-            "ru": "Иллюстрация с обложки выпуска.",
-            "en": "The episode’s cover illustration."
+            "ru": "Друзья подходят к перилам набережной.",
+            "en": "The friends walk up to the riverside railing."
           }
         },
         {
