@@ -198,6 +198,14 @@
     const cuts = cutsFor(page);
     return episode.pages[page - 1].blocks.slice(cuts[part - 2] ?? 0, cuts[part - 1]);
   }
+  function passageLink(page, blockId, label) {
+    const index = episode.pages[page-1]?.blocks.findIndex(block => block.id === blockId);
+    if (!(index >= 0)) return null;
+    const part = cutsFor(page).filter(cut => cut <= index).length+1;
+    const link = goLink(label, route(state.id, state.lang, page, 'flow', part), 'download-link');
+    link.dataset.readingTarget = '';
+    return link;
+  }
   const scenesIn = (pages, data = episode) => pages.reduce((total, page) => total + partCount(page, data), 0);
   function adjacent(offset) {
     const part = state.part + offset;
@@ -252,8 +260,9 @@
       if (request !== selection) return;
       const page = loaded ? Math.max(1, Math.min(loaded.pages.length, next.page ?? readingStart(loaded))) : 1;
       const entryType = loaded?.pages[page - 1]?.blocks[0]?.type;
+      const inSupplement = next.mode === 'flow' && loaded?.supplementOrder?.includes(page);
       const seriesRedirect = next.mode === 'flow' && loaded?.readingOrder &&
-        !loaded.readingOrder.includes(page) && !['cover', 'opener'].includes(entryType);
+        !loaded.readingOrder.includes(page) && !inSupplement && !['cover', 'opener'].includes(entryType);
       episode = seriesRedirect ? null : loaded;
       if (seriesRedirect) {
         const seriesId = releases.get(next.id).series.id;
@@ -267,7 +276,7 @@
       const lang = available.includes(next.lang) ? next.lang : available[0];
       Object.assign(state, next, {lang, page: episode ? page : 1});
       state.part = Math.max(1, Math.min(partCount(state.page), Number(next.part) || 1));
-      order = state.mode === 'flow' ? episode?.readingOrder : undefined;
+      order = state.mode === 'flow' ? (inSupplement ? episode.supplementOrder : episode?.readingOrder) : undefined;
       order ??= episode?.pageOrder ?? episode?.pages.map((_, index) => index + 1) ?? [];
       renderShell(available);
       stopSpeechLayout?.();
@@ -610,6 +619,12 @@
     $('next').hidden = flow && lastScene && page.blocks.some(block => block.type === 'notes');
     const heading = el('header', 'chapter-head');
     heading.append(el('h1', '', title));
+    if (flow && episode.supplementOrder?.includes(state.page)) {
+      const frame = blocksForPart(state.page, state.part).find(block => block.scriptureFrame)?.scriptureFrame;
+      const origin = episode.pages.findIndex(item => item.blocks.some(block => block.id === frame)) + 1;
+      const back = passageLink(origin, frame, t.returnToStory);
+      if (back) heading.append(back);
+    }
     $('sceneStatus').textContent = [title, screenLabel, positionLabel].filter(Boolean).join(' · ');
     $('original').title = t.originalHelp;
     if (!flow) {
@@ -820,8 +835,16 @@
         return el('p', 'panel', text);
       case 'place':
         return el('p', 'place', text);
-      case 'caption':
-        return el('p', 'panel caption', text);
+      case 'caption': {
+        const target = block.readingTarget;
+        if (!target) return el('p', 'panel caption', text);
+        const panel = el('div', 'panel caption');
+        panel.append(el('p', '', text));
+        const page = episode.pages.findIndex(item => item.id === target.page)+1;
+        const link = passageLink(page, target.block, t.openReading);
+        if (link) panel.append(link);
+        return panel;
+      }
       case 'takeaway': {
         if (!block.reference) return el('p', 'panel takeaway', text);
         const panel = el('section', 'panel takeaway');
@@ -918,7 +941,8 @@
     const menu = $('menuItems');
     menu.replaceChildren();
 
-    order.forEach((page, i) => {
+    const menuOrder = state.mode === 'flow' ? episode.readingOrder ?? order : order;
+    menuOrder.forEach((page, i) => {
       const item = episode.pages[page - 1];
       const count = state.mode === 'flow' ? partCount(page) : 1;
       for (let part = 1; part <= count; part++) {
@@ -926,7 +950,7 @@
           dialog.close();
           current({page, part});
         }, 'jump');
-        const index = state.mode === 'flow' ? scenesIn(order.slice(0, i)) + part : i + 1;
+        const index = state.mode === 'flow' ? scenesIn(menuOrder.slice(0, i)) + part : i + 1;
         const label = el('span', 'jump-label', translated(item.title));
         if (count > 1) {
           const blocks = blocksForPart(page, part);

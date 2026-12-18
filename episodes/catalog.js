@@ -285,3 +285,75 @@ window.questCatalog = [
   series.planned.ru[7] = "Полное погружение";
   series.planned.en[7] = "Full Immersion";
 }
+
+{
+  const series = window.questCatalog.find(item => item.id === "discipleship");
+  series.episodes.push({
+  "id": "06",
+  "number": 6,
+  "title": {
+    "ru": "Цена любви: история одного предательства",
+    "en": "The Cost of Love: A Story of Betrayal"
+  },
+  "description": {
+    "ru": "Когда личное сообщение оказывается в общем чате, подруге Миши трудно снова доверять однокласснице. Вместе с друзьями она возвращается к истории Иисуса и задаёт вопрос, почему Он пошёл на крест, зная, что Его ждёт. В выпуске есть отрывки из Библии и короткое задание для самостоятельного или совместного чтения.",
+    "en": "When a private message ends up in a group chat, Misha’s friend struggles to trust the classmate who shared it. As the friends read about Jesus, she asks why He went to the cross when He knew what lay ahead. Includes Bible readings and a short activity to try on your own or with someone else."
+  },
+  "printSize": [
+    1232,
+    1772
+  ],
+  "printRevision": 1,
+  "downloads": {
+    "ru": "The-Great-Quest-06-RU.pdf",
+    "en": "The-Great-Quest-06-EN.pdf"
+  },
+  "cover": {
+    "src": "episodes/06/art/E06-C01.webp",
+    "alt": {
+      "ru": "Четверо друзей у школьного окна.",
+      "en": "The curly-haired friend holds her phone at the school window with her friends nearby."
+    }
+  }
+});
+  series.planned.ru[5] = "Цена любви: история одного предательства";
+  series.planned.en[5] = "The Cost of Love: A Story of Betrayal";
+  series.planned.ru[6] = "Метанойя. Искусство разворота";
+  series.planned.en[6] = "Metanoia: Learning to Turn Around";
+}
+
+{
+  const series = window.questCatalog.find(item => item.id === "discipleship");
+  series.episodes.push({
+  "id": "08",
+  "number": 8,
+  "title": {
+    "ru": "Полное погружение",
+    "en": "Full Immersion"
+  },
+  "description": {
+    "ru": "Миша приносит на встречу вопрос о крещении, и оказывается, что он волнует не только его. Вместе с наставницей друзья разбирают, что Библия говорит о воде, Духе и новой жизни с Иисусом. Подруга в горчичном шарфе пытается понять, какой следующий шаг она сама готова сделать.",
+    "en": "Misha brings a question about baptism to the group and finds out that his friends have questions too. With a mentor, they read what the Bible says about water, the Spirit, and new life with Jesus. The friend in the mustard scarf starts to think about what step she feels ready to take herself."
+  },
+  "printSize": [
+    1232,
+    1772
+  ],
+  "printRevision": 1,
+  "downloads": {
+    "ru": "The-Great-Quest-08-RU.pdf",
+    "en": "The-Great-Quest-08-EN.pdf"
+  },
+  "cover": {
+    "src": "episodes/08/art/E08-C01.webp",
+    "alt": {
+      "ru": "Миша с Библией и его друзья идут на встречу группы.",
+      "en": "The four friends approach their group meeting. Misha carries a closed Bible."
+    }
+  }
+});
+  series.planned.ru[7] = "Полное погружение";
+  series.planned.en[7] = "Full Immersion";
+  series.planned.ru[8] = "Мы — Церковь";
+  series.planned.en[8] = "We Are the Church";
+}
