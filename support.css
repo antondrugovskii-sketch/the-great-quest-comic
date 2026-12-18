@@ -58,3 +58,14 @@
 @media (max-width: 30rem) {
   .welcome-support > :last-child { display: none; }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .support-nav > :first-child[aria-hidden="true"] {
+    animation: support-heart-pulse 7s ease-in-out 1s infinite;
+    transform-origin: center;
+  }
+  @keyframes support-heart-pulse {
+    0%, 12%, 100% { transform: scale(1); }
+    6% { transform: scale(1.14); }
+  }
+}

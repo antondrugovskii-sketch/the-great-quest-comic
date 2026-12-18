@@ -1,16 +1,16 @@
 window.questCatalog = [
   {
     id: 'discipleship',
-    title: {ru: 'Основы ученичества', en: 'Foundations of Discipleship'},
+    title: {ru: 'Основы христианства', en: 'Foundations of Christianity'},
     cover: {src: 'episodes/01/art/01-1.webp', alt: {ru: 'Четверо друзей у витрины с сокровищами', en: 'Four friends at a shop window full of treasure'}},
     count: 11,
     description: {
-      ru: 'Миша и друзья открывают Библию и проверяют, что значит следовать за Иисусом в обычной жизни.',
-      en: 'Misha and his friends open the Bible and discover what following Jesus looks like in everyday life.'
+      ru: 'Всё начинается с сокровища за стеклом. А что, если самое ценное нельзя купить?',
+      en: 'It starts with treasure behind glass. What if the thing that matters most can’t be bought?'
     },
     about: {
       ru: {
-        summary: 'В 11 эпизодах Миша и друзья разбираются в основах христианства. Они задают вопросы, читают Библию и пробуют применить прочитанное в обычных ситуациях. Названия выпусков собраны ниже.',
+        summary: 'В витрине блестит сундук, а в школьной столовой смеются над парнем. Миша ищет Бога и постепенно понимает, чего стоит следовать за Иисусом. От вопросов о кресте и прощении до крещения, Церкви и Святого Духа. Хватит ли ему смелости жить по тому, во что он верит?',
         credits: [
           'Антон Друговский — автор идеи. Костас Константину — технический директор. Анастасия Павленко — редактор.',
           '© 2026 LUMEN Christian Comics Studio. Первое издание, 2026.',
@@ -18,7 +18,7 @@ window.questCatalog = [
         ]
       },
       en: {
-        summary: 'Over 11 episodes, Misha and his friends explore the foundations of Christianity. They ask questions, read the Bible, and try putting what they learn into practice. The episode list is below.',
+        summary: 'A treasure chest gleams in a shop window. Across town, kids laugh at a boy in the school cafeteria. As Misha looks for God, he discovers what it takes to follow Jesus. The journey leads from the cross and forgiveness to baptism, the Church and the Holy Spirit. Can Misha live out what he believes?',
         credits: [
           'Anton Drugovsky — original concept. Costas Constantinou — technical director. Anastasia Pavlenko — editor.',
           '© 2026 LUMEN Christian Comics Studio. First edition, 2026.',
@@ -86,17 +86,17 @@ window.questCatalog = [
     id: 'the-house-that-listens',
     title: {ru: 'Дом, который слышит', en: 'The House That Listens'},
     description: {
-      ru: 'Старая библиотека слышит школьные разговоры и классный чат. Когда слова оживают, Лера и Тим пытаются понять, кто подпитывает Дом слухами.',
-      en: 'An old library can hear school corridors and the class chat. When words come to life, Lera and Tim try to find out who is feeding the House with rumours.'
+      ru: 'Кто-то пустил слух в классном чате. К утру над классом сгустилось чёрное облако.',
+      en: 'Someone starts a rumour in the class chat. By morning, a black cloud hangs over the classroom.'
     },
     about: {
       ru: {
-        summary: 'Старую библиотеку собираются закрыть. По ночам она слышит всё, что говорят в школе, дома и в чатах. Резкие слова оставляют трещины, благодарность открывает двери. Когда в школе начинают разгонять слухи, Лера, Тим и хранитель живых слов Фонема берутся за расследование. Через их историю можно поговорить о том, как слушал Иисус и как наши слова могут ранить или поддержать.',
-        credits: ['Проект команды Комикс Черч.']
+        summary: 'По ночам старая библиотека слышит всё, что говорят в школе и пишут в чатах. Резкие слова оставляют трещины, благодарность открывает двери. Лера, Тим и хранитель живых слов Фонема ищут того, кто кормит Дом слухами. Успеют ли они остановить трещины, пока библиотеку не закрыли?',
+        credits: ['LUMEN Christian Comics Studio']
       },
       en: {
-        summary: 'The old library is about to close. At night it hears everything said at school, at home and in group chats. Harsh words leave cracks, and gratitude opens doors. When rumours start spreading at school, Lera, Tim and Phoneme, the keeper of living words, investigate. Their story opens a conversation about how Jesus listened and how our words can hurt or help.',
-        credits: ['A project by the Comic Church team.']
+        summary: 'At night, the old library hears the school corridors and the group chats. Harsh words leave cracks. Gratitude opens doors. Lera and Tim team up with Phoneme, the keeper of living words, to find whoever is feeding the House with rumours. Can they stop the cracks from spreading before the doors close for good?',
+        credits: ['LUMEN Christian Comics Studio']
       }
     },
     readingExample: {

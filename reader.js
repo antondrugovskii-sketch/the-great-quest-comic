@@ -123,14 +123,13 @@
     if (priority) img.fetchPriority = 'high';
     else if (className === 'release-cover') img.loading = 'lazy';
     const thumbnailSizes = {
-      'series-art': '(max-height: 510px) and (orientation: landscape) 16vw, (min-width: 42rem) min(48vw, 480px), (max-height: 740px) 33vw, min(94vw, max(160px, (100svh - 28rem) * .625))',
+      'series-art': '(min-width: 42rem) 260px, min(55vw, 230px)',
       'series-thumbnail': '84px',
       'release-cover': window.lumenEntryAssets.releaseCoverSizes,
       'cover-art': 'min(100vw, 384px)'
     };
     useResponsiveArt(img, src, format, thumbnailSizes[className]);
     const visual = el('div', 'art-visual');
-    if (format.coverFocus && ['series-art', 'release-cover'].includes(className)) img.style.objectPosition = format.coverFocus;
     if (format.mobile) {
       const picture = el('picture');
       const alternate = el('source');
@@ -410,19 +409,31 @@
     }
     const list = el('div', 'library-grid');
     for (const series of catalog) {
+      const title = translated(series.title);
       const section = el('section', 'library-series');
+      section.dataset.collection = series.id;
+      const href = 'index.html' + seriesRoute(series.id, state.lang);
+      const stack = goLink('', href, 'collection-stack');
+      stack.setAttribute('aria-label', t.showEpisodes + ' · ' + title);
       if (series.cover) {
-        section.append(artwork(series.cover.localizedSrc?.[state.lang] ?? series.cover.src, translated(series.cover.alt) || '', 'series-art'));
+        stack.append(artwork(series.cover.localizedSrc?.[state.lang] ?? series.cover.src, '', 'series-art'));
       }
       const header = el('header', 'series-head');
-      header.append(el('p', 'series-count', t.count(series.count)), el('h2', '', translated(series.title)));
+      header.append(el('p', 'series-count', t.count(series.count)), el('h2', '', title));
       if (series.description) header.append(el('p', 'series-description', translated(series.description)));
-      section.append(header);
       const controls = el('div', 'series-actions');
-      const open = action(t.showEpisodes, () => current({id:null,seriesId:series.id,page:1,mode:'flow'}), 'action series-button');
-      open.setAttribute('aria-label', t.showEpisodes + ' · ' + translated(series.title));
-      controls.append(open);
-      section.append(controls);
+      controls.append(goLink(t.showEpisodes, href, 'action series-button'));
+      const about = translated(series.about);
+      if (about) {
+        const info = el('button', 'action secondary series-trailer', t.aboutSeries);
+        info.type = 'button';
+        info.dataset.releaseDescription = about.summary;
+        info.dataset.descriptionTitle = title;
+        info.setAttribute('aria-haspopup', 'dialog');
+        info.setAttribute('aria-controls', 'releaseDescription');
+        controls.append(info);
+      }
+      section.append(stack, header, controls);
       list.append(section);
     }
     article.replaceChildren(el('h1', 'library-title', t.library), list);
@@ -435,11 +446,17 @@
     details.open = open;
 
     const panels = el('ol', 'reading-guide-panels');
-    const frames = ['E02-P12-01', 'E02-P08-01', 'E02-P10-01'];
+    const artworkNames = ['solo', 'family', 'group'];
+    panels.tabIndex = 0;
+    panels.setAttribute('aria-label', guide.title);
     guide.panels.forEach(([title, time, instructions, prompt], index) => {
       const panel = el('li', 'reading-guide-panel');
-      const image = imageElement('episodes/02/art/' + frames[index] + '-480w.webp', '', {}, 'reading-guide-art');
+      const src = 'assets/reading-guide/' + artworkNames[index];
+      const image = imageElement(null, '', {width: 576, height: 864}, 'reading-guide-art');
       image.loading = 'lazy';
+      image.sizes = '(min-width: 64rem) 350px, (min-width: 40rem) 30vw, 85vw';
+      image.srcset = src + '-384.webp 384w, ' + src + '.webp 576w';
+      image.src = src + '.webp';
       const body = el('div', 'reading-guide-panel-body');
       body.append(el('p', 'reading-guide-time', time), el('h3', '', title),
         el('p', '', instructions), el('p', 'reading-guide-prompt', prompt));
@@ -508,7 +525,7 @@
         const last = Number(saved('last:' + release.id));
         const lastPart = Number(saved('last-part:' + release.id)) || 1;
         const enter = (page, part = 1) => current({id:release.id,seriesId:null,mode:'flow',page,part});
-        const cover = release.catalogArt ?? release.cover;
+        const cover = release.cover ?? release.catalogArt;
         if (cover) {
           const coverLink = goLink('', 'index.html' + route(release.id, state.lang, last || 1, 'flow', last ? lastPart : 1), 'release-cover-link');
           coverLink.setAttribute('aria-label', (last ? t.resume : t.start) + ' · ' + captionTitle.textContent);

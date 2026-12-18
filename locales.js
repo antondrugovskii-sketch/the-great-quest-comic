@@ -18,7 +18,7 @@ window.questLocales = {
     },
     skip: 'К чтению', flow: 'Читать', original: 'Оригинал', contents: 'Содержание', episodes: 'Эпизоды',
     prev: 'Назад', next: 'Далее', close: 'Закрыть содержание', pages: 'Страницы', page: 'Страница',
-    start: 'Начать квест', resume: 'Продолжить', restart: 'Начать заново', moreActions: 'Другие действия', home: 'Все комиксы', coming: 'Скоро',
+    start: 'Погнали читать', resume: 'Продолжить', restart: 'Начать заново', moreActions: 'Другие действия', home: 'Все комиксы', coming: 'Скоро',
     readDescription: 'Читать описание',
     aboutSeries: 'О серии', editionCredits: 'Команда и выходные данные',
     coverPage: 'Обложка', openerPage: 'Вступление',
@@ -29,9 +29,9 @@ window.questLocales = {
       title: 'Как читать комиксы LUMEN',
       intro: 'Начните с одной сцены. В кадре можно заметить то, чего герой не говорит вслух.',
       panels: [
-        ['Самостоятельно', '5–10 минут', 'Прочитай сцену и выбери кадр, который хочется рассмотреть. Назови одну деталь, по которой понятно настроение героя. Запиши вопрос к нему или отправь его другу.', 'Что бы ты сделал на его месте?'],
-        ['С ребёнком', '10–15 минут', 'Дайте подростку выбрать сцену и прочитайте реплики по ролям. Остановитесь перед решением героя. Выслушайте версии друг друга, затем откройте следующий кадр.', 'Что в кадре подсказывает, почему герой так поступил?'],
-        ['С группой', '20–30 минут', 'Покажите сцену на общем экране или раздайте распечатку. В парах придумайте два решения и их возможные последствия. Соберите варианты и выберите один шаг, который можно попробовать на неделе.', 'Какое решение помогло бы сохранить отношения?']
+        ['Самостоятельно', '5–10 минут', 'Выбери кадр. Найди деталь, которая выдаёт настроение героя. Запиши вопрос к нему или обсуди его с другом.', 'Что бы ты сделал на его месте?'],
+        ['С ребёнком', '10–15 минут', 'Пусть подросток выберет сцену. Прочитайте её по ролям и сделайте паузу перед выбором героя. Сравните свои версии со следующим кадром.', 'Что в кадре подсказывает, почему герой так поступил?'],
+        ['С группой', '20–30 минут', 'Покажите сцену на экране или раздайте распечатку. В парах придумайте два решения и их последствия. Вместе выберите один шаг на неделю.', 'Какое решение помогло бы сохранить отношения?']
       ],
       quick: 'Есть две минуты? Возьмите один кадр и задайте один открытый вопрос.',
       example: 'Пример для разговора',
@@ -79,7 +79,7 @@ window.questLocales = {
     },
     skip: 'Skip to comic', flow: 'Read', original: 'Original', contents: 'Contents', episodes: 'Episodes',
     prev: 'Back', next: 'Next', close: 'Close contents', pages: 'Pages', page: 'Page',
-    start: 'Start the quest', resume: 'Continue reading', restart: 'Start over', moreActions: 'More actions', home: 'All comics', coming: 'Coming soon',
+    start: 'Start reading', resume: 'Continue reading', restart: 'Start over', moreActions: 'More actions', home: 'All comics', coming: 'Coming soon',
     readDescription: 'Read description',
     aboutSeries: 'About the series', editionCredits: 'Team and publication details',
     coverPage: 'Cover', openerPage: 'Introduction',
@@ -90,9 +90,9 @@ window.questLocales = {
       title: 'How to read LUMEN comics',
       intro: 'Start with one scene. A panel can show you something a character leaves unsaid.',
       panels: [
-        ['On your own', '5–10 minutes', 'Read a scene and choose one panel to look at closely. Find a detail that reveals how a character feels. Write down a question you would ask them or send it to a friend.', 'What would you do in their place?'],
-        ['With your teen', '10–15 minutes', 'Let your teen choose a scene and take turns voicing the characters. Pause before the character makes a choice. Share your ideas, then turn to the next panel.', 'What in the panel helps explain the character’s choice?'],
-        ['With a group', '20–30 minutes', 'Show a scene on a shared screen or hand out a printout. In pairs, think of two choices and what might follow from each. Share your ideas and pick one small action to try this week.', 'Which choice might help repair the relationship?']
+        ['On your own', '5–10 minutes', 'Pick a panel. Look for a detail that gives away the character’s mood. Write a question you’d ask them or discuss it with a friend.', 'What would you do in their place?'],
+        ['With your teen', '10–15 minutes', 'Let your teen choose a scene and read it in character together. Pause before the character’s choice. Compare your ideas with the next panel.', 'What in the panel helps explain the character’s choice?'],
+        ['With a group', '20–30 minutes', 'Show a scene on screen or hand out copies. In pairs, find two choices and their consequences. Pick one thing to try this week.', 'Which choice might help repair the relationship?']
       ],
       quick: 'Only have two minutes? Pick a single panel and ask one open-ended question.',
       example: 'A conversation starter',
